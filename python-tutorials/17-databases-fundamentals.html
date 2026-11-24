@@ -588,16 +588,33 @@
       <p class="section-desc">Сформульована Еріком Брюером 2000-го, доведена формально Гілбертом і Лінчем 2002-го — фундаментальне обмеження будь-якої розподіленої бази даних.</p>
 
       <figure class="diagram">
-        <svg viewBox="0 0 260 220" role="img" aria-label="Трикутник CAP: Consistency, Availability, Partition tolerance — можна обрати лише дві з трьох одночасно під час розриву мережі">
-          <polygon points="130,20 240,190 20,190" fill="none" stroke="var(--accent)" stroke-width="1.6"/>
-          <text x="130" y="14" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">C</text>
-          <text x="130" y="34" text-anchor="middle" font-size="10.5" fill="var(--fg-muted)">Consistency</text>
-          <text x="248" y="196" text-anchor="start" font-size="13" font-weight="700" fill="currentColor">A</text>
-          <text x="248" y="211" text-anchor="start" font-size="10.5" fill="var(--fg-muted)">Availability</text>
-          <text x="12" y="196" text-anchor="end" font-size="13" font-weight="700" fill="currentColor">P</text>
-          <text x="12" y="211" text-anchor="end" font-size="10.5" fill="var(--fg-muted)">Partition tolerance</text>
+        <div style="overflow-x:auto">
+        <svg viewBox="0 0 760 530" style="max-width:760px;min-width:560px" role="img" aria-label="Трикутник CAP: A (Availability) вгорі, C (Consistency) зліва внизу, P (Partition tolerance) справа внизу. Сторона CA — реляційні бази на одному вузлі, AP — Cassandra, DynamoDB, Riak, CouchDB, CP — MongoDB, HBase, Bigtable, etcd, ZooKeeper, Spanner, CockroachDB. Обери дві.">
+          <line x1="368" y1="100" x2="172" y2="380" stroke="var(--accent)" stroke-width="2"/>
+          <line x1="392" y1="100" x2="588" y2="380" stroke="var(--accent)" stroke-width="2"/>
+          <line x1="190" y1="400" x2="570" y2="400" stroke="var(--accent)" stroke-width="2"/>
+          <text x="380" y="92" text-anchor="middle" font-size="60" fill="var(--accent)">A</text>
+          <text x="152" y="420" text-anchor="middle" font-size="60" fill="var(--accent)">C</text>
+          <text x="608" y="420" text-anchor="middle" font-size="60" fill="var(--accent)">P</text>
+          <text x="200" y="26" text-anchor="start" font-size="12.5" font-weight="700" fill="var(--accent)">Availability:</text><text x="200" y="43" text-anchor="start" font-size="12" fill="var(--fg-muted)">кожен запит отримує</text><text x="200" y="59" text-anchor="start" font-size="12" fill="var(--fg-muted)">відповідь — читати й</text><text x="200" y="75" text-anchor="start" font-size="12" fill="var(--fg-muted)">писати можна завжди</text>
+          <line x1="562" y1="14" x2="562" y2="94" stroke="var(--fg-muted)" stroke-width="1.2"/>
+          <text x="552" y="58" text-anchor="end" font-size="12.5" font-weight="700" fill="currentColor">Моделі даних</text>
+          <text x="572" y="28" font-size="13" fill="var(--accent)">Реляційна</text><text x="572" y="48" font-size="13" fill="var(--warn)">Key-Value</text><text x="572" y="68" font-size="13" fill="var(--good)">Column-family</text><text x="572" y="88" font-size="13" fill="var(--bad)">Документна</text>
+          <text x="190" y="215" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">CA</text>
+          <text x="40" y="242" font-size="13" fill="var(--accent)">PostgreSQL</text><text x="40" y="262" font-size="13" fill="var(--accent)">MySQL</text><text x="40" y="282" font-size="13" fill="var(--accent)">SQLite</text><text x="140" y="242" font-size="13" fill="var(--accent)">Oracle</text><text x="140" y="262" font-size="13" fill="var(--accent)">SQL Server</text>
+          <text x="40" y="310" font-size="11" fill="var(--fg-muted)">лише один вузол,</text>
+          <text x="40" y="324" font-size="11" fill="var(--fg-muted)">без реплік (немає P)</text>
+          <text x="590" y="215" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">AP</text>
+          <text x="545" y="242" font-size="13" fill="var(--warn)">DynamoDB</text><text x="545" y="262" font-size="13" fill="var(--warn)">Riak</text><text x="545" y="282" font-size="13" fill="var(--warn)">Voldemort</text><text x="650" y="242" font-size="13" fill="var(--good)">Cassandra</text><text x="650" y="262" font-size="13" fill="var(--good)">ScyllaDB</text><text x="650" y="282" font-size="13" fill="var(--bad)">CouchDB</text>
+          <text x="380" y="300" text-anchor="middle" font-size="36" fill="var(--accent)">Обери дві</text>
+          <text x="380" y="324" text-anchor="middle" font-size="12" fill="var(--fg-muted)">на практиці P обов'язкова → вибір CP чи AP</text>
+          <text x="380" y="440" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">CP</text>
+          <text x="250" y="466" font-size="13" fill="var(--good)">HBase</text><text x="250" y="486" font-size="13" fill="var(--good)">Bigtable</text><text x="345" y="466" font-size="13" fill="var(--bad)">MongoDB</text><text x="345" y="486" font-size="13" fill="var(--warn)">etcd</text><text x="345" y="506" font-size="13" fill="var(--warn)">ZooKeeper</text><text x="450" y="466" font-size="13" fill="var(--accent)">Spanner</text><text x="450" y="486" font-size="13" fill="var(--accent)">CockroachDB</text>
+          <text x="20" y="452" text-anchor="start" font-size="12.5" font-weight="700" fill="var(--accent)">Consistency:</text><text x="20" y="469" text-anchor="start" font-size="12" fill="var(--fg-muted)">усі клієнти завжди</text><text x="20" y="485" text-anchor="start" font-size="12" fill="var(--fg-muted)">бачать однакові,</text><text x="20" y="501" text-anchor="start" font-size="12" fill="var(--fg-muted)">найсвіжіші дані</text>
+          <text x="740" y="452" text-anchor="end" font-size="12.5" font-weight="700" fill="var(--accent)">Partition tolerance:</text><text x="740" y="469" text-anchor="end" font-size="12" fill="var(--fg-muted)">система працює, навіть</text><text x="740" y="485" text-anchor="end" font-size="12" fill="var(--fg-muted)">коли мережа між</text><text x="740" y="501" text-anchor="end" font-size="12" fill="var(--fg-muted)">вузлами розірвана</text>
         </svg>
-        <figcaption>Розрив мережі (P) між вузлами трапляється завжди рано чи пізно — тому реальний вибір лише один: під час розриву віддати перевагу консистентності (CP) чи доступності (AP).</figcaption>
+        </div>
+        <figcaption>Кути: <b>C</b>onsistency, <b>A</b>vailability, <b>P</b>artition tolerance; на кожній стороні — бази, що обирають цю пару. Колір назви — модель даних. Розрив мережі (P) у розподіленій системі неминучий, тому «CA» можливе лише на одному вузлі, а реальний вибір — під час розриву віддати перевагу консистентності (CP) чи доступності (AP). Класифікація типова, за замовчуванням: багато баз налаштовуються в інший бік.</figcaption>
       </figure>
 
       <p>Теорема каже: розподілена система не може одночасно гарантувати всі три властивості —
