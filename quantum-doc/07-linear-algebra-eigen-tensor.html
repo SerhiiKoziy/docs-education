@@ -65,8 +65,7 @@
 
   header.top{
     position:sticky; top:0; z-index:20;
-    background:color-mix(in srgb, var(--bg) 88%, transparent);
-    backdrop-filter:blur(8px);
+    background:color-mix(in srgb, var(--bg) 97%, transparent);   /* no backdrop blur: it re-blurs the page under the sticky header on every scroll frame */
     border-bottom:1px solid var(--border);
   }
   .top-inner{
