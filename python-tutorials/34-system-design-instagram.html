@@ -1,0 +1,1311 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>34. Системний дизайн на прикладі Instagram — AI Delivery Planner</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27><polygon points=%2750,8 92,50 50,92 8,50%27 fill=%27white%27/></svg>">
+<script>
+(function(){
+  try{ var t = localStorage.getItem('docs-theme'); if(t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); }catch(e){}
+})();
+</script>
+<style>
+  :root{
+    --bg:#ffffff; --bg-soft:#f6f7f9; --card:#ffffff; --border:#e3e6ea;
+    --fg:#1a1d23; --fg-muted:#5b6270;
+    --accent:#2f6feb; --accent-soft:#eaf1ff;
+    --code-bg:#1e2230; --code-fg:#e7eaf2; --code-muted:#8b93a7;
+    --good:#1a7f4b; --good-bg:#e8f7ee; --good-border:#b6e3c6;
+    --bad:#c0392b; --bad-bg:#fdecea; --bad-border:#f3c2bb;
+    --warn:#9a6700; --warn-bg:#fff6e5; --warn-border:#f0dca3;
+    --info:#2f6feb; --info-bg:#eaf1ff; --info-border:#c6dafc;
+    --fun:#0f8a8a; --fun-bg:#e6f7f7; --fun-border:#bfe8e8;
+    --interview:#7c3aed; --interview-bg:#f5f0ff; --interview-border:#ddd0fa;
+    --radius:12px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#14161b; --bg-soft:#1b1e25; --card:#1b1e25; --border:#2b2f3a;
+      --fg:#e7eaf2; --fg-muted:#9aa2b4;
+      --accent:#6d9bff; --accent-soft:#1c2740;
+      --code-bg:#0e1016; --code-fg:#e7eaf2; --code-muted:#7c8494;
+      --good:#5fd08d; --good-bg:#12261c; --good-border:#255c3c;
+      --bad:#ff8a7a; --bad-bg:#301716; --bad-border:#6b2a25;
+      --warn:#f0c25a; --warn-bg:#2c2411; --warn-border:#5c4a1c;
+      --info:#7fb0ff; --info-bg:#131f33; --info-border:#28416b;
+      --fun:#5fd6d6; --fun-bg:#0f2626; --fun-border:#1f4d4d;
+      --interview:#c4a6ff; --interview-bg:#241a35; --interview-border:#4b3570;
+      color-scheme:dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#14161b; --bg-soft:#1b1e25; --card:#1b1e25; --border:#2b2f3a;
+    --fg:#e7eaf2; --fg-muted:#9aa2b4;
+    --accent:#6d9bff; --accent-soft:#1c2740;
+    --code-bg:#0e1016; --code-fg:#e7eaf2; --code-muted:#7c8494;
+    --good:#5fd08d; --good-bg:#12261c; --good-border:#255c3c;
+    --bad:#ff8a7a; --bad-bg:#301716; --bad-border:#6b2a25;
+    --warn:#f0c25a; --warn-bg:#2c2411; --warn-border:#5c4a1c;
+    --info:#7fb0ff; --info-bg:#131f33; --info-border:#28416b;
+    --fun:#5fd6d6; --fun-bg:#0f2626; --fun-border:#1f4d4d;
+    --interview:#c4a6ff; --interview-bg:#241a35; --interview-border:#4b3570;
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; background:var(--bg); color:var(--fg);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.6; font-size:16px;
+  }
+  code, pre, .mono{font-family:"SF Mono",ui-monospace,"Fira Code",Consolas,"Cascadia Code",monospace;}
+
+  header.top{
+    position:sticky; top:0; z-index:20;
+    background:color-mix(in srgb, var(--bg) 97%, transparent);   /* no backdrop blur: it re-blurs the page under the sticky header on every scroll frame */
+    border-bottom:1px solid var(--border);
+  }
+  .top-inner{
+    max-width:1180px; margin:0 auto; padding:14px 24px;
+    display:flex; flex-direction:column; gap:10px;
+  }
+  .brand{font-weight:700; font-size:15px; white-space:nowrap;}
+  .brand span{color:var(--accent);}
+
+  .toptabs{display:flex; flex-direction:column; gap:8px;}
+  .toptabs input.tab-radio{display:none;}
+  .tab-bar{display:flex; gap:8px; flex-wrap:wrap;}
+  .tab-btn{
+    cursor:pointer; user-select:none; padding:6px 14px; border-radius:999px;
+    font-size:12.5px; font-weight:700; letter-spacing:.01em; color:var(--fg-muted);
+    border:1px solid var(--border); background:var(--bg-soft);
+    transition:background .15s, color .15s, border-color .15s;
+  }
+  .tab-btn:hover{background:var(--card);}
+  #tab-project:checked ~ .tab-bar label[for="tab-project"],
+  #tab-interview:checked ~ .tab-bar label[for="tab-interview"]{
+    background:var(--accent); color:#fff; border-color:var(--accent);
+  }
+  .tab-links{display:none; gap:6px; flex-wrap:wrap;}
+  #tab-project:checked ~ .tab-links.proj{display:flex;}
+  #tab-interview:checked ~ .tab-links.interview{display:flex;}
+  .tab-links a{
+    text-decoration:none; color:var(--fg-muted); font-size:13.5px;
+    padding:7px 12px; border-radius:999px; border:1px solid transparent;
+  }
+  .tab-links a:hover{background:var(--bg-soft); color:var(--fg);}
+  .tab-links a.active{background:var(--accent-soft); color:var(--accent); border-color:var(--accent-soft); font-weight:600;}
+
+  .hero{max-width:1180px; margin:0 auto; padding:46px 24px 18px;}
+  .hero .kicker{
+    color:var(--accent); font-weight:700; font-size:13px; letter-spacing:.06em;
+    text-transform:uppercase;
+  }
+  .hero h1{font-size:34px; margin:8px 0 10px; letter-spacing:-.02em;}
+  .hero p.lead{color:var(--fg-muted); font-size:17px; max-width:780px; margin:0;}
+  .hero .pills{display:flex; gap:8px; flex-wrap:wrap; margin-top:16px;}
+  .hero .pill{
+    font-size:12.5px; font-weight:600; padding:5px 12px; border-radius:999px;
+    background:var(--accent-soft); color:var(--accent); border:1px solid var(--accent-soft);
+  }
+
+  .layout{
+    max-width:1440px; margin:0 auto; padding:20px 24px 100px;
+    display:flex; align-items:flex-start; gap:24px;
+  }
+  .nav-sidebar, aside.toc{flex-shrink:0;}
+  .nav-sidebar{width:180px;}
+  aside.toc{width:230px;}
+  .content-center{flex:1; min-width:0; display:flex; justify-content:center;}
+  .content-center > article{width:100%; max-width:760px;}
+  @media (max-width:900px){ .layout{flex-direction:column;}
+    .nav-sidebar, aside.toc{width:100%; position:static;}
+    .content-center{display:block;} }
+
+  .nav-sidebar{
+    position:sticky; top:74px; max-height:calc(100vh - 100px); overflow:auto;
+    border:1px solid var(--border); border-radius:var(--radius); background:var(--bg-soft);
+    padding:14px; display:flex; flex-direction:column; gap:4px;
+  }
+  .nav-sidebar input.tab-radio{display:none;}
+  .nav-tabbar{display:flex; flex-direction:column; gap:6px; margin-bottom:6px;}
+  .nav-tabbtn{
+    cursor:pointer; user-select:none; text-align:left; padding:8px 12px; border-radius:9px;
+    font-size:12.5px; font-weight:700; letter-spacing:.01em; color:var(--fg-muted);
+    border:1px solid var(--border); background:var(--card);
+    transition:background .15s, color .15s, border-color .15s;
+  }
+  .nav-tabbtn:hover{background:var(--bg);}
+  #tab-project:checked ~ .nav-tabbar label[for="tab-project"],
+  #tab-interview:checked ~ .nav-tabbar label[for="tab-interview"],
+  #tab-jsdoc:checked ~ .nav-tabbar label[for="tab-jsdoc"],
+  #tab-node:checked ~ .nav-tabbar label[for="tab-node"],
+  #tab-sysdesign:checked ~ .nav-tabbar label[for="tab-sysdesign"],
+  #tab-quantum:checked ~ .nav-tabbar label[for="tab-quantum"],
+  #tab-ai:checked ~ .nav-tabbar label[for="tab-ai"],
+  #tab-mock:checked ~ .nav-tabbar label[for="tab-mock"]{
+    background:var(--accent); color:#fff; border-color:var(--accent);
+  }
+  .nav-links{display:none; flex-direction:column; gap:2px;}
+  #tab-project:checked ~ .nav-links.proj{display:flex;}
+  #tab-interview:checked ~ .nav-links.interview{display:flex;}
+  #tab-jsdoc:checked ~ .nav-links.jsdoc{display:flex;}
+  #tab-node:checked ~ .nav-links.node{display:flex;}
+  #tab-quantum:checked ~ .nav-links.quantum{display:flex;}
+  #tab-ai:checked ~ .nav-links.ai{display:flex;}
+  #tab-mock:checked ~ .nav-links.mock{display:flex;}
+  #tab-sysdesign:checked ~ .nav-links.sysdesign{display:flex;}
+  .nav-links a{
+    text-decoration:none; color:var(--fg-muted); font-size:13px;
+    padding:6px 10px; border-radius:7px; line-height:1.3;
+  }
+  .nav-links a:hover{background:var(--card); color:var(--fg);}
+  .nav-links a.active{background:var(--accent-soft); color:var(--accent); font-weight:600;}
+
+  aside.toc{
+    position:sticky; top:74px; max-height:calc(100vh - 100px); overflow:auto;
+    border:1px solid var(--border); border-radius:var(--radius); background:var(--bg-soft);
+    padding:16px;
+  }
+  aside.toc .toc-title{font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:var(--fg-muted); font-weight:700; margin-bottom:10px;}
+  aside.toc ol{list-style:none; margin:0; padding:0;}
+  aside.toc li{margin:0 0 4px;}
+  aside.toc a{
+    display:block; text-decoration:none; color:var(--fg-muted); font-size:13.5px;
+    padding:6px 8px; border-radius:8px; line-height:1.35;
+  }
+  aside.toc a:hover{background:var(--card); color:var(--fg);}
+  aside.toc .toc-group{font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--accent); font-weight:700; margin:14px 0 4px; padding:0 8px;}
+  aside.toc .toc-group:first-child{margin-top:0;}
+  aside.toc .toc-nav{list-style:none; margin:0 0 4px; padding:0;}
+  aside.toc .toc-nav li{margin:0 0 2px;}
+  aside.toc .toc-nav a{display:block; text-decoration:none; color:var(--fg-muted); font-size:13px; padding:5px 8px; border-radius:7px; line-height:1.3;}
+  aside.toc .toc-nav a:hover{background:var(--card); color:var(--fg);}
+  aside.toc .toc-nav a.active{background:var(--accent-soft); color:var(--accent); font-weight:600;}
+  aside.toc .toc-divider{height:1px; background:var(--border); margin:16px 0;}
+  aside.toc .toc-count{
+    float:right; font-size:11px; color:var(--fg-muted); background:var(--card);
+    border-radius:999px; padding:1px 6px; border:1px solid var(--border);
+  }
+
+  article section{margin-bottom:52px; scroll-margin-top:80px;}
+  article h2{
+    font-size:23px; margin:0 0 6px; display:flex; align-items:baseline; gap:10px;
+    letter-spacing:-.01em;
+  }
+  article h2 .num{color:var(--accent); font-variant-numeric:tabular-nums; font-size:16px;}
+  article h3{font-size:17px; margin:26px 0 8px;}
+  article p{color:var(--fg); margin:10px 0;}
+  article p.muted{color:var(--fg-muted);}
+  article ul, article ol{padding-left:22px;}
+  article li{margin:6px 0;}
+  .section-desc{color:var(--fg-muted); margin-top:2px; margin-bottom:18px;}
+
+  .card{
+    border:1px solid var(--border); border-radius:var(--radius); background:var(--card);
+    padding:18px 20px; margin:16px 0;
+  }
+
+  .codecard{
+    border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; margin:12px 0 4px;
+    background:var(--code-bg);
+  }
+  .codecard .bar{
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    padding:8px 14px; background:color-mix(in srgb, var(--code-bg) 80%, black 6%);
+    border-bottom:1px solid color-mix(in srgb, var(--code-fg) 12%, transparent);
+  }
+  .codecard .bar .path{color:var(--code-muted); font-size:12.5px;}
+  .codecard pre{margin:0; padding:16px; overflow:auto;}
+  .codecard code{color:var(--code-fg); font-size:13px; white-space:pre;}
+  .codecard code .tok-kw{color:#cc7832;}
+  .codecard code .tok-str{color:#6a8759;}
+  .codecard code .tok-num{color:#6897bb;}
+  .codecard code .tok-com{color:#7f7f7f; font-style:italic;}
+  .codecard code .tok-deco{color:#bbb529;}
+  .codecard code .tok-def{color:#ffc66d;}
+  .codecard code .tok-self{color:#c792ea;}
+  .cmt{color:#7c8494;}
+  .out{color:#f0c25a;}
+
+  .callout{
+    border-radius:var(--radius); border:1px solid; padding:14px 16px; margin:16px 0;
+    display:flex; gap:12px; align-items:flex-start; font-size:14.5px;
+  }
+  .callout .ic{font-size:17px; line-height:1.4;}
+  .callout.good{background:var(--good-bg); border-color:var(--good-border); color:var(--good);}
+  .callout.bad{background:var(--bad-bg); border-color:var(--bad-border); color:var(--bad);}
+  .callout.warn{background:var(--warn-bg); border-color:var(--warn-border); color:var(--warn);}
+  .callout.info{background:var(--info-bg); border-color:var(--info-border); color:var(--info);}
+  .callout.fun{background:var(--fun-bg); border-color:var(--fun-border); color:var(--fun);}
+  .callout.interview{background:var(--interview-bg); border-color:var(--interview-border); color:var(--interview);}
+  .callout .body{color:var(--fg);}
+  .callout .body b{color:inherit;}
+  .callout .body .tag{
+    display:inline-block; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.04em;
+    margin-bottom:4px;
+  }
+
+  table{width:100%; border-collapse:collapse; margin:16px 0; font-size:14px;}
+  th, td{text-align:left; padding:10px 12px; border-bottom:1px solid var(--border); vertical-align:top;}
+  th{color:var(--fg-muted); font-weight:600; font-size:12.5px; text-transform:uppercase; letter-spacing:.03em;}
+  tr:last-child td{border-bottom:none;}
+
+  .cheat{border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; margin:16px 0;}
+  .cheat table{margin:0;}
+  .cheat th{background:var(--bg-soft);}
+
+  .stat-row{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:18px 0;}
+  @media (max-width:700px){.stat-row{grid-template-columns:1fr;}}
+  .stat{border:1px solid var(--border); border-radius:var(--radius); padding:14px 16px; background:var(--bg-soft);}
+  .stat .k{font-size:12px; color:var(--fg-muted); text-transform:uppercase; letter-spacing:.04em;}
+  .stat .v{font-size:20px; font-weight:700; margin-top:4px;}
+
+  .part-divider{display:flex; align-items:center; gap:14px; margin:64px 0 40px;}
+  .part-divider .line{flex:1; height:1px; background:var(--border);}
+  .part-divider .label{
+    font-size:12.5px; font-weight:700; text-transform:uppercase; letter-spacing:.08em;
+    color:var(--accent); white-space:nowrap;
+  }
+
+  /* Q&A accordion */
+  .qa{border:1px solid var(--border); border-radius:12px; margin:10px 0; overflow:hidden; background:var(--card);}
+  .qa summary{
+    cursor:pointer; padding:14px 46px 14px 16px; font-weight:600; list-style:none;
+    position:relative; font-size:14.9px; display:flex; align-items:baseline; gap:10px;
+  }
+  .qa summary .qnum{
+    color:var(--accent); font-variant-numeric:tabular-nums; font-size:13px; font-weight:700;
+    flex-shrink:0;
+  }
+  .qa summary::-webkit-details-marker{display:none;}
+  .qa summary::after{
+    content:"+"; color:var(--fg-muted); font-size:19px; position:absolute; right:16px; top:50%;
+    transform:translateY(-56%); font-weight:400;
+  }
+  .qa[open] summary::after{content:"–";}
+  .qa summary:hover{background:var(--bg-soft);}
+  .qa .a{padding:0 16px 18px 16px; color:var(--fg-muted); font-size:14.3px; border-top:1px solid var(--border); padding-top:12px;}
+  .qa .a b{color:var(--fg);}
+  .qa .a code{color:var(--fg);}
+  .qa .a p{margin:8px 0; color:var(--fg-muted);}
+  .qa .a p:first-child{margin-top:0;}
+  .qa .checks{
+    margin-top:10px; padding:10px 12px; border-radius:9px; background:var(--interview-bg);
+    border:1px solid var(--interview-border); font-size:13.2px; color:var(--interview);
+  }
+  .qa .checks b{color:var(--interview);}
+  .qa .difficulty{
+    display:inline-block; font-size:10.5px; font-weight:700; padding:2px 8px; border-radius:999px;
+    margin-right:2px; vertical-align:middle; flex-shrink:0;
+  }
+  .qa .difficulty.trick{background:var(--interview-bg); color:var(--interview); border:1px solid var(--interview-border);}
+  .qa .difficulty.core{background:var(--info-bg); color:var(--info); border:1px solid var(--info-border);}
+  .qa .difficulty.adv{background:var(--fun-bg); color:var(--fun); border:1px solid var(--fun-border);}
+  .qa .difficulty.sys{background:var(--good-bg); color:var(--good); border:1px solid var(--good-border);}
+
+  .cat-head{
+    display:flex; align-items:center; gap:12px; margin-bottom:4px;
+  }
+  .cat-letter{
+    width:34px; height:34px; border-radius:10px; background:var(--accent-soft); color:var(--accent);
+    display:flex; align-items:center; justify-content:center; font-weight:800; font-size:15px; flex-shrink:0;
+  }
+
+  .legend{display:flex; gap:10px; flex-wrap:wrap; margin:14px 0 6px;}
+  .legend span{font-size:12.5px; color:var(--fg-muted); display:flex; align-items:center; gap:6px;}
+  .legend .dot{width:9px; height:9px; border-radius:50%;}
+
+  figure.diagram{
+    margin:20px 0; padding:20px 20px 16px; border:1px solid var(--border); border-radius:var(--radius);
+    background:var(--bg-soft);
+  }
+  figure.diagram svg{display:block; width:100%; height:auto; max-width:720px; margin:0 auto; color:var(--fg);}
+  figure.diagram svg text{font-family:inherit;}
+  figure.diagram figcaption{
+    margin-top:12px; font-size:13px; color:var(--fg-muted); text-align:center; line-height:1.5;
+  }
+
+  footer.page{
+    max-width:1180px; margin:0 auto; padding:20px 24px 60px; color:var(--fg-muted); font-size:13.5px;
+    border-top:1px solid var(--border); margin-top:20px; padding-top:24px;
+  }
+  footer.page a{color:var(--accent); text-decoration:none;}
+
+  /* --- theme switch --- */
+  :root{color-scheme:light;}
+  .top-row{display:flex; align-items:center; justify-content:space-between; gap:12px;}
+  .theme-toggle{
+    cursor:pointer; flex-shrink:0; display:inline-flex; align-items:center; gap:6px;
+    padding:6px 12px; border-radius:999px; border:1px solid var(--border);
+    background:var(--bg-soft); color:var(--fg); font:inherit; font-size:12.5px; font-weight:600;
+    transition:background .15s, border-color .15s;
+  }
+  .theme-toggle:hover{background:var(--card); border-color:var(--accent);}
+  .theme-toggle:focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
+</style>
+<link rel="stylesheet" href="../assets/mobile-nav.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <div class="top-row">
+      <div class="brand">🐍 Python для фронтендера <span>· AI Delivery Planner backend</span></div>
+      <button type="button" class="theme-toggle" id="theme-toggle">🌙 Темна тема</button>
+    </div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="kicker">Бонус-туторіал 34 · ❗ Системний дизайн на прикладі</div>
+  <h1>❗ Системний дизайн на прикладі: Instagram</h1>
+  <p class="lead">
+    Туторіал 25 дає теорію і короткі кейси. Тут один кейс розібрано від початку до кінця так, як це
+    відбувається на співбесіді: від першого уточнювального питання до схеми з базами, сервісами й чергами.
+    Задача — спрощений Instagram: підписатися й відписатися, лайкнути, опублікувати фото й показати стрічку з постів тих,
+    на кого ви підписані. Кожен крок має шаблон фраз, типові відповіді інтерв'юера й посилання на теорію з
+    <a href="25-system-design.html">туторіалу 25</a>.
+  </p>
+  <div class="pills">
+    <span class="pill">⏱️ Флоу співбесіди на 45–60 хв</span>
+    <span class="pill">❓ 20 уточнювальних питань з відповідями</span>
+    <span class="pill">🧱 Покрокова побудова: API → дані → сервіси</span>
+    <span class="pill">🧮 Розрахунки й задачі з відповідями</span>
+  </div>
+</div>
+
+<div class="layout">
+  <aside class="nav-sidebar">
+    <input type="radio" name="topgroup" id="tab-project" class="tab-radio">
+    <input type="radio" name="topgroup" id="tab-interview" class="tab-radio" checked>
+    <input type="radio" name="topgroup" id="tab-sysdesign" class="tab-radio">
+    <input type="radio" name="topgroup" id="tab-jsdoc" class="tab-radio">
+    <input type="radio" name="topgroup" id="tab-node" class="tab-radio">
+    <input type="radio" name="topgroup" id="tab-quantum" class="tab-radio">
+    <input type="radio" name="topgroup" id="tab-ai" class="tab-radio">
+    <input type="radio" name="topgroup" id="tab-mock" class="tab-radio">
+    <div class="nav-tabbar">
+      <label for="tab-project" class="nav-tabbtn">📁 Про проєкт</label>
+      <label for="tab-interview" class="nav-tabbtn">🐍 Python Doc</label>
+      <label for="tab-sysdesign" class="nav-tabbtn">🏗️ System Design</label>
+      <label for="tab-jsdoc" class="nav-tabbtn">📚 JS Doc</label>
+      <label for="tab-node" class="nav-tabbtn">🟢 Node.js</label>
+      <label for="tab-quantum" class="nav-tabbtn">⚛️ Квантове</label>
+      <label for="tab-ai" class="nav-tabbtn">🤖 Робота з AI</label>
+      <label for="tab-mock" class="nav-tabbtn">🎙️ Співбесіда з AI</label>
+    </div>
+      <nav class="nav-links proj">
+        <a href="00-backend-from-scratch.html">0. Бекенд з нуля: гайд</a>
+        <a href="01-architecture.html">1. Архітектура</a>
+        <a href="02-async-and-security.html">2. Async &amp; Безпека</a>
+        <a href="03-scaling.html">3. Масштабування</a>
+      </nav>
+      <nav class="nav-links interview">
+        <a href="04-python-types.html">4. Типи</a>
+        <a href="05-classes-decorators-syntax.html">5. Класи &amp; цукор</a>
+        <a href="06-gil-and-concurrency.html">6. GIL &amp; Конкурентність</a>
+        <a href="07-generators-iterators-exceptions.html">7. Генератори &amp; Винятки</a>
+        <a href="08-stdlib-utilities.html">8. Утиліти stdlib</a>
+        <a href="09-memory-management.html">9. Пам'ять &amp; GC</a>
+        <a href="10-wsgi-asgi.html">10. WSGI vs ASGI</a>
+        <a href="11-logging.html">11. Логування</a>
+        <a href="12-packaging-and-dependencies.html">12. Пакування</a>
+        <a href="13-design-patterns.html">13. Патерни</a>
+        <a href="14-oop-and-solid.html">14. ООП &amp; SOLID</a>
+        <a href="15-serialization-and-numbers.html">15. Серіалізація &amp; числа</a>
+        <a href="16-pydantic.html">16. Pydantic</a>
+        <a href="17-databases-fundamentals.html">17. 🗄️ Бази даних: основи</a>
+        <a href="18-databases-interview-qa.html">18. 🗄️ Бази даних: Q&amp;A</a>
+        <a href="19-postgres-storage-and-memory.html">19. 🗄️ Postgres storage &amp; пам'ять</a>
+        <a href="20-redis.html">20. 🗄️ Redis</a>
+        <a href="21-route-optimization-or-tools.html">21. OR-Tools &amp; VRP</a>
+        <a href="22-multi-tenancy-saas.html">22. Multi-tenancy</a>
+        <a href="23-testing-cicd-monitoring-cloud.html">23. Тести, CI/CD, моніторинг</a>
+        <a href="24-senior-interview-qa.html">24. 74 питання Senior</a>
+        <a href="25-system-design.html">25. Системний дизайн</a>
+        <a href="26-sentry-monitoring.html">26. Sentry: моніторинг</a>
+        <a href="27-kubernetes.html">27. Kubernetes</a>
+        <a href="28-databases-by-example.html">28. 🗄️ Бази даних на прикладі</a>
+        <a href="29-race-conditions.html">29. 🗄️ Race conditions</a>
+        <a href="30-code-review.html">30. Code Review</a>
+        <a href="31-fastapi-deep-dive.html">31. FastAPI углиб</a>
+        <a href="32-postgres-performance.html">32. 🗄️ Postgres: продуктивність</a>
+        <a href="33-docker.html">33. 🐳 Docker</a>
+        <a href="34-system-design-instagram.html" class="active">34. ❗ Системний дизайн: Instagram</a>
+      </nav>
+      <nav class="nav-links sysdesign">
+        <a href="../system-design/01-interview-framework.html">1. Фреймворк співбесіди</a>
+        <a href="../system-design/02-networking-entry.html">2. Мережа: DNS, CDN, LB, API</a>
+        <a href="../system-design/03-caching.html">3. Кешування углиб</a>
+        <a href="../system-design/04-databases-storage.html">4. БД I: моделі, індекси, ACID</a>
+        <a href="../system-design/05-replication-sharding.html">5. БД II: реплікація, шардинг</a>
+        <a href="../system-design/06-distributed-systems.html">6. Розподілені системи</a>
+        <a href="../system-design/07-async-messaging.html">7. Черги, Kafka, саги</a>
+        <a href="../system-design/08-reliability-scale.html">8. Надійність і rate limiting</a>
+        <a href="../system-design/09-classic-url-id-kv.html">9. Задачі I: URL, ID, KV</a>
+        <a href="../system-design/10-classic-feed-chat.html">10. Задачі II: стрічка, чат</a>
+        <a href="../system-design/11-classic-storage-video-crawler.html">11. Задачі III: файли, відео</a>
+        <a href="../system-design/12-classic-geo-booking-topk.html">12. Задачі IV: гео, бронювання</a>
+        <a href="../system-design/13-tricky-topics-qa.html">13. Трікі теми й Q&amp;A</a>
+      </nav>
+      <nav class="nav-links jsdoc">
+        <a href="../js-doc/00-methodology.html">0. Методологія</a>
+        <a href="../js-doc/01-core-js-engine.html">1. Core JS та рушій</a>
+        <a href="../js-doc/02-this.html">2. this</a>
+        <a href="../js-doc/03-typescript-essentials.html">3. TypeScript essentials</a>
+        <a href="../js-doc/04-algorithms-patterns.html">4. Алгоритми й патерни</a>
+        <a href="../js-doc/05-browser-internals.html">5. Браузер зсередини</a>
+        <a href="../js-doc/06-frontend-security.html">6. Безпека фронтенду</a>
+        <a href="../js-doc/07-http-anatomy.html">7. HTTP: анатомія запитів</a>
+        <a href="../js-doc/08-data-realtime.html">8. Дані й реальний час</a>
+        <a href="../js-doc/09-react-deep-dive.html">9. React углиб</a>
+        <a href="../js-doc/10-nextjs-architecture.html">10. Next.js та архітектура</a>
+        <a href="../js-doc/11-nextjs-interview-qa.html">11. Next.js: Q&amp;A</a>
+        <a href="../js-doc/12-frontend-caching-fundamentals.html">12. Caching: основи</a>
+        <a href="../js-doc/13-frontend-caching-libraries.html">13. Caching: бібліотеки</a>
+        <a href="../js-doc/14-frontend-caching-advanced.html">14. Caching: просунуті теми</a>
+        <a href="../js-doc/15-testing-cicd-cloud.html">15. Тести, CI/CD, хмара</a>
+        <a href="../js-doc/16-ai-tools.html">16. AI-інструменти</a>
+        <a href="../js-doc/17-design-patterns.html">17. Патерни проєктування</a>
+      </nav>
+      <nav class="nav-links node">
+        <a href="../node-doc/01-node-architecture.html">1. Архітектура Node.js</a>
+        <a href="../node-doc/02-event-loop-deep-dive.html">2. Event loop детально</a>
+        <a href="../node-doc/03-async-patterns.html">3. Асинхронні патерни</a>
+        <a href="../node-doc/04-modules-cjs-esm.html">4. Модулі: CJS vs ESM</a>
+        <a href="../node-doc/05-npm-packages.html">5. npm, pnpm, yarn</a>
+        <a href="../node-doc/06-events-streams-buffers.html">6. Events, Streams, Buffer</a>
+        <a href="../node-doc/07-fs-process-os.html">7. fs, process, os</a>
+        <a href="../node-doc/08-concurrency-scaling.html">8. Workers, cluster, масштаб</a>
+        <a href="../node-doc/09-http-networking.html">9. HTTP і мережа</a>
+        <a href="../node-doc/10-frameworks-comparison.html">10. Фреймворки: огляд</a>
+        <a href="../node-doc/11-nestjs-architecture.html">11. NestJS і архітектура</a>
+        <a href="../node-doc/12-databases-orm.html">12. БД і ORM</a>
+        <a href="../node-doc/13-typescript-validation-config.html">13. TS, валідація, конфіг</a>
+        <a href="../node-doc/14-security.html">14. Безпека Node</a>
+        <a href="../node-doc/15-performance-memory.html">15. Продуктивність і пам'ять</a>
+        <a href="../node-doc/16-testing.html">16. Тестування</a>
+        <a href="../node-doc/17-production-observability.html">17. Продакшн і моніторинг</a>
+        <a href="../node-doc/18-realtime-queues.html">18. Real-time і черги</a>
+        <a href="../node-doc/19-runtimes-serverless.html">19. Deno, Bun, serverless</a>
+        <a href="../node-doc/20-senior-interview-qa.html">20. Питання Senior Node</a>
+      </nav>
+      <nav class="nav-links quantum">
+        <a href="../quantum-doc/01-quanta-and-quantum-computing.html">1. Кванти й обчислення</a>
+        <a href="../quantum-doc/02-quantum-engineering-history.html">2. Квантова інженерія</a>
+        <a href="../quantum-doc/03-quantum-backend-python-ibm.html">3. Бекенд + IBM Quantum</a>
+        <a href="../quantum-doc/04-pet-project-quantum-routing.html">4. Пет-проєкт: маршрути</a>
+        <a href="../quantum-doc/05-quantum-engineer-roadmap.html">5. Шлях інженера: ресурси</a>
+        <a href="../quantum-doc/06-linear-algebra-vectors-matrices.html">6. Лін. алгебра I: вектори, матриці</a>
+        <a href="../quantum-doc/07-linear-algebra-eigen-tensor.html">7. Лін. алгебра II: власні, тензори</a>
+        <a href="../quantum-doc/08-complex-numbers-phase.html">8. Комплексні числа й фаза</a>
+        <a href="../quantum-doc/09-probability-shots.html">9. Ймовірності й shots</a>
+        <a href="../quantum-doc/10-numpy-statevector-simulator.html">10. NumPy: свій симулятор</a>
+        <a href="../quantum-doc/11-qiskit-circuits-aer.html">11. Qiskit I: схеми й Aer</a>
+        <a href="../quantum-doc/12-qiskit-runtime-real-qpu.html">12. Qiskit II: реальний QPU</a>
+      </nav>
+      <nav class="nav-links ai">
+        <a href="../ai-doc/01-ai-directions.html">1. Напрямки розвитку</a>
+        <a href="../ai-doc/02-pipeline-claude-code-cursor.html">2. Пайплайн: Claude Code, Cursor</a>
+        <a href="../ai-doc/03-mcp-servers.html">3. MCP-сервери</a>
+        <a href="../ai-doc/04-agent-context.html">4. Контекст без галюцинацій</a>
+        <a href="../ai-doc/05-shortcuts-debugger-automation.html">5. Шорткати, дебагер, рутина</a>
+        <a href="../ai-doc/06-ci-cd-optimization.html">6. Оптимізація CI/CD</a>
+      </nav>
+      <nav class="nav-links mock">
+        <a href="../interview-ai/01-python-databases.html">1. Python, БД, System Design</a>
+      </nav>
+  </aside>
+
+  <aside class="toc">
+    <div class="toc-title">На цій сторінці</div>
+    <div class="toc-group">Частина I — Як вести співбесіду</div>
+    <ol>
+      <li><a href="#s1">1. Ідеальний флоу на 45–60 хв</a></li>
+      <li><a href="#s2">2. Уточнювальні питання</a></li>
+      <li><a href="#s3">3. Фіксуємо вимоги</a></li>
+      <li><a href="#s4">4. Оцінка масштабу</a></li>
+    </ol>
+    <div class="toc-group">Частина II — Будуємо систему</div>
+    <ol>
+      <li><a href="#s5">5. API</a></li>
+      <li><a href="#s6">6. Модель даних і бази</a></li>
+      <li><a href="#s7">7. Архітектура: сервіси</a></li>
+      <li><a href="#s8">8. Потоки крок за кроком</a></li>
+    </ol>
+    <div class="toc-group">Частина III — Deep dive</div>
+    <ol>
+      <li><a href="#s9">9. Стрічка: push, pull, гібрид</a></li>
+      <li><a href="#s10">10. Лайки й гарячі лічильники</a></li>
+      <li><a href="#s11">11. Медіа, вузькі місця, надійність</a></li>
+      <li><a href="#s12">12. Код на Python</a></li>
+      <li><a href="#qa">13. Додаткові питання <span class="toc-count">12</span></a></li>
+      <li><a href="#tasks">14. Задачі <span class="toc-count">3</span></a></li>
+      <li><a href="#cheat">15. Шпаргалка</a></li>
+    </ol>
+  </aside>
+
+  <div class="content-center">
+    <article>
+
+    <div class="callout interview"><div class="ic">❗</div><div class="body">
+      <span class="tag">Як читати</span><br>
+      Теорію (QPS, кешування, CAP, шардинг, черги) тут не пояснюю заново, а даю посилання на розділи
+      <a href="25-system-design.html">туторіалу 25</a>. Ще глибше — вкладка
+      <a href="../system-design/01-interview-framework.html">🏗️ System Design</a>, особливо
+      <a href="../system-design/10-classic-feed-chat.html">розбір стрічки й чату</a>.
+      Розбір натхненний статтею
+      <a href="https://medium.com/@tech-logs/design-instagram-the-system-design-series-0cd41257580e" target="_blank" rel="noopener">Design Instagram — The System Design Series</a>,
+      але числа, компроміси й шаблони фраз тут свої.
+    </div></div>
+
+    <div class="part-divider"><div class="line"></div><div class="label">Частина I · Як вести співбесіду</div><div class="line"></div></div>
+
+    <!-- ============ S1 ============ -->
+    <section id="s1">
+      <h2><span class="num">01</span> Ідеальний флоу на 45–60 хвилин</h2>
+      <p class="section-desc">Інтерв'юер оцінює не «правильну» схему (її не існує), а процес: чи ви з'ясовуєте задачу, рахуєте, рухаєтесь від простого до складного й чесно називаєте компроміси.</p>
+
+      <figure class="diagram">
+        <svg viewBox="0 0 720 150" role="img" aria-label="Шкала часу співбесіди: вимоги, оцінка, API, дані, high-level дизайн, deep dive, підсумок">
+          <g font-size="11.5" text-anchor="middle">
+            <rect x="4"   y="30" width="88"  height="56" rx="8" fill="var(--interview-bg)" stroke="var(--interview)"/>
+            <text x="48"  y="54" font-weight="700" fill="var(--interview)">1. Вимоги</text>
+            <text x="48"  y="72" fill="var(--fg-muted)">5–7 хв</text>
+
+            <rect x="98"  y="30" width="80"  height="56" rx="8" fill="var(--warn-bg)" stroke="var(--warn)"/>
+            <text x="138" y="54" font-weight="700" fill="var(--warn)">2. Оцінка</text>
+            <text x="138" y="72" fill="var(--fg-muted)">3–5 хв</text>
+
+            <rect x="184" y="30" width="70"  height="56" rx="8" fill="var(--info-bg)" stroke="var(--info)"/>
+            <text x="219" y="54" font-weight="700" fill="var(--info)">3. API</text>
+            <text x="219" y="72" fill="var(--fg-muted)">5 хв</text>
+
+            <rect x="260" y="30" width="76"  height="56" rx="8" fill="var(--info-bg)" stroke="var(--info)"/>
+            <text x="298" y="54" font-weight="700" fill="var(--info)">4. Дані</text>
+            <text x="298" y="72" fill="var(--fg-muted)">5 хв</text>
+
+            <rect x="342" y="30" width="150" height="56" rx="8" fill="var(--good-bg)" stroke="var(--good)"/>
+            <text x="417" y="54" font-weight="700" fill="var(--good)">5. High-level схема</text>
+            <text x="417" y="72" fill="var(--fg-muted)">10–15 хв</text>
+
+            <rect x="498" y="30" width="130" height="56" rx="8" fill="var(--fun-bg)" stroke="var(--fun)"/>
+            <text x="563" y="54" font-weight="700" fill="var(--fun)">6. Deep dive</text>
+            <text x="563" y="72" fill="var(--fg-muted)">10–15 хв</text>
+
+            <rect x="634" y="30" width="82"  height="56" rx="8" fill="var(--bad-bg)" stroke="var(--bad)"/>
+            <text x="675" y="54" font-weight="700" fill="var(--bad)">7. Підсумок</text>
+            <text x="675" y="72" fill="var(--fg-muted)">5 хв</text>
+          </g>
+          <line x1="4" y1="110" x2="716" y2="110" stroke="var(--border)" stroke-width="2"/>
+          <g font-size="11" fill="var(--fg-muted)">
+            <text x="4" y="130">0 хв</text>
+            <text x="320" y="130" text-anchor="middle">≈ 25 хв: схема вже на дошці</text>
+            <text x="716" y="130" text-anchor="end">45–60 хв</text>
+          </g>
+          <text x="360" y="18" text-anchor="middle" font-size="11" fill="var(--fg-muted)">ліва половина — «що будуємо», права — «як і чому саме так»</text>
+        </svg>
+        <figcaption>Типовий розподіл часу. Найчастіша помилка — одразу малювати Kafka і мікросервіси, пропустивши кроки 1–2.</figcaption>
+      </figure>
+
+      <div class="cheat"><table>
+        <tr><th>Крок</th><th>Що робите</th><th>Що інтерв'юер хоче побачити</th></tr>
+        <tr><td><b>1. Вимоги</b></td><td>Питаєте про функції, масштаб і обмеження. Записуєте список «робимо / не робимо».</td><td>Ви не будуєте того, чого не просили, і знаєте, що важливо: стрічка, а не DM.</td></tr>
+        <tr><td><b>2. Оцінка</b></td><td>DAU → RPS читання й запису, обсяг медіа, трафік. Округлюєте сміливо.</td><td>Ви бачите, що система <b>read-heavy</b> і що медіа без CDN не роздати.</td></tr>
+        <tr><td><b>3. API</b></td><td>5–7 ендпоінтів з параметрами й пагінацією.</td><td>Чіткий контракт, курсорна пагінація, ідемпотентність лайків.</td></tr>
+        <tr><td><b>4. Дані</b></td><td>Таблиці, ключі, індекси; яка база для чого.</td><td>Вибір сховища обґрунтований патерном доступу, а не модою.</td></tr>
+        <tr><td><b>5. Схема</b></td><td>Клієнт → gateway → сервіси → сховища + черга. Проходите кожен потік.</td><td>Робоча, хай і проста, система, де кожна стрілка має сенс.</td></tr>
+        <tr><td><b>6. Deep dive</b></td><td>Стрічка (fan-out), гарячі лічильники, медіа. Часто тему обирає інтерв'юер.</td><td>Компроміси: що виграємо, що втрачаємо, де межа.</td></tr>
+        <tr><td><b>7. Підсумок</b></td><td>Вузькі місця, відмови, моніторинг, що робили б далі.</td><td>Ви бачите слабкі місця власного дизайну.</td></tr>
+      </table></div>
+
+      <div class="callout good"><div class="ic">🗣️</div><div class="body">
+        <span class="tag">Правила поведінки</span>
+        <ul style="margin:6px 0 0;">
+          <li><b>Думайте вголос.</b> Мовчазні 3 хвилини над дошкою — гірше, ніж неідеальна ідея, сказана вголос.</li>
+          <li><b>Спочатку просто, потім масштаб.</b> «Почну з одного сервера й Postgres, а потім покажу, що зламається на 100M DAU».</li>
+          <li><b>Кожен вибір — з причиною й ціною.</b> «Redis для стрічки, бо читання в 100 разів частіше за запис; ціна — пам'ять і eventual consistency».</li>
+          <li><b>Звіряйтеся з інтерв'юером:</b> «Хочете, щоб я заглибився в стрічку чи в зберігання медіа?»</li>
+        </ul>
+      </div></div>
+    </section>
+
+    <!-- ============ S2 ============ -->
+    <section id="s2">
+      <h2><span class="num">02</span> Уточнювальні питання: що спитати й що зазвичай відповідають</h2>
+      <p class="section-desc">Мета — за 5 хвилин перетворити розмите «зробіть Instagram» на конкретний список. Питайте коротко, групами, а у відповідь, якої немає, озвучуйте власне припущення.</p>
+
+      <div class="callout info"><div class="ic">💡</div><div class="body">
+        <b>Головний прийом:</b> якщо інтерв'юер каже «вирішуйте самі», не губіться, а фіксуйте припущення вголос:
+        <i>«Тоді припущу 100M DAU і хронологічну стрічку — якщо треба інакше, скажіть»</i>.
+        Англійською: <i>“Let me assume 100M daily active users and a reverse-chronological feed — feel free to correct me.”</i>
+      </div></div>
+
+      <h3>Функціональні питання — «що система робить»</h3>
+      <div class="cheat"><table>
+        <tr><th>Питання</th><th>Як спитати англійською</th><th>Типова відповідь / припущення</th><th>Що це змінює</th></tr>
+        <tr><td>Які функції в скоупі?</td><td><i>Which features are in scope: posting, following, likes, feed — anything else?</i></td><td>Пост з фото, підписка/відписка, лайк, стрічка. Без DM, stories, пошуку.</td><td>Обсяг дизайну; решту записуємо в «out of scope».</td></tr>
+        <tr><td>Пост — лише фото чи й відео?</td><td><i>Photos only, or videos too?</i></td><td>Фото (до ~10 на пост), відео — «бонус, якщо встигнемо».</td><td>Відео = транскодування й стрімінг, окрема велика тема.</td></tr>
+        <tr><td>Стрічка хронологічна чи ранжована?</td><td><i>Should the feed be reverse-chronological or ranked?</i></td><td>Спочатку хронологічна; ранжування — тема для обговорення наприкінці.</td><td>Хронологія = просте злиття за часом; ранжування = ML-сервіс і фічі.</td></tr>
+        <tr><td>Чи є приватні акаунти?</td><td><i>Do we support private accounts and follow requests?</i></td><td>Зазвичай ні, все публічне.</td><td>Приватність додає статус підписки «pending» і перевірку прав при читанні.</td></tr>
+        <tr><td>Чи треба показувати кількість лайків точно?</td><td><i>Do like counts need to be exact and real-time?</i></td><td>Приблизно й з затримкою кілька секунд — нормально.</td><td>Дозволяє асинхронні лічильники в Redis замість <code>COUNT(*)</code>.</td></tr>
+        <tr><td>Чи можна редагувати й видаляти пости?</td><td><i>Can users edit or delete posts?</i></td><td>Видаляти — так, редагувати лише підпис.</td><td>Видалення треба «прибрати» зі стрічок (див. питання 03 у розділі 13).</td></tr>
+        <tr><td>Чи потрібні сповіщення «вас лайкнули»?</td><td><i>Do we need notifications for likes and follows?</i></td><td>Згадати, але не проєктувати глибоко.</td><td>Ще один консьюмер черги подій.</td></tr>
+        <tr><td>Коментарі?</td><td><i>Are comments in scope?</i></td><td>Ні, або як розширення.</td><td>Схожі на лайки, але з текстом і пагінацією.</td></tr>
+      </table></div>
+
+      <h3>Нефункціональні питання — «наскільки добре»</h3>
+      <div class="cheat"><table>
+        <tr><th>Питання</th><th>Як спитати англійською</th><th>Типова відповідь / припущення</th><th>Що це змінює</th></tr>
+        <tr><td>Скільки користувачів?</td><td><i>How many daily active users should we design for?</i></td><td>500M зареєстрованих, 100M DAU.</td><td>Усі розрахунки з розділу 4.</td></tr>
+        <tr><td>Співвідношення читань і записів?</td><td><i>What's the expected read/write ratio?</i></td><td>Читання стрічки в ~100 разів частіші за публікації.</td><td>Оптимізуємо читання: кеш, передобчислення стрічки.</td></tr>
+        <tr><td>Яка затримка прийнятна?</td><td><i>What latency do we target for loading the feed?</i></td><td>Стрічка < 200–300 мс (p99), публікація може тривати секунди.</td><td>Стрічку не можна збирати JOIN-ами на льоту.</td></tr>
+        <tr><td>Що важливіше: доступність чи узгодженість?</td><td><i>Is it OK if a new post shows up in followers' feeds a few seconds late?</i></td><td>Так, eventual consistency прийнятна; губити пости не можна.</td><td>AP-вибір для стрічки (<a href="25-system-design.html#s4">CAP, розділ 4 туторіалу 25</a>), але надійне сховище постів.</td></tr>
+        <tr><td>Чи є «зірки» з мільйонами підписників?</td><td><i>Do we have celebrities with millions of followers?</i></td><td>Так, до 100M+ підписників.</td><td>Чистий fan-out on write не працює → гібрид (розділ 9).</td></tr>
+        <tr><td>Скільки в середньому підписок?</td><td><i>How many accounts does an average user follow?</i></td><td>~200 підписок і ~200 підписників.</td><td>Множник fan-out і розмір стрічки.</td></tr>
+        <tr><td>Глобальна аудиторія?</td><td><i>Is the user base global?</i></td><td>Так.</td><td>CDN, кілька регіонів, реплікація.</td></tr>
+        <tr><td>Як довго зберігаємо медіа?</td><td><i>Do we keep photos forever?</i></td><td>Назавжди.</td><td>Петабайти в об'єктному сховищі, холодні класи зберігання.</td></tr>
+        <tr><td>Чи є обмеження на розмір фото?</td><td><i>Any limits on upload size?</i></td><td>До ~10 МБ оригінал, стискаємо на сервері.</td><td>Пряме завантаження в S3, черга на обробку.</td></tr>
+        <tr><td>Чи треба захист від спаму й ботів?</td><td><i>Should we consider abuse, e.g. like spam?</i></td><td>Згадати rate limiting.</td><td><a href="25-system-design.html#s8">Rate limiting, розділ 8</a>.</td></tr>
+      </table></div>
+
+      <div class="callout warn"><div class="ic">⚠️</div><div class="body">
+        <b>Не перетворюйте це на допит.</b> Досить 6–10 питань, найважливіші: <b>скоуп функцій, DAU, read/write ratio,
+        затримка стрічки, eventual consistency, «зірки»</b>. Решту можна припустити самому.
+      </div></div>
+    </section>
+
+    <!-- ============ S3 ============ -->
+    <section id="s3">
+      <h2><span class="num">03</span> Фіксуємо вимоги на дошці</h2>
+      <p class="section-desc">Цей список — ваш «контракт» до кінця співбесіди. До нього повертаєтесь у підсумку: «ось що ми покрили».</p>
+      <div class="grid2" style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
+        <div class="card"><b>✅ Функціональні</b><ol>
+          <li>Опублікувати пост: 1–10 фото + підпис.</li>
+          <li>Підписатися / відписатися від користувача.</li>
+          <li>Лайкнути / зняти лайк; бачити кількість лайків.</li>
+          <li>Стрічка: пости тих, на кого підписаний, від нових до старих, з нескінченним скролом.</li>
+          <li>Профіль: пости конкретного користувача.</li>
+        </ol></div>
+        <div class="card"><b>⚙️ Нефункціональні</b><ol>
+          <li>100M DAU, read-heavy (~100 : 1).</li>
+          <li>Стрічка < 300 мс p99; доступність 99.9%+.</li>
+          <li>Новий пост у стрічках підписників — за секунди (eventual).</li>
+          <li>Пости й фото не губляться (durability).</li>
+          <li>Масштабування горизонтальне, без єдиної точки відмови.</li>
+        </ol></div>
+      </div>
+      <p><b>Out of scope:</b> DM, stories, відео, пошук, ранжування стрічки, рекомендації (Explore), реклама. Озвучте це вголос — так ви
+      показуєте, що свідомо звужуєте задачу.</p>
+    </section>
+
+    <!-- ============ S4 ============ -->
+    <section id="s4">
+      <h2><span class="num">04</span> Оцінка масштабу (back-of-envelope)</h2>
+      <p class="section-desc">Метод і «магічні числа» — у <a href="25-system-design.html#s1">розділі 1 туторіалу 25</a>. Тут застосовуємо. У добі ≈ 86 400 с ≈ 10<sup>5</sup> с — округлюйте так.</p>
+
+      <div class="cheat"><table>
+        <tr><th>Величина</th><th>Припущення</th><th>Розрахунок</th><th>Результат</th></tr>
+        <tr><td>Відкриття стрічки</td><td>100M DAU × 10 разів на день</td><td>10<sup>9</sup> / 10<sup>5</sup> с</td><td><b>≈ 10K RPS</b>, пік ×3 ≈ 30K</td></tr>
+        <tr><td>Нові пости</td><td>10% DAU постять раз на день = 10M</td><td>10<sup>7</sup> / 10<sup>5</sup></td><td><b>≈ 100 RPS</b>, пік ≈ 300</td></tr>
+        <tr><td>Лайки</td><td>10 лайків на DAU = 1B на день</td><td>10<sup>9</sup> / 10<sup>5</sup></td><td><b>≈ 10K RPS</b>, пік ≈ 30K</td></tr>
+        <tr><td>Fan-out записи</td><td>10M постів × 200 підписників</td><td>2·10<sup>9</sup> / 10<sup>5</sup></td><td><b>≈ 20K вставок/с</b> у кеш стрічок</td></tr>
+        <tr><td>Медіа за день</td><td>10M постів × ~1.3 МБ (оригінал + 3 розміри)</td><td>10<sup>7</sup> × 1.3 МБ</td><td><b>≈ 13 ТБ/день ≈ 5 ПБ/рік</b></td></tr>
+        <tr><td>Метадані постів</td><td>~1 КБ на пост</td><td>10<sup>7</sup> × 1 КБ</td><td>≈ 10 ГБ/день ≈ 3.6 ТБ/рік</td></tr>
+        <tr><td>Лайки (рядки)</td><td>~40 Б на лайк</td><td>10<sup>9</sup> × 40 Б</td><td>≈ 40 ГБ/день ≈ 15 ТБ/рік</td></tr>
+        <tr><td>Трафік роздачі</td><td>стрічка = 20 мініатюр × 150 КБ = 3 МБ</td><td>10<sup>9</sup> × 3 МБ / 10<sup>5</sup></td><td><b>≈ 30 ГБ/с (≈ 240 Гбіт/с)</b></td></tr>
+      </table></div>
+
+      <div class="callout interview"><div class="ic">🎯</div><div class="body">
+        <b>Висновки, які треба сказати вголос:</b>
+        <ol style="margin:6px 0 0;">
+          <li><b>Read-heavy:</b> 10K RPS читань стрічки проти 100 RPS публікацій → стрічку <b>передобчислюємо й кешуємо</b>.</li>
+          <li><b>Медіа — головний обсяг:</b> петабайти → об'єктне сховище (S3), а не база.</li>
+          <li><b>Трафік роздачі ~240 Гбіт/с</b> неможливо віддавати з власних серверів → <b>CDN обов'язковий</b>.</li>
+          <li><b>Лайки — 15 ТБ/рік і 10K записів/с</b> → сховище, що добре масштабує записи (шардинг або wide-column).</li>
+        </ol>
+      </div></div>
+    </section>
+
+    <div class="part-divider"><div class="line"></div><div class="label">Частина II · Будуємо систему</div><div class="line"></div></div>
+
+    <!-- ============ S5 ============ -->
+    <section id="s5">
+      <h2><span class="num">05</span> API</h2>
+      <p class="section-desc">Достатньо REST. Головне — показати три речі: пряме завантаження медіа, ідемпотентні лайки й підписки та курсорну пагінацію.</p>
+
+      <div class="codecard"><div class="bar"><span class="path">REST API v1 (усі запити з Authorization: Bearer …)</span></div>
+<pre><code><span class="cmt"># 1. Медіа: отримати presigned URL і вантажити фото НАПРЯМУ в S3, минаючи наші сервери</span>
+POST   /v1/media/upload-urls        {"count": 3, "content_type": "image/jpeg"}
+       → [{"media_id": "m_81..", "upload_url": "https://s3.../m_81..?X-Amz-Signature=..."}]
+
+<span class="cmt"># 2. Пост: посилаємось на вже завантажені media_id</span>
+POST   /v1/posts                    {"media_ids": ["m_81..", "m_82.."], "caption": "Більбао 🌧"}
+       Idempotency-Key: 3f2c...     → 201 {"post_id": "1867432019283746816", ...}
+DELETE /v1/posts/{post_id}          → 204
+
+<span class="cmt"># 3. Підписки й лайки — PUT/DELETE: повтор того самого запиту нічого не ламає (ідемпотентність)</span>
+PUT    /v1/users/{user_id}/follow   → 204        DELETE /v1/users/{user_id}/follow → 204
+PUT    /v1/posts/{post_id}/like     → 204        DELETE /v1/posts/{post_id}/like   → 204
+
+<span class="cmt"># 4. Стрічка й профіль — курсорна пагінація</span>
+GET    /v1/feed?limit=20&amp;cursor=1867431...
+       → {"items": [{"post_id": "...", "author": {...}, "media": [...], "like_count": 1532,
+                     "liked_by_me": true, "created_at": "..."}],
+          "next_cursor": "1867420..."}
+GET    /v1/users/{user_id}/posts?limit=20&amp;cursor=...</code></pre></div>
+
+      <div class="grid2" style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
+        <div class="card"><b>Чому курсор, а не <code>?page=3</code></b>
+          <p style="margin:6px 0 0;">Поки ви скролите, згори з'являються нові пости, і <code>OFFSET</code> «з'їжджає»: ви бачите дублікати або
+          пропускаєте пости. Курсор — це «дай 20 постів, старших за id X». Він стабільний і працює за індексом без <code>OFFSET</code>-сканування.</p>
+          <p style="margin:6px 0 0;"><b>Аналогія для фронтендера:</b> нескінченний скрол з <code>IntersectionObserver</code>,
+          де наступний запит бере <code>next_cursor</code> з попередньої відповіді, як <code>getNextPageParam</code> у React Query.</p></div>
+        <div class="card"><b>Чому PUT для лайка</b>
+          <p style="margin:6px 0 0;">Мобільна мережа нестабільна, клієнт робить ретраї. <code>POST /like</code> двічі може дати два лайки,
+          а <code>PUT</code> означає «стан — лайкнуто», і повтор нічого не змінить. На фронті це ще й зручно для <b>optimistic UI</b>:
+          серце зафарбовується одразу, а запит можна безпечно повторити.</p></div>
+      </div>
+    </section>
+
+    <!-- ============ S6 ============ -->
+    <section id="s6">
+      <h2><span class="num">06</span> Модель даних і вибір баз</h2>
+      <p class="section-desc">Кожну сутність кладемо туди, де її <b>патерн доступу</b> обслуговується найдешевше. Як масштабувати базу — <a href="25-system-design.html#s6">розділ 6 туторіалу 25</a> і <a href="../system-design/05-replication-sharding.html">реплікація й шардинг</a>.</p>
+
+      <div class="codecard"><div class="bar"><span class="path">схема (спрощено)</span></div>
+<pre><code><span class="cmt">-- PostgreSQL, шардинг за user_id</span>
+users      (user_id BIGINT PK, username TEXT UNIQUE, avatar_key TEXT,
+            follower_count INT, following_count INT, created_at TIMESTAMPTZ)
+
+<span class="cmt">-- Підписки зберігаємо ДВІЧІ, бо питаємо в обидва боки, і кожна копія шардиться за першою колонкою</span>
+following  (follower_id BIGINT, followee_id BIGINT, created_at, PRIMARY KEY (follower_id, followee_id))
+followers  (followee_id BIGINT, follower_id BIGINT, created_at, PRIMARY KEY (followee_id, follower_id))
+
+<span class="cmt">-- PostgreSQL, шардинг за author_id; post_id — Snowflake (64 біти, сортується за часом)</span>
+posts      (post_id BIGINT PK, author_id BIGINT, caption TEXT, media JSONB,
+            created_at TIMESTAMPTZ, deleted_at TIMESTAMPTZ NULL)
+            INDEX (author_id, post_id DESC)          <span class="cmt">-- профіль і pull для «зірок»</span>
+
+<span class="cmt">-- Cassandra (або шардований Postgres): багато записів, прості ключі</span>
+likes_by_post (post_id, user_id, created_at, PRIMARY KEY ((post_id), user_id))
+likes_by_user (user_id, post_id, created_at, PRIMARY KEY ((user_id), post_id))  <span class="cmt">-- «чи лайкнув я»</span>
+
+<span class="cmt">-- Redis</span>
+feed:{user_id}        ZSET  member=post_id  score=post_id     <span class="cmt">-- останні ~500 постів стрічки</span>
+likes:count:{post_id} STRING (INCR)                         <span class="cmt">-- лічильник, скидається в БД пачками</span></code></pre></div>
+
+      <div class="cheat"><table>
+        <tr><th>Дані</th><th>Сховище</th><th>Чому</th></tr>
+        <tr><td>Користувачі, підписки</td><td><b>PostgreSQL</b> (шардинг за user_id, репліки на читання)</td><td>Унікальність username, транзакції, обсяг помірний. Обидві таблиці підписок читаються за першою колонкою, тож запит іде в один шард.</td></tr>
+        <tr><td>Метадані постів</td><td><b>PostgreSQL</b> за author_id (або Cassandra)</td><td>«Пости автора від нових» — один шард, один індекс. 3.6 ТБ/рік поміщаються в десятки шардів.</td></tr>
+        <tr><td>Лайки</td><td><b>Cassandra</b> / DynamoDB</td><td>10K+ записів/с, 15 ТБ/рік, доступ лише за ключем. Wide-column ідеально лягає на «всі лайки поста».</td></tr>
+        <tr><td>Лічильники лайків</td><td><b>Redis</b> + періодичний flush у <code>posts</code></td><td><code>COUNT(*)</code> по мільйонах рядків на кожен показ — неможливо.</td></tr>
+        <tr><td>Стрічки</td><td><b>Redis Cluster</b> (ZSET на користувача)</td><td>Читання за 1–2 мс, готовий відсортований список id. Втрата кешу не смертельна: стрічку можна перебудувати.</td></tr>
+        <tr><td>Фото</td><td><b>S3</b> + <b>CDN</b></td><td>Петабайти, дешево, 11 дев'яток durability; роздача з edge-серверів поруч з користувачем.</td></tr>
+        <tr><td>Події</td><td><b>Kafka</b></td><td>Асинхронний fan-out, обробка фото, сповіщення; можна перечитати історію (<a href="25-system-design.html#s7">черги, розділ 7</a>).</td></tr>
+      </table></div>
+
+      <div class="callout info"><div class="ic">🆔</div><div class="body">
+        <b>Чому Snowflake-id, а не автоінкремент.</b> На десятках шардів автоінкремент не унікальний глобально. Snowflake
+        (час у мілісекундах + id машини + лічильник) генерується без координації і <b>сортується за часом</b>, тож id можна
+        використовувати як score у ZSET і як курсор. Детальніше — <a href="25-system-design.html#catA">туторіал 25, кейс 05 «розподілений генератор ID»</a>.
+      </div></div>
+    </section>
+
+    <!-- ============ S7 ============ -->
+    <section id="s7">
+      <h2><span class="num">07</span> Архітектура: сервіси та їх взаємодія</h2>
+      <p class="section-desc">Ділимо систему за доменами, бо в них різне навантаження й різні сховища. Gateway, балансування й stateless-сервіси — <a href="25-system-design.html#s3">розділ 3</a>, <a href="25-system-design.html#s2">розділ 2</a> і <a href="25-system-design.html#s10">розділ 10</a> туторіалу 25.</p>
+
+      <figure class="diagram">
+        <svg viewBox="0 0 760 580" role="img" aria-label="Архітектура: клієнт, CDN, S3, API Gateway, сервіси Follow, Post, Media, Like, Feed, їх сховища, Kafka і воркери fan-out, обробки фото та лічильників">
+          <defs>
+            <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/></marker>
+            <marker id="ev" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--interview)"/></marker>
+            <marker id="md" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--warn)"/></marker>
+          </defs>
+          <g font-size="12" text-anchor="middle">
+            <!-- left column -->
+            <rect x="20" y="30" width="130" height="48" rx="10" fill="var(--card)" stroke="var(--fg-muted)"/>
+            <text x="85" y="59" font-weight="700" fill="currentColor">📱 Клієнт</text>
+            <rect x="20" y="170" width="90" height="44" rx="10" fill="var(--warn-bg)" stroke="var(--warn)"/>
+            <text x="65" y="197" font-weight="700" fill="var(--warn)">CDN</text>
+            <rect x="20" y="320" width="130" height="48" rx="10" fill="var(--warn-bg)" stroke="var(--warn)"/>
+            <text x="85" y="342" font-weight="700" fill="var(--warn)">S3</text>
+            <text x="85" y="358" font-size="10.5" fill="var(--fg-muted)">оригінали + розміри</text>
+
+            <!-- gateway -->
+            <rect x="190" y="30" width="130" height="368" rx="10" fill="var(--accent-soft)" stroke="var(--accent)"/>
+            <text x="255" y="200" font-weight="700" fill="var(--accent)">API Gateway</text>
+            <text x="255" y="218" font-weight="700" fill="var(--accent)">+ балансувальник</text>
+            <text x="255" y="240" font-size="10.5" fill="var(--fg-muted)">auth, rate limit,</text>
+            <text x="255" y="254" font-size="10.5" fill="var(--fg-muted)">маршрутизація</text>
+
+            <!-- services -->
+            <g>
+              <rect x="360" y="30"  width="150" height="48" rx="10" fill="var(--good-bg)" stroke="var(--good)"/>
+              <text x="435" y="59"  font-weight="700" fill="var(--good)">Follow service</text>
+              <rect x="360" y="110" width="150" height="48" rx="10" fill="var(--good-bg)" stroke="var(--good)"/>
+              <text x="435" y="139" font-weight="700" fill="var(--good)">Post service</text>
+              <rect x="360" y="190" width="150" height="48" rx="10" fill="var(--good-bg)" stroke="var(--good)"/>
+              <text x="435" y="212" font-weight="700" fill="var(--good)">Media service</text>
+              <text x="435" y="228" font-size="10.5" fill="var(--fg-muted)">видає presigned URL</text>
+              <rect x="360" y="270" width="150" height="48" rx="10" fill="var(--good-bg)" stroke="var(--good)"/>
+              <text x="435" y="299" font-weight="700" fill="var(--good)">Like service</text>
+              <rect x="360" y="350" width="150" height="48" rx="10" fill="var(--good-bg)" stroke="var(--good)"/>
+              <text x="435" y="372" font-weight="700" fill="var(--good)">Feed service</text>
+              <text x="435" y="388" font-size="10.5" fill="var(--fg-muted)">лише читання</text>
+            </g>
+
+            <!-- stores -->
+            <g>
+              <rect x="590" y="30"  width="150" height="48" rx="10" fill="var(--info-bg)" stroke="var(--info)"/>
+              <text x="665" y="52"  font-weight="700" fill="var(--info)">Postgres</text>
+              <text x="665" y="68"  font-size="10.5" fill="var(--fg-muted)">users · following/ers</text>
+              <rect x="590" y="110" width="150" height="48" rx="10" fill="var(--info-bg)" stroke="var(--info)"/>
+              <text x="665" y="132" font-weight="700" fill="var(--info)">Postgres (шарди)</text>
+              <text x="665" y="148" font-size="10.5" fill="var(--fg-muted)">posts</text>
+              <rect x="590" y="270" width="150" height="48" rx="10" fill="var(--info-bg)" stroke="var(--info)"/>
+              <text x="665" y="292" font-weight="700" fill="var(--info)">Cassandra + Redis</text>
+              <text x="665" y="308" font-size="10.5" fill="var(--fg-muted)">likes · лічильники</text>
+              <rect x="590" y="350" width="150" height="48" rx="10" fill="var(--fun-bg)" stroke="var(--fun)"/>
+              <text x="665" y="372" font-weight="700" fill="var(--fun)">Redis Cluster</text>
+              <text x="665" y="388" font-size="10.5" fill="var(--fg-muted)">feed:{user_id} ZSET</text>
+            </g>
+
+            <!-- kafka + workers -->
+            <rect x="360" y="440" width="380" height="40" rx="10" fill="var(--interview-bg)" stroke="var(--interview)"/>
+            <text x="550" y="458" font-weight="700" fill="var(--interview)">Kafka</text>
+            <text x="550" y="473" font-size="10" fill="var(--interview)">post.created · post.deleted · follow.changed · like.created</text>
+            <rect x="360" y="516" width="120" height="44" rx="10" fill="var(--card)" stroke="var(--interview)"/>
+            <text x="420" y="536" font-weight="700" fill="currentColor">Image workers</text>
+            <text x="420" y="551" font-size="10" fill="var(--fg-muted)">ресайз, стиснення</text>
+            <rect x="490" y="516" width="120" height="44" rx="10" fill="var(--card)" stroke="var(--interview)"/>
+            <text x="550" y="536" font-weight="700" fill="currentColor">Counter flush</text>
+            <text x="550" y="551" font-size="10" fill="var(--fg-muted)">Redis → posts</text>
+            <rect x="620" y="516" width="120" height="44" rx="10" fill="var(--card)" stroke="var(--interview)"/>
+            <text x="680" y="536" font-weight="700" fill="currentColor">Fan-out workers</text>
+            <text x="680" y="551" font-size="10" fill="var(--fg-muted)">пишуть у стрічки</text>
+          </g>
+
+          <!-- sync arrows -->
+          <g stroke="var(--accent)" stroke-width="1.6" fill="none" marker-end="url(#ar)">
+            <line x1="150" y1="54" x2="188" y2="54"/>
+            <line x1="320" y1="54"  x2="358" y2="54"/>
+            <line x1="320" y1="134" x2="358" y2="134"/>
+            <line x1="320" y1="214" x2="358" y2="214"/>
+            <line x1="320" y1="294" x2="358" y2="294"/>
+            <line x1="320" y1="374" x2="358" y2="374"/>
+            <line x1="510" y1="54"  x2="588" y2="54"/>
+            <line x1="510" y1="134" x2="588" y2="134"/>
+            <line x1="510" y1="294" x2="588" y2="294"/>
+            <line x1="510" y1="374" x2="588" y2="374"/>
+            <path d="M 575 374 V 150 H 588"/>
+          </g>
+          <text x="579" y="250" font-size="9.5" fill="var(--fg-muted)" transform="rotate(-90 579 250)" text-anchor="middle">гідратація постів</text>
+
+          <!-- media arrows -->
+          <g stroke="var(--warn)" stroke-width="1.6" fill="none">
+            <line x1="65" y1="78" x2="65" y2="168" marker-end="url(#md)"/>
+            <line x1="65" y1="214" x2="65" y2="318" marker-end="url(#md)" stroke-dasharray="2,0"/>
+            <line x1="135" y1="78" x2="135" y2="318" marker-end="url(#md)" stroke-dasharray="5,4"/>
+            <path d="M 360 538 H 85 V 370" marker-end="url(#md)"/>
+          </g>
+          <text x="58" y="125" font-size="10" fill="var(--warn)" text-anchor="end" transform="rotate(-90 58 125)">GET фото</text>
+          <text x="58" y="268" font-size="10" fill="var(--warn)" text-anchor="middle" transform="rotate(-90 58 268)">origin</text>
+          <text x="147" y="200" font-size="10" fill="var(--warn)" text-anchor="middle" transform="rotate(-90 147 200)">PUT напряму (presigned)</text>
+
+          <!-- events -->
+          <g stroke="var(--interview)" stroke-width="1.6" fill="none" stroke-dasharray="5,4">
+            <path d="M 510 66 H 548 V 438" marker-end="url(#ev)"/>
+            <path d="M 510 146 H 548"/>
+            <path d="M 510 306 H 548"/>
+            <line x1="420" y1="480" x2="420" y2="514" marker-end="url(#ev)"/>
+            <line x1="550" y1="480" x2="550" y2="514" marker-end="url(#ev)"/>
+            <line x1="680" y1="480" x2="680" y2="514" marker-end="url(#ev)"/>
+            <path d="M 740 538 H 752 V 374 H 742" marker-end="url(#ev)"/>
+          </g>
+
+          <!-- legend -->
+          <g font-size="10.5" fill="var(--fg-muted)">
+            <line x1="20" y1="420" x2="44" y2="420" stroke="var(--accent)" stroke-width="2"/><text x="50" y="424">синхронний виклик</text>
+            <line x1="20" y1="442" x2="44" y2="442" stroke="var(--interview)" stroke-width="2" stroke-dasharray="5,4"/><text x="50" y="446">асинхронна подія</text>
+            <line x1="20" y1="464" x2="44" y2="464" stroke="var(--warn)" stroke-width="2"/><text x="50" y="468">медіа</text>
+          </g>
+        </svg>
+        <figcaption>Follow, Post і Like публікують події в Kafka (фіолетова шина). Воркери асинхронно роблять важку роботу: ресайз фото, запис поста в стрічки підписників, скидання лічильників. Фото йдуть повз наші сервери: завантаження прямо в S3, роздача з CDN.</figcaption>
+      </figure>
+
+      <div class="cheat"><table>
+        <tr><th>Сервіс</th><th>Відповідальність</th><th>Пише / читає</th><th>Навантаження</th></tr>
+        <tr><td><b>Follow</b></td><td>Підписка, відписка, списки підписників</td><td>Postgres <code>following</code>/<code>followers</code>; подія <code>follow.changed</code></td><td>Низьке</td></tr>
+        <tr><td><b>Post</b></td><td>Створення й видалення постів, профіль</td><td>Postgres <code>posts</code>; подія <code>post.created</code> / <code>post.deleted</code></td><td>~100–300 RPS запису</td></tr>
+        <tr><td><b>Media</b></td><td>Presigned URL, статус обробки</td><td>S3 (через воркери)</td><td>Трафік повз сервіс</td></tr>
+        <tr><td><b>Like</b></td><td>Лайк, зняття лайка, «чи лайкнув я»</td><td>Cassandra, Redis INCR; подія <code>like.created</code></td><td>~10–30K RPS</td></tr>
+        <tr><td><b>Feed</b></td><td>Збирає сторінку стрічки</td><td>Redis ZSET → батч-читання постів, лічильників, лайків</td><td>~10–30K RPS читання</td></tr>
+      </table></div>
+
+      <div class="callout fun"><div class="ic">🧩</div><div class="body">
+        <b>Аналогія для фронтендера.</b> Сервіси спілкуються подіями, як компоненти через event bus або Redux-екшени: Post service
+        «диспатчить» <code>post.created</code> і не знає, хто слухає. Сьогодні слухають fan-out і сповіщення, завтра додасться
+        модерація, і Post service при цьому не змінюється.
+      </div></div>
+    </section>
+
+    <!-- ============ S8 ============ -->
+    <section id="s8">
+      <h2><span class="num">08</span> Потоки крок за кроком</h2>
+      <p class="section-desc">На співбесіді проведіть пальцем по схемі кожен сценарій. Так ви перевіряєте, що жодна стрілка не забута.</p>
+
+      <h3>A. Публікація поста</h3>
+      <ol>
+        <li>Клієнт: <code>POST /v1/media/upload-urls</code> → Media service повертає presigned URL на 15 хв.</li>
+        <li>Клієнт вантажить фото <b>напряму в S3</b>. Наші сервери не пропускають через себе 13 ТБ/день.</li>
+        <li>S3 генерує подію «об'єкт створено» → Image workers роблять 3 розміри (150 px, 640 px, 1080 px), WebP/AVIF і зберігають їх поруч.</li>
+        <li>Клієнт: <code>POST /v1/posts</code> з <code>media_ids</code> і <code>Idempotency-Key</code>. Post service пише рядок у шард автора, генерує Snowflake-id і відповідає <b>201</b>.</li>
+        <li>Post service публікує <code>post.created</code> у Kafka. Публікація ненадійна, якщо зробити її окремо від запису в БД, тому використовуйте <b>transactional outbox</b>: подію пишемо в ту саму транзакцію, окремий процес відправляє її в Kafka.</li>
+        <li>Fan-out workers читають підписників автора і додають <code>post_id</code> у <code>feed:{follower}</code> кожного з них (для «зірок» — ні, див. розділ 9).</li>
+      </ol>
+
+      <h3>B. Підписка / відписка</h3>
+      <ol>
+        <li><code>PUT /v1/users/42/follow</code> → Follow service пише в обидві таблиці (<code>following</code> і <code>followers</code>). Вставка ідемпотентна: <code>ON CONFLICT DO NOTHING</code>.</li>
+        <li>Оновлює лічильники <code>following_count</code> / <code>follower_count</code> асинхронно або атомарним інкрементом.</li>
+        <li>Подія <code>follow.changed</code> → воркер <b>дозаповнює стрічку</b>: додає останні ~20 постів нового автора, щоб стрічка не була порожньою.</li>
+        <li>При відписці пости автора <b>не обов'язково</b> видаляти з ZSET одразу: Feed service відфільтрує їх при читанні (лінива очистка), а воркер прибере у фоні.</li>
+      </ol>
+
+      <h3>C. Лайк</h3>
+      <ol>
+        <li><code>PUT /v1/posts/{id}/like</code> → Like service робить вставку в <code>likes_by_post</code> і <code>likes_by_user</code>. Повтор не змінює стан.</li>
+        <li>Лише якщо рядок справді новий — <code>INCR likes:count:{post_id}</code> у Redis.</li>
+        <li>Counter flush воркер раз на N секунд переносить лічильники в <code>posts.like_count</code> пачками.</li>
+        <li>Подія <code>like.created</code> → сервіс сповіщень (поза скоупом) надсилає «вас лайкнули».</li>
+      </ol>
+
+      <h3>D. Читання стрічки (гарячий шлях)</h3>
+      <ol>
+        <li><code>GET /v1/feed?cursor=X</code> → Feed service: <code>ZREVRANGEBYSCORE feed:{me} (X -inf LIMIT 0 20</code> → 20 id за ~1 мс.</li>
+        <li>Додає свіжі пости «зірок», на яких я підписаний (pull, розділ 9), і зливає списки за id.</li>
+        <li><b>Гідратація:</b> батч-запит постів за id (спершу кеш постів у Redis, промахи — в Postgres), авторів, лічильників, <code>liked_by_me</code> (один батч у <code>likes_by_user</code>).</li>
+        <li>Відкидає видалені пости й пости авторів, від яких я відписався, і повертає 20 елементів та <code>next_cursor</code> = id останнього.</li>
+        <li>URL фото — це адреси CDN, тож браузер тягне картинки вже не з наших серверів.</li>
+      </ol>
+      <div class="callout warn"><div class="ic">🐢</div><div class="body">
+        <b>Холодний старт:</b> якщо <code>feed:{me}</code> немає в Redis (неактивний користувач, кеш вичищено), Feed service збирає стрічку
+        pull-ом з постів підписок, віддає її і кладе в кеш. Перше відкриття повільніше, наступні швидкі.
+      </div></div>
+    </section>
+
+    <div class="part-divider"><div class="line"></div><div class="label">Частина III · Deep dive</div><div class="line"></div></div>
+
+    <!-- ============ S9 ============ -->
+    <section id="s9">
+      <h2><span class="num">09</span> Стрічка: fan-out on write, on read і гібрид</h2>
+      <p class="section-desc">Головне питання цієї задачі. Коротка версія є в <a href="25-system-design.html#catA">туторіалі 25, кейс 04 «стрічка новин»</a>, детальна — у <a href="../system-design/10-classic-feed-chat.html">System Design 10</a>.</p>
+
+      <figure class="diagram">
+        <svg viewBox="0 0 720 270" role="img" aria-label="Порівняння: fan-out on write копіює пост у стрічки підписників при публікації; fan-out on read збирає стрічку з постів підписок при читанні">
+          <g font-size="12" text-anchor="middle">
+            <text x="175" y="20" font-weight="700" fill="var(--good)">Push · fan-out on write</text>
+            <text x="545" y="20" font-weight="700" fill="var(--info)">Pull · fan-out on read</text>
+            <line x1="360" y1="10" x2="360" y2="260" stroke="var(--border)" stroke-dasharray="4,4"/>
+
+            <!-- push -->
+            <rect x="115" y="40" width="120" height="40" rx="9" fill="var(--good-bg)" stroke="var(--good)"/>
+            <text x="175" y="65" font-weight="700" fill="var(--good)">✍️ Автор постить</text>
+            <rect x="20"  y="150" width="90" height="40" rx="9" fill="var(--card)" stroke="var(--fg-muted)"/>
+            <text x="65"  y="175" fill="currentColor">feed:Аня</text>
+            <rect x="130" y="150" width="90" height="40" rx="9" fill="var(--card)" stroke="var(--fg-muted)"/>
+            <text x="175" y="175" fill="currentColor">feed:Богдан</text>
+            <rect x="240" y="150" width="90" height="40" rx="9" fill="var(--card)" stroke="var(--fg-muted)"/>
+            <text x="285" y="175" fill="currentColor">feed:Віра</text>
+            <g stroke="var(--good)" stroke-width="1.6" fill="none">
+              <line x1="160" y1="80" x2="70" y2="148"/><line x1="175" y1="80" x2="175" y2="148"/><line x1="190" y1="80" x2="280" y2="148"/>
+            </g>
+            <text x="175" y="215" font-size="11" fill="var(--fg-muted)">запис: N підписників операцій</text>
+            <text x="175" y="232" font-size="11" fill="var(--fg-muted)">читання: 1 ZRANGE ⚡</text>
+            <text x="175" y="252" font-size="11" fill="var(--bad)">зірка зі 100M = 100M записів 💥</text>
+
+            <!-- pull -->
+            <rect x="485" y="190" width="120" height="40" rx="9" fill="var(--info-bg)" stroke="var(--info)"/>
+            <text x="545" y="215" font-weight="700" fill="var(--info)">👀 Читач відкрив</text>
+            <rect x="390" y="50" width="90" height="40" rx="9" fill="var(--card)" stroke="var(--fg-muted)"/>
+            <text x="435" y="75" fill="currentColor">пости A</text>
+            <rect x="500" y="50" width="90" height="40" rx="9" fill="var(--card)" stroke="var(--fg-muted)"/>
+            <text x="545" y="75" fill="currentColor">пости B</text>
+            <rect x="610" y="50" width="90" height="40" rx="9" fill="var(--card)" stroke="var(--fg-muted)"/>
+            <text x="655" y="75" fill="currentColor">пости C</text>
+            <g stroke="var(--info)" stroke-width="1.6" fill="none">
+              <line x1="530" y1="190" x2="440" y2="92"/><line x1="545" y1="190" x2="545" y2="92"/><line x1="560" y1="190" x2="650" y2="92"/>
+            </g>
+            <text x="392" y="150" font-size="11" text-anchor="start" fill="var(--fg-muted)">злиття за часом</text>
+            <text x="392" y="166" font-size="11" text-anchor="start" fill="var(--fg-muted)">на кожне відкриття</text>
+            <text x="545" y="252" font-size="11" fill="var(--bad)">200 підписок = 200 запитів на кожне відкриття 🐢</text>
+          </g>
+        </svg>
+        <figcaption>Push переносить роботу на момент запису, pull — на момент читання. При співвідношенні читань і записів 100 : 1 вигідніше платити при записі, крім авторів з мільйонами підписників.</figcaption>
+      </figure>
+
+      <div class="cheat"><table>
+        <tr><th></th><th>Push (on write)</th><th>Pull (on read)</th><th>Гібрид ✅</th></tr>
+        <tr><td>Читання стрічки</td><td>⚡ 1 запит у Redis</td><td>🐢 N запитів + злиття</td><td>⚡ Redis + кілька «зірок»</td></tr>
+        <tr><td>Публікація</td><td>N записів (N = підписники)</td><td>1 запис</td><td>N записів, але лише для звичайних авторів</td></tr>
+        <tr><td>«Зірка» зі 100M</td><td>💥 100M записів, хвилини затримки</td><td>✅ без проблем</td><td>✅ її пости тягнуться pull-ом</td></tr>
+        <tr><td>Пам'ять</td><td>Багато: стрічка на кожного</td><td>Мало</td><td>Стрічки лише для активних</td></tr>
+        <tr><td>Свіжість</td><td>Секунди (черга)</td><td>Миттєво</td><td>Секунди</td></tr>
+      </table></div>
+
+      <p><b>Гібрид у деталях:</b></p>
+      <ul>
+        <li>Автор з <b>< ~100K підписників</b> → push: fan-out workers пишуть <code>post_id</code> у ZSET кожного підписника.</li>
+        <li>Автор з <b>> ~100K</b> («зірка») → його пости не розсилаємо. Feed service при читанні бере останні пости зірок, на яких я підписаний (зазвичай їх кілька), з кешу <code>posts:by_author:{id}</code> і зливає зі стрічкою.</li>
+        <li><b>Неактивних</b> (не заходили 30+ днів) пропускаємо при fan-out: їм стрічку збере pull при поверненні. Це заощаджує більшість записів і пам'яті.</li>
+        <li>ZSET обрізаємо до ~500 останніх id (<code>ZREMRANGEBYRANK feed:{u} 0 -501</code>). Хто доскролив далі — дочитуємо pull-ом з Postgres.</li>
+      </ul>
+
+      <div class="callout fun"><div class="ic">⚛️</div><div class="body">
+        <b>Аналогія для фронтендера:</b> push — це <b>SSG / ISR</b> (сторінку генеруємо заздалегідь, коли змінились дані, а віддаємо миттєво).
+        Pull — це <b>SSR</b> (рахуємо на кожен запит). Гібрид — як Next.js, де популярні сторінки пререндерені, а рідкісні рендеряться на льоту.
+        А «зірка» — сторінка, яку довелося б перегенерувати для 100M користувачів після кожної правки.
+      </div></div>
+    </section>
+
+    <!-- ============ S10 ============ -->
+    <section id="s10">
+      <h2><span class="num">10</span> Лайки й гарячі лічильники</h2>
+      <p class="section-desc">Пост зірки отримує десятки тисяч лайків за хвилину. Інкремент одного рядка в Postgres перетворюється на чергу блокувань: <b>hot key</b>.</p>
+      <div class="cheat"><table>
+        <tr><th>Підхід</th><th>Як працює</th><th>Плюси / мінуси</th></tr>
+        <tr><td><code>UPDATE posts SET like_count = like_count + 1</code></td><td>Інкремент у БД на кожен лайк</td><td>Просто, точно. На гарячому пості рядок блокується, і запити стоять у черзі ❌</td></tr>
+        <tr><td><code>COUNT(*)</code> при читанні</td><td>Рахуємо рядки <code>likes</code></td><td>Завжди точно, але мільйони рядків на кожен показ стрічки ❌</td></tr>
+        <tr><td><b>Redis INCR + flush</b> ✅</td><td>Інкремент у Redis (~100K ops/s на ноду), воркер раз на 5–10 с пише в БД</td><td>Швидко; лічильник відстає на секунди, а при падінні Redis можна перерахувати з <code>likes</code></td></tr>
+        <tr><td>Шардовані лічильники</td><td><code>likes:count:{post}:{0..15}</code>, інкремент у випадковий шард, читання — сума</td><td>Для екстремально гарячих ключів, коли навіть одна нода Redis — вузьке місце</td></tr>
+      </table></div>
+      <p><b>«Чи лайкнув я»</b> для 20 постів стрічки — один батч-запит у <code>likes_by_user</code> за (my_id, post_id IN …). Перевіряти
+      через <code>likes_by_post</code> не можна: у зірки там мільйони рядків.</p>
+      <p>Це та сама ідея, що й асинхронна обробка в <a href="25-system-design.html#s7">розділі 7</a>: точність у реальному часі обмінюємо на пропускну здатність,
+      бо на кроці уточнень інтерв'юер погодився на приблизні лічильники.</p>
+    </section>
+
+    <!-- ============ S11 ============ -->
+    <section id="s11">
+      <h2><span class="num">11</span> Медіа, вузькі місця й надійність</h2>
+      <p class="section-desc">Пройдіться по схемі й запитайте себе: «що, якщо цей блок впаде або отримає ×10 трафіку?»</p>
+      <div class="cheat"><table>
+        <tr><th>Місце</th><th>Ризик</th><th>Рішення</th><th>Теорія</th></tr>
+        <tr><td>Фото</td><td>Петабайти, 240 Гбіт/с роздачі</td><td>S3 + CDN; імена файлів незмінні (<code>m_81_640.webp</code>) → <code>Cache-Control: immutable</code>; кілька розмірів, браузер бере потрібний через <code>srcset</code></td><td><a href="25-system-design.html#s5">Кеш і CDN, розділ 5</a></td></tr>
+        <tr><td>Postgres posts</td><td>Один сервер не витримає обсягу</td><td>Шардинг за author_id, репліки на читання; кеш постів у Redis</td><td><a href="25-system-design.html#s6">Масштабування БД, розділ 6</a></td></tr>
+        <tr><td>Автор не бачить свій пост</td><td>Replication lag: пост на primary, читання з репліки</td><td><b>Read-your-own-writes:</b> Feed service домішує власні пости автора за останні хвилини з primary або з відповіді клієнта</td><td><a href="25-system-design.html#s4">CAP, розділ 4</a></td></tr>
+        <tr><td>Kafka / fan-out відстає</td><td>Пости з'являються у стрічках із затримкою</td><td>Автоскейлінг воркерів за lag; ідемпотентний ZADD; DLQ для «отруйних» повідомлень</td><td><a href="25-system-design.html#s7">Черги, розділ 7</a></td></tr>
+        <tr><td>Redis стрічок упав</td><td>Порожні стрічки</td><td>Redis Cluster з репліками; fallback на pull з Postgres (повільніше, але працює)</td><td><a href="25-system-design.html#s9">Надійність, розділ 9</a></td></tr>
+        <tr><td>Боти лайкають тисячі постів</td><td>Спам і навантаження</td><td>Rate limiting на gateway: на користувача й на IP</td><td><a href="25-system-design.html#s8">Rate limiting, розділ 8</a></td></tr>
+        <tr><td>Каскадні відмови</td><td>Повільний Like service гальмує стрічку</td><td>Таймаути, circuit breaker; без лічильників стрічка все одно віддається (graceful degradation)</td><td><a href="25-system-design.html#s9">Розділ 9</a></td></tr>
+        <tr><td>Що моніторимо</td><td>—</td><td>p99 стрічки, Kafka consumer lag, hit ratio кешу, помилки завантаження, час від посту до появи в стрічці</td><td><a href="25-system-design.html#s11">Спостережуваність, розділ 11</a></td></tr>
+      </table></div>
+    </section>
+
+    <!-- ============ S12 ============ -->
+    <section id="s12">
+      <h2><span class="num">12</span> Як це виглядає в Python</h2>
+      <p class="section-desc">На співбесіді код зазвичай не просять, але 10 рядків псевдокоду fan-out і читання стрічки добре показують, що ви розумієте механіку. Стек: FastAPI + asyncpg + redis-py + aiokafka.</p>
+
+      <div class="codecard"><div class="bar"><span class="path">fanout_worker.py — консьюмер post.created</span></div>
+<pre><code><span class="tok-kw">CELEBRITY</span> = <span class="tok-num">100_000</span>
+<span class="tok-kw">FEED_LEN</span> = <span class="tok-num">500</span>
+
+<span class="tok-kw">async def</span> <span class="tok-def">handle_post_created</span>(event: <span class="tok-self">dict</span>) -&gt; <span class="tok-kw">None</span>:
+    author, post_id = event[<span class="tok-str">"author_id"</span>], event[<span class="tok-str">"post_id"</span>]
+    <span class="tok-kw">if</span> <span class="tok-kw">await</span> follower_count(author) &gt;= CELEBRITY:
+        <span class="tok-kw">return</span>                                   <span class="cmt"># зірки: pull при читанні</span>
+    <span class="tok-kw">async for</span> batch <span class="tok-kw">in</span> active_followers(author, batch_size=<span class="tok-num">1000</span>):
+        pipe = redis.pipeline(transaction=<span class="tok-kw">False</span>)
+        <span class="tok-kw">for</span> follower <span class="tok-kw">in</span> batch:
+            key = <span class="tok-str">f"feed:</span>{follower}<span class="tok-str">"</span>
+            pipe.zadd(key, {post_id: post_id})      <span class="cmt"># ідемпотентно: повтор події не дублює</span>
+            pipe.zremrangebyrank(key, <span class="tok-num">0</span>, -FEED_LEN - <span class="tok-num">1</span>)
+        <span class="tok-kw">await</span> pipe.execute()                     <span class="cmt"># 1000 підписників = 1 round trip</span></code></pre></div>
+
+      <div class="codecard"><div class="bar"><span class="path">feed_service.py — GET /v1/feed</span></div>
+<pre><code><span class="tok-deco">@app.get</span>(<span class="tok-str">"/v1/feed"</span>)
+<span class="tok-kw">async def</span> <span class="tok-def">get_feed</span>(me: <span class="tok-self">int</span> = Depends(current_user), cursor: <span class="tok-self">int</span> | <span class="tok-kw">None</span> = <span class="tok-kw">None</span>, limit: <span class="tok-self">int</span> = <span class="tok-num">20</span>):
+    top = <span class="tok-str">f"(</span>{cursor}<span class="tok-str">"</span> <span class="tok-kw">if</span> cursor <span class="tok-kw">else</span> <span class="tok-str">"+inf"</span>
+    pushed = <span class="tok-kw">await</span> redis.zrevrangebyscore(<span class="tok-str">f"feed:</span>{me}<span class="tok-str">"</span>, top, <span class="tok-str">"-inf"</span>, start=<span class="tok-num">0</span>, num=limit)
+    <span class="tok-kw">if not</span> pushed <span class="tok-kw">and</span> cursor <span class="tok-kw">is None</span>:
+        pushed = <span class="tok-kw">await</span> rebuild_feed_from_db(me)    <span class="cmt"># холодний старт</span>
+    stars = <span class="tok-kw">await</span> celebrity_posts(me, before=cursor, limit=limit)   <span class="cmt"># pull для зірок</span>
+    ids = heapq.nlargest(limit, {<span class="tok-self">int</span>(i) <span class="tok-kw">for</span> i <span class="tok-kw">in</span> pushed} | <span class="tok-self">set</span>(stars))
+
+    posts, counts, liked = <span class="tok-kw">await</span> asyncio.gather(  <span class="cmt"># гідратація паралельно</span>
+        get_posts(ids), get_like_counts(ids), get_liked_by(me, ids))
+    items = [render(p, counts, liked) <span class="tok-kw">for</span> p <span class="tok-kw">in</span> posts <span class="tok-kw">if</span> visible(p, me)]
+    <span class="tok-kw">return</span> {<span class="tok-str">"items"</span>: items, <span class="tok-str">"next_cursor"</span>: ids[-<span class="tok-num">1</span>] <span class="tok-kw">if</span> ids <span class="tok-kw">else</span> <span class="tok-kw">None</span>}</code></pre></div>
+
+      <div class="callout info"><div class="ic">🔗</div><div class="body">
+        <b>Зв'язок з цим проєктом.</b> Той самий патерн «відповісти швидко, важке — у воркер через чергу» використовується в
+        AI Delivery Planner для генерації маршрутів (<a href="25-system-design.html#catB">туторіал 25, категорія B</a>). Async-код і
+        <code>asyncio.gather</code> — <a href="06-gil-and-concurrency.html">туторіал 6</a>, FastAPI — <a href="31-fastapi-deep-dive.html">туторіал 31</a>,
+        Redis-структури (ZSET, pipeline) — <a href="20-redis.html">туторіал 20</a>.
+      </div></div>
+    </section>
+
+    <!-- ============ QA ============ -->
+    <section id="qa">
+      <div class="cat-head"><div class="cat-letter">?</div><h2 style="margin:0;">13. Часті додаткові питання інтерв'юера</h2></div>
+      <p class="section-desc">Після основної схеми інтерв'юер «штовхає» дизайн у різні боки. Відповідайте коротко: рішення → компроміс.</p>
+
+      <details class="qa"><summary><span class="qnum">01</span><span class="difficulty core">База</span>Чому не зібрати стрічку одним SQL-запитом з JOIN?</summary><div class="a">
+        <p><code>SELECT … FROM posts JOIN following … WHERE follower_id = me ORDER BY created_at DESC LIMIT 20</code> працює на одному сервері
+        і тисячах користувачів. На нашому масштабі <code>posts</code> і <code>following</code> лежать на різних шардах, тож JOIN став би
+        scatter-gather по десятках серверів на кожен із 10K запитів за секунду. Передобчислена стрічка в Redis — 1 мс.</p>
+        <div class="checks"><b>🎯 Варто сказати:</b> «Для MVP я б почав саме з JOIN, а до кешу стрічок перейшов би, коли p99 перевищить ціль».</div>
+      </div></details>
+
+      <details class="qa"><summary><span class="qnum">02</span><span class="difficulty sys">Системний дизайн</span>Як зробити ранжовану стрічку замість хронологічної?</summary><div class="a">
+        <p>Двоетапна схема: <b>candidate generation</b> (ті самі ~500 id з ZSET + зірки) → <b>ranking</b>. Окремий сервіс оцінює кожного кандидата
+        моделлю за фічами: близькість до автора, вік поста, лайки за першу годину, тип контенту. Потім сортує й віддає топ-20. Курсор тоді не id, а
+        позиція в знімку ранжування, який кешується на сесію.</p>
+      </div></details>
+
+      <details class="qa"><summary><span class="qnum">03</span><span class="difficulty core">База</span>Як видалити пост з усіх стрічок?</summary><div class="a">
+        <p>Позначаємо <code>deleted_at</code> (soft delete) і публікуємо <code>post.deleted</code>. Feed service при гідратації відкидає видалені,
+        тож користувач більше не бачить пост одразу. Фоновий воркер прибирає id з ZSET, а фото з CDN — інвалідацією й видаленням з S3 за політикою.
+        Розсилати <code>ZREM</code> у мільйони стрічок синхронно не потрібно.</p>
+      </div></details>
+
+      <details class="qa"><summary><span class="qnum">04</span><span class="difficulty adv">Просунуте</span>Що, якщо зірка зі 100M підписників підпише ще й звичайних авторів — як зливати?</summary><div class="a">
+        <p>У звичайного користувача зазвичай 0–10 підписок на зірок. Для кожної беремо останні ~20 постів з кешу <code>posts:by_author:{id}</code>
+        (він гарячий, бо його читають мільйони) і зливаємо з ZSET як відсортовані списки: <code>heapq.merge</code> / <code>nlargest</code>.
+        Якщо підписок на зірок сотні, обмежуємо їх кількість або переводимо таких читачів на окремий шлях.</p>
+      </div></details>
+
+      <details class="qa"><summary><span class="qnum">05</span><span class="difficulty sys">Системний дизайн</span>Як шардувати підписки, щоб і «на кого я підписаний», і «хто підписаний на мене» були швидкими?</summary><div class="a">
+        <p>Денормалізація: дві таблиці, <code>following</code> шардиться за follower_id, <code>followers</code> — за followee_id. Кожен запит іде
+        в один шард. Ціна — подвійний запис і ризик розсинхрону, тому пишемо через outbox / подію з ретраями й періодично звіряємо.</p>
+      </div></details>
+
+      <details class="qa"><summary><span class="qnum">06</span><span class="difficulty trick">Каверзне</span>Kafka недоступна 10 хвилин. Що відбувається?</summary><div class="a">
+        <p>Пости зберігаються, бо запис у БД іде першим, а подія — в outbox-таблиці тієї ж транзакції. Нові пости 10 хвилин не з'являються
+        в чужих стрічках, а автор бачить свої завдяки read-your-own-writes. Після відновлення outbox-relay досилає події, fan-out наздоганяє.
+        Ідемпотентний <code>ZADD</code> гарантує, що дублікати нічого не зламають.</p>
+      </div></details>
+
+      <details class="qa"><summary><span class="qnum">07</span><span class="difficulty core">База</span>Скільки пам'яті потрібно Redis під стрічки?</summary><div class="a">
+        <p>Запис ZSET ≈ 60–80 байт. 100M активних × 500 id × ~70 Б ≈ <b>3.5 ТБ</b>. Тримаємо стрічки лише для активних за останні дні
+        (наприклад 40% → ~1.4 ТБ) і скорочуємо довжину до 300 → ≈ 0.8 ТБ. Це кластер з ~30–40 нод по 32 ГБ з репліками. Детальніше — задача 1 нижче.</p>
+      </div></details>
+
+      <details class="qa"><summary><span class="qnum">08</span><span class="difficulty sys">Системний дизайн</span>Як підтримати приватні акаунти?</summary><div class="a">
+        <p>Підписка отримує статус <code>pending</code> / <code>accepted</code>. Fan-out іде лише accepted-підписникам. Профіль і пости
+        перевіряють право доступу при читанні (кешована перевірка «чи accepted»). Посилання на фото в CDN — підписані URL з коротким TTL, щоб їх не можна було поширити.</p>
+      </div></details>
+
+      <details class="qa"><summary><span class="qnum">09</span><span class="difficulty adv">Просунуте</span>Як додати stories, що зникають через 24 години?</summary><div class="a">
+        <p>Окремий сервіс і сховище з TTL: Cassandra з <code>default_time_to_live = 86400</code> або Redis з <code>EXPIRE</code>. Стрічка stories —
+        це «в кого з моїх підписок є активні stories», тобто pull по невеликій кількості авторів. Медіа — S3 з lifecycle-правилом на видалення.</p>
+      </div></details>
+
+      <details class="qa"><summary><span class="qnum">10</span><span class="difficulty sys">Системний дизайн</span>Як працювати в кількох регіонах?</summary><div class="a">
+        <p>Користувач «живе» в домашньому регіоні: його записи йдуть туди. Пости й медіа асинхронно реплікуються в інші регіони, стрічки
+        будуються локально. CDN — глобальний. Читання завжди локальне, а запис чужого лайку може йти міжрегіонально з затримкою: eventual consistency, на яку ми погодились.</p>
+      </div></details>
+
+      <details class="qa"><summary><span class="qnum">11</span><span class="difficulty trick">Каверзне</span>Підписник відписався, а пост автора все ще в його стрічці. Це баг?</summary><div class="a">
+        <p>Якщо стрічка фільтрується при читанні — ні: Feed service перевіряє, що автор досі в <code>following</code> (кешований set підписок),
+        і відкидає зайве. Фізичне прибирання з ZSET — фонове. Це свідомий компроміс: відписка коштує O(1), а не O(кількість постів автора у стрічці).</p>
+      </div></details>
+
+      <details class="qa"><summary><span class="qnum">12</span><span class="difficulty core">База</span>Моноліт чи мікросервіси для цієї системи?</summary><div class="a">
+        <p>На старті — модульний моноліт з тими ж межами модулів (follow / post / like / feed) і чергою для fan-out. Розділяємо на сервіси, коли
+        модулі масштабуються по-різному: Feed — читання ×100, Like — запис ×100. Аргументи й ціна — <a href="25-system-design.html#s10">розділ 10 туторіалу 25</a>.</p>
+      </div></details>
+    </section>
+
+    <!-- ============ TASKS ============ -->
+    <section id="tasks">
+      <h2><span class="num">14</span> Задачі для самоперевірки</h2>
+      <p class="section-desc">Спробуйте розв'язати самі, потім відкривайте кроки.</p>
+
+      <details class="qa"><summary><span class="qnum">1</span><span class="difficulty core">Розрахунок</span>Скільки серверів Redis потрібно під кеш стрічок?</summary><div class="a">
+        <p><b>Дано:</b> 100M DAU, стрічка — 500 id, запис ZSET ≈ 70 Б, нода — 32 ГБ, з яких 70% під дані, 1 репліка.</p>
+        <p><b>Крок 1.</b> Сирий обсяг: 10<sup>8</sup> × 500 × 70 Б = 3.5·10<sup>12</sup> Б ≈ <b>3.5 ТБ</b>.</p>
+        <p><b>Крок 2.</b> Корисна ємність ноди: 32 × 0.7 ≈ 22 ГБ → 3 500 / 22 ≈ <b>160 primary-нод</b>, з репліками 320. Забагато.</p>
+        <p><b>Крок 3.</b> Оптимізуємо: стрічки лише для активних за 3 дні (≈ 40% → 1.4 ТБ) і довжина 300 замість 500 (× 0.6 → ≈ 0.85 ТБ).</p>
+        <p><b>Крок 4.</b> 850 / 22 ≈ <b>39 primary + 39 реплік ≈ 80 нод</b>. Решта користувачів отримає стрічку pull-ом при поверненні.</p>
+        <div class="checks"><b>🎯 Висновок для співбесіди:</b> «кешувати всіх» — дорого; кешуємо активних і обрізаємо довжину, а холодний старт обслуговуємо pull-ом.</div>
+      </div></details>
+
+      <details class="qa"><summary><span class="qnum">2</span><span class="difficulty adv">Компроміс</span>Чому поріг «зірки» саме ~100K, а не 1M чи 10K?</summary><div class="a">
+        <p><b>Крок 1.</b> Fan-out воркери роблять ~20K ZADD/с у середньому (розділ 4). Пост автора зі 100K підписників = 100K записів ≈ 5 секунд
+        роботи всього пулу, тобто прийнятна затримка «за секунди».</p>
+        <p><b>Крок 2.</b> 1M підписників = 50 секунд і помітна черга для інших постів. 10M — хвилини.</p>
+        <p><b>Крок 3.</b> Але кожна «зірка» додає запит при читанні кожному підписнику. Якщо поріг 10K, «зірок» стає забагато і читання повільнішає.</p>
+        <p><b>Відповідь:</b> поріг — баланс між затримкою fan-out і вартістю злиття при читанні. Його підбирають за метриками (lag черги, p99 стрічки), а не вибирають раз і назавжди.</p>
+      </div></details>
+
+      <details class="qa"><summary><span class="qnum">3</span><span class="difficulty sys">Розширення</span>Додайте коментарі: API, сховище, вплив на стрічку.</summary><div class="a">
+        <p><b>API:</b> <code>POST /v1/posts/{id}/comments</code> (з Idempotency-Key), <code>GET /v1/posts/{id}/comments?cursor=…</code>, <code>DELETE …/comments/{cid}</code>.</p>
+        <p><b>Сховище:</b> Cassandra <code>comments_by_post ((post_id), comment_id DESC)</code>: читаємо завжди «коментарі поста від нових», comment_id — Snowflake.
+        Лічильник <code>comment_count</code> — так само, як лайки: Redis INCR + flush.</p>
+        <p><b>Стрічка:</b> показує лише лічильник і 1–2 останні коментарі, тож гідратація додає один батч-запит. Модерація — ще один консьюмер події <code>comment.created</code>.</p>
+      </div></details>
+    </section>
+
+    <!-- ============ CHEAT ============ -->
+    <section id="cheat">
+      <h2><span class="num">15</span> Шпаргалка: що сказати за 60 секунд</h2>
+      <div class="callout interview"><div class="ic">❗</div><div class="body">
+        <ol style="margin:4px 0 0;">
+          <li><b>Скоуп:</b> пост з фото, підписка, лайк, хронологічна стрічка; DM, stories, пошук — поза скоупом.</li>
+          <li><b>Масштаб:</b> 100M DAU, ~10K RPS стрічки, ~100 RPS постів, 13 ТБ фото на день → read-heavy, CDN обов'язковий.</li>
+          <li><b>API:</b> presigned upload, ідемпотентні PUT для follow/like, курсорна пагінація стрічки.</li>
+          <li><b>Дані:</b> Postgres (users, follows, posts; шардинг), Cassandra (likes), Redis (стрічки, лічильники), S3 + CDN (фото), Kafka (події).</li>
+          <li><b>Стрічка:</b> гібридний fan-out — push для звичайних авторів, pull для зірок, кеш лише для активних.</li>
+          <li><b>Надійність:</b> outbox → Kafka, ідемпотентні консьюмери, read-your-own-writes, fallback на pull, rate limiting, моніторинг lag і p99.</li>
+        </ol>
+      </div></div>
+      <div class="callout info"><div class="ic">📚</div><div class="body">
+        <b>Куди далі:</b> теорія — <a href="25-system-design.html">туторіал 25</a>; інші класичні задачі — <a href="25-system-design.html#catA">25, категорія A</a>
+        і <a href="../system-design/09-classic-url-id-kv.html">System Design 9–12</a>; повний фреймворк співбесіди — <a href="../system-design/01-interview-framework.html">System Design 1</a>;
+        тренування з AI-інтерв'юером — вкладка <a href="../interview-ai/01-python-databases.html">🎙️ Співбесіда з AI</a>.
+      </div></div>
+    </section>
+
+    </article>
+  </div>
+</div>
+
+<footer class="page">
+  Розбір однієї задачі від уточнень до схеми; теорія — у <a href="25-system-design.html">туторіалі 25</a>.
+  Натхнення — <a href="https://medium.com/@tech-logs/design-instagram-the-system-design-series-0cd41257580e" target="_blank" rel="noopener">Design Instagram (tech-logs, Medium)</a>.
+</footer>
+
+<script>
+(function(){
+  var root = document.documentElement, btn = document.getElementById('theme-toggle');
+  if(!btn) return;
+  var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  function current(){
+    var t = root.getAttribute('data-theme');
+    return t === 'light' || t === 'dark' ? t : (mq && mq.matches ? 'dark' : 'light');
+  }
+  function render(){
+    var dark = current() === 'dark';
+    btn.textContent = dark ? '☀️ Світла тема' : '🌙 Темна тема';
+    btn.setAttribute('aria-label', dark ? 'Увімкнути світлу тему' : 'Увімкнути темну тему');
+  }
+  btn.addEventListener('click', function(){
+    var next = current() === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try{ localStorage.setItem('docs-theme', next); }catch(e){}
+    render();
+  });
+  if(mq && mq.addEventListener) mq.addEventListener('change', render);
+  render();
+})();
+</script>
+<script src="../assets/mobile-nav.js"></script>
+</body>
+</html>

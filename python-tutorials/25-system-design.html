@@ -415,6 +415,10 @@
         <a href="14-oop-and-solid.html">14. ООП &amp; SOLID</a>
         <a href="15-serialization-and-numbers.html">15. Серіалізація &amp; числа</a>
         <a href="16-pydantic.html">16. Pydantic</a>
+        <a href="17-databases-fundamentals.html">17. 🗄️ Бази даних: основи</a>
+        <a href="18-databases-interview-qa.html">18. 🗄️ Бази даних: Q&amp;A</a>
+        <a href="19-postgres-storage-and-memory.html">19. 🗄️ Postgres storage &amp; пам'ять</a>
+        <a href="20-redis.html">20. 🗄️ Redis</a>
         <a href="21-route-optimization-or-tools.html">21. OR-Tools &amp; VRP</a>
         <a href="22-multi-tenancy-saas.html">22. Multi-tenancy</a>
         <a href="23-testing-cicd-monitoring-cloud.html">23. Тести, CI/CD, моніторинг</a>
@@ -422,16 +426,13 @@
         <a href="25-system-design.html" class="active">25. Системний дизайн</a>
         <a href="26-sentry-monitoring.html">26. Sentry: моніторинг</a>
         <a href="27-kubernetes.html">27. Kubernetes</a>
-        <a href="30-code-review.html">30. Code Review</a>
-        <a href="31-fastapi-deep-dive.html">31. FastAPI углиб</a>
-        <a href="33-docker.html">33. 🐳 Docker</a>
-        <a href="17-databases-fundamentals.html">17. 🗄️ Бази даних: основи</a>
-        <a href="18-databases-interview-qa.html">18. 🗄️ Бази даних: Q&amp;A</a>
-        <a href="19-postgres-storage-and-memory.html">19. 🗄️ Postgres storage &amp; пам'ять</a>
-        <a href="20-redis.html">20. 🗄️ Redis</a>
         <a href="28-databases-by-example.html">28. 🗄️ Бази даних на прикладі</a>
         <a href="29-race-conditions.html">29. 🗄️ Race conditions</a>
+        <a href="30-code-review.html">30. Code Review</a>
+        <a href="31-fastapi-deep-dive.html">31. FastAPI углиб</a>
         <a href="32-postgres-performance.html">32. 🗄️ Postgres: продуктивність</a>
+        <a href="33-docker.html">33. 🐳 Docker</a>
+        <a href="34-system-design-instagram.html">34. ❗ Системний дизайн: Instagram</a>
       </nav>
       <nav class="nav-links sysdesign">
         <a href="../system-design/01-interview-framework.html">1. Фреймворк співбесіди</a>
@@ -538,6 +539,10 @@
       <li><a href="#catA">A. Класичні системи <span class="toc-count">5</span></a></li>
       <li><a href="#catB">B. Дані, стійкість і власний домен <span class="toc-count">5</span></a></li>
     </ol>
+    <div class="toc-group">Частина III — Приклад</div>
+    <ol>
+      <li><a href="34-system-design-instagram.html">❗ Instagram від А до Я (туторіал 34)</a></li>
+    </ol>
   </aside>
 
   <div class="content-center">
@@ -546,6 +551,13 @@
     <div class="callout info"><div class="ic">🏗️</div><div class="body">
       <b>Це оглядова сторінка.</b> Поглиблена серія для підготовки до співбесід (13 туторіалів зі схемами, задачами й розбором класичних задач)
       лежить на окремій вкладці <a href="../system-design/01-interview-framework.html">🏗️ System Design</a>.
+    </div></div>
+
+    <div class="callout interview"><div class="ic">❗</div><div class="body">
+      <span class="tag">Практичний приклад</span><br>
+      <b>Як усю цю теорію застосувати на співбесіді від початку до кінця</b>, показано в окремому туторіалі
+      <a href="34-system-design-instagram.html"><b>34. ❗ Системний дизайн на прикладі Instagram</b></a>. Там є флоу на 45–60 хв,
+      уточнювальні питання з типовими відповідями, розрахунки, API, вибір баз, схема сервісів, fan-out стрічки й лайки.
     </div></div>
 
     <div class="part-divider"><div class="line"></div><div class="label">Частина I · Теорія</div><div class="line"></div></div>
@@ -999,6 +1011,7 @@ def optimize_routes_task(route_request_id: str) -> None:
       <details class="qa">
         <summary><span class="qnum">04</span><span class="difficulty adv">Просунуте</span>Спроєктуйте стрічку новин / activity feed</summary>
         <div class="a">
+          <p>❗ <b>Повний покроковий розбір цієї задачі</b> (на прикладі Instagram) — <a href="34-system-design-instagram.html#s9">туторіал 34, розділ 9</a>.</p>
           <p><b>Вимоги:</b> користувач бачить хронологічну стрічку подій від тих, на кого
           підписаний; мільйони користувачів, деякі — з мільйонами підписників ("celebrity"-проблема).</p>
           <p><b>Fan-out-on-write:</b> при публікації події вона одразу копіюється в
