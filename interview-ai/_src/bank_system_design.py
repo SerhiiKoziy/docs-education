@@ -1,6 +1,6 @@
 """Question bank: Redis (group of the databases topic) + System Design topic.
 
-Same node format as bank_python_db.py. Links: "20#s3" -> python-tutorials/20-*.html,
+Same node format as bank_python_db.py. Links: "31#s3" -> python-tutorials/20-*.html,
 "sd03#s7" -> system-design/03-*.html.
 Case questions (kind="case") are open-ended design tasks; "given" holds the numbers
 the interviewer reveals when the candidate asks about scale.
@@ -26,7 +26,7 @@ REDIS_GROUP = {
                 ("D-REDIS-LOCK", "Ви згадали локи. Як правильно зробити розподілений лок на Redis?"),
             ],
             red=["Redis багатопотоковий, тому для кожного ключа треба брати лок", "Redis не зберігає дані на диск взагалі"],
-            deep=["20#s0", "20#s1", "20#s2"],
+            deep=["31#s0", "31#s1", "31#s2"],
         ),
         dict(
             id="RD-02", lvl="M",
@@ -41,7 +41,7 @@ REDIS_GROUP = {
             ],
             sub=[("D-STAMPEDE", "TTL однакового розміру на тисячах ключів може створити проблему, коли вони протухнуть разом. Яку і як її уникнути?")],
             red=["Ключ видаляється рівно в момент закінчення TTL"],
-            deep=["20#s3", "sd03#s5"],
+            deep=["31#s3", "sd03#s5"],
         ),
         dict(
             id="RD-03", lvl="M",
@@ -56,7 +56,7 @@ REDIS_GROUP = {
             ],
             sub=[("D-RATE-ALGO", "Розкажіть детальніше про алгоритми rate limiting і їхні trade-offs.")],
             red=["Достатньо INCR і EXPIRE двома окремими командами"],
-            deep=["20#s6", "sd08#s2", "sd08#s3"],
+            deep=["31#s6", "sd08#s2", "sd08#s3"],
         ),
         dict(
             id="RD-04", lvl="M",
@@ -71,7 +71,7 @@ REDIS_GROUP = {
             ],
             sub=[("D-PARTITION-ORDER", "Якщо події одного замовлення мають оброблятися строго по черзі, а споживачів кілька — як це забезпечити?")],
             red=["Pub/Sub гарантує доставку, якщо підписник перепідключиться"],
-            deep=["20#s4", "sd07#s2"],
+            deep=["31#s4", "sd07#s2"],
         ),
         dict(
             id="RD-05", lvl="M",
@@ -86,7 +86,7 @@ REDIS_GROUP = {
             ],
             sub=[("D-IDEMPOTENCY", "Ви сказали, що повтори — норма. Як зробити задачу «надіслати рахунок» безпечною для повторного виконання?")],
             red=["Celery гарантує, що задача виконається рівно один раз"],
-            deep=["20#s5", "31#s8"],
+            deep=["31#s5", "26#s8"],
         ),
         dict(
             id="RD-06", lvl="S",
@@ -104,7 +104,7 @@ REDIS_GROUP = {
                 ("D-CONSISTENT-HASH", "Cluster використовує hash-слоти. Чим це відрізняється від consistent hashing?"),
             ],
             red=["Redis Cluster дає строгу узгодженість"],
-            deep=["20#s7", "sd03#s10"],
+            deep=["31#s7", "sd03#s10"],
         ),
         dict(
             id="RD-07", lvl="S",
@@ -149,7 +149,7 @@ SD_TOPIC = {
                     ],
                     sub=[("D-CONSISTENT-HASH", "Якщо кеш теж розподілений на кілька вузлів — як вирішити, на якому вузлі лежить ключ, щоб додавання вузла не обнулило кеш?")],
                     red=["Sticky sessions — нормальний спосіб масштабувати stateful-сервіс"],
-                    deep=["25#s2", "sd02#s6"],
+                    deep=["21#s2", "sd02#s6"],
                 ),
                 dict(
                     id="SD-B-02", lvl="M",
@@ -164,7 +164,7 @@ SD_TOPIC = {
                     ],
                     sub=[],
                     red=["Оцінки на співбесіді мають бути точними до одиниць"],
-                    deep=["sd01#s6", "sd01#s7", "25#s1"],
+                    deep=["sd01#s6", "sd01#s7", "21#s1"],
                 ),
                 dict(
                     id="SD-B-03", lvl="M",
@@ -179,7 +179,7 @@ SD_TOPIC = {
                     ],
                     sub=[("D-CONSISTENT-HASH", "Ви згадали hashing. Чим consistent hashing кращий за hash(key) mod N?")],
                     red=["Один балансувальник повністю вирішує проблему відмовостійкості"],
-                    deep=["sd02#s4", "sd02#s5", "sd02#s6", "25#s3"],
+                    deep=["sd02#s4", "sd02#s5", "sd02#s6", "21#s3"],
                 ),
                 dict(
                     id="SD-B-04", lvl="M",
@@ -209,7 +209,7 @@ SD_TOPIC = {
                     ],
                     sub=[],
                     red=["Мікросервіси автоматично роблять систему масштабованою"],
-                    deep=["25#s10", "sd02#s7"],
+                    deep=["21#s10", "sd02#s7"],
                 ),
             ],
         },
@@ -251,7 +251,7 @@ SD_TOPIC = {
                         ("D-HOT-KEY", "Один орендар став у сто разів більшим за інших. Що робити з його шардом?"),
                     ],
                     red=["Шардинг — перше, що треба зробити для масштабування БД"],
-                    deep=["sd05#s7", "sd05#s9", "sd05#s10", "25#s6"],
+                    deep=["sd05#s7", "sd05#s9", "sd05#s10", "21#s6"],
                 ),
                 dict(
                     id="SD-D-03", lvl="M",
@@ -404,7 +404,7 @@ SD_TOPIC = {
                     ],
                     sub=[("D-RATE-ALGO", "Детальніше: як працює token bucket і чим він кращий за фіксоване вікно?")],
                     red=["Rate limiting достатньо зробити в пам'яті кожного інстансу"],
-                    deep=["sd08#s2", "sd08#s3", "25#s8", "02#b4"],
+                    deep=["sd08#s2", "sd08#s3", "21#s8", "02#b4"],
                 ),
                 dict(
                     id="SD-R-02", lvl="M",
@@ -419,7 +419,7 @@ SD_TOPIC = {
                     ],
                     sub=[("D-IDEMPOTENCY", "Ви сказали «ретраїти лише ідемпотентне». Як зробити ідемпотентним POST на створення платежу?")],
                     red=["Більше ретраїв — вища надійність"],
-                    deep=["sd08#s4", "sd08#s5", "25#s9"],
+                    deep=["sd08#s4", "sd08#s5", "21#s9"],
                 ),
                 dict(
                     id="SD-R-03", lvl="M",
@@ -636,7 +636,7 @@ DRILLS = [
             (15, "Leaky bucket: вирівнювання потоку", "Чим leaky bucket відрізняється від token bucket за поведінкою?"),
         ],
         red=[],
-        deep=["sd08#s2", "25#s8"],
+        deep=["sd08#s2", "21#s8"],
     ),
     dict(
         id="D-PARTITION-ORDER", lvl="M", title="Порядок повідомлень і ключ партиції",
@@ -662,6 +662,6 @@ DRILLS = [
             (15, "Асинхронна реплікація теж губить дані", "AOF з fsync always увімкнений на master. Чи гарантує це, що failover нічого не втратить?"),
         ],
         red=["З AOF Redis стає такою ж надійною базою, як Postgres"],
-        deep=["20#s0", "sd03#s10"],
+        deep=["31#s0", "sd03#s10"],
     ),
 ]

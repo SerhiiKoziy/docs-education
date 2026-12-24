@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>32. Postgres: продуктивність запитів — AI Delivery Planner</title>
+<title>34. Postgres: продуктивність запитів — AI Delivery Planner</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27><polygon points=%2750,8 92,50 50,92 8,50%27 fill=%27white%27/></svg>">
 <script>
 (function(){
@@ -455,7 +455,7 @@
 
 
 <div class="hero">
-  <div class="kicker">Туторіал 32 · PostgreSQL and data performance</div>
+  <div class="kicker">Туторіал 34 · PostgreSQL and data performance</div>
   <h1>PostgreSQL і продуктивність даних: від EXPLAIN до пулу з'єднань</h1>
   <p class="lead">
     Друга тема співбесіди — «PostgreSQL and data performance». Тут питають не «що таке індекс», а <b>«запит повільний — що ти робиш»</b>: читаєш план, бачиш Seq Scan і хибну оцінку рядків, обираєш правильний індекс (B-tree, GIN, BRIN, частковий, покривний), прибираєш N+1, переводиш пагінацію з OFFSET на keyset, рахуєш пул з'єднань і накочуєш індекс на живу таблицю без простою. Усе — на реальній схемі цього проєкту, де вже є що оптимізувати.
@@ -512,24 +512,24 @@
         <a href="14-oop-and-solid.html">14. ООП &amp; SOLID</a>
         <a href="15-serialization-and-numbers.html">15. Серіалізація &amp; числа</a>
         <a href="16-pydantic.html">16. Pydantic</a>
-        <a href="17-databases-fundamentals.html">17. 🗄️ Бази даних: основи</a>
-        <a href="18-databases-interview-qa.html">18. 🗄️ Бази даних: Q&amp;A</a>
-        <a href="19-postgres-storage-and-memory.html">19. 🗄️ Postgres storage &amp; пам'ять</a>
-        <a href="20-redis.html">20. 🗄️ Redis</a>
-        <a href="21-route-optimization-or-tools.html">21. OR-Tools &amp; VRP</a>
-        <a href="22-multi-tenancy-saas.html">22. Multi-tenancy</a>
-        <a href="23-testing-cicd-monitoring-cloud.html">23. Тести, CI/CD, моніторинг</a>
-        <a href="24-senior-interview-qa.html">24. 74 питання Senior</a>
-        <a href="25-system-design.html">25. Системний дизайн</a>
-        <a href="26-sentry-monitoring.html">26. Sentry: моніторинг</a>
-        <a href="27-kubernetes.html">27. Kubernetes</a>
-        <a href="28-databases-by-example.html">28. 🗄️ Бази даних на прикладі</a>
-        <a href="29-race-conditions.html">29. 🗄️ Race conditions</a>
-        <a href="30-code-review.html">30. Code Review</a>
-        <a href="31-fastapi-deep-dive.html">31. FastAPI углиб</a>
-        <a href="32-postgres-performance.html" class="active">32. 🗄️ Postgres: продуктивність</a>
-        <a href="33-docker.html">33. 🐳 Docker</a>
-        <a href="34-system-design-instagram.html">34. ❗ Системний дизайн: Instagram</a>
+        <a href="17-route-optimization-or-tools.html">17. OR-Tools &amp; VRP</a>
+        <a href="18-multi-tenancy-saas.html">18. Multi-tenancy</a>
+        <a href="19-testing-cicd-monitoring-cloud.html">19. Тести, CI/CD, моніторинг</a>
+        <a href="20-senior-interview-qa.html">20. 74 питання Senior</a>
+        <a href="21-system-design.html">21. Системний дизайн</a>
+        <a href="22-system-design-instagram.html">22. ❗ Системний дизайн: Instagram</a>
+        <a href="23-sentry-monitoring.html">23. Sentry: моніторинг</a>
+        <a href="24-kubernetes.html">24. Kubernetes</a>
+        <a href="25-code-review.html">25. Code Review</a>
+        <a href="26-fastapi-deep-dive.html">26. FastAPI углиб</a>
+        <a href="27-docker.html">27. 🐳 Docker</a>
+        <a href="28-databases-fundamentals.html">28. 🗄️ Бази даних: основи</a>
+        <a href="29-databases-interview-qa.html">29. 🗄️ Бази даних: Q&amp;A</a>
+        <a href="30-postgres-storage-and-memory.html">30. 🗄️ Postgres storage &amp; пам'ять</a>
+        <a href="31-redis.html">31. 🗄️ Redis</a>
+        <a href="32-databases-by-example.html">32. 🗄️ Бази даних на прикладі</a>
+        <a href="33-race-conditions.html">33. 🗄️ Race conditions</a>
+        <a href="34-postgres-performance.html" class="active">34. 🗄️ Postgres: продуктивність</a>
       </nav>
       <nav class="nav-links sysdesign">
         <a href="../system-design/01-interview-framework.html">1. Фреймворк співбесіди</a>
@@ -609,6 +609,7 @@
         <a href="../ai-doc/04-agent-context.html">4. Контекст без галюцинацій</a>
         <a href="../ai-doc/05-shortcuts-debugger-automation.html">5. Шорткати, дебагер, рутина</a>
         <a href="../ai-doc/06-ci-cd-optimization.html">6. Оптимізація CI/CD</a>
+        <a href="../ai-doc/07-ai-components-in-product.html">7. AI-компоненти в продукті</a>
       </nav>
       <nav class="nav-links mock">
         <a href="../interview-ai/01-python-databases.html">1. Python, БД, System Design</a>
@@ -927,7 +928,7 @@
 <div class="codecard good"><div class="bar"><span class="path">✅ один запит, одна транзакція</span></div><pre class="jb"><code><span class="jb-ln" aria-hidden="true"></span><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">delete_by_ids</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ids</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">uuid</span><span class="o">.</span><span class="n">UUID</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="jb-ln" aria-hidden="true"></span>    <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">session</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="n">delete</span><span class="p">(</span><span class="n">RouteStop</span><span class="p">)</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">RouteStop</span><span class="o">.</span><span class="n">id</span><span class="o">.</span><span class="n">in_</span><span class="p">(</span><span class="n">ids</span><span class="p">)))</span>
 <span class="jb-ln" aria-hidden="true"></span>    <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">session</span><span class="o">.</span><span class="n">commit</span><span class="p">()</span></code></pre></div>
-      <p class="deeper">Глибше: <a href="18-databases-interview-qa.html">18 · ORM-пастки</a>, <a href="26-sentry-monitoring.html">26 · N+1 через APM</a>.</p>
+      <p class="deeper">Глибше: <a href="29-databases-interview-qa.html">29 · ORM-пастки</a>, <a href="23-sentry-monitoring.html">23 · N+1 через APM</a>.</p>
     </section>
 
     <!-- ============ 7 ============ -->
@@ -1048,9 +1049,9 @@
         <li><b><code>statement_timeout</code></b> на рівні ролі застосунку (наприклад, 5 с для API, більше для
           звітів) — запобіжник від запиту, що з'їдає базу.</li>
         <li><b>Довгі транзакції блокують VACUUM:</b> мертві версії рядків, які ще може бачити найстаріший знімок, не
-          можна прибрати → bloat і повільніші скани (<a href="19-postgres-storage-and-memory.html">туторіал 19</a>).</li>
+          можна прибрати → bloat і повільніші скани (<a href="30-postgres-storage-and-memory.html">туторіал 30</a>).</li>
         <li><b>Рядкові локи</b> (<code>FOR UPDATE</code>) брати якомога пізніше і на мінімум рядків, в однаковому
-          порядку — інакше дедлоки (<a href="29-race-conditions.html">туторіал 29, B3</a>).</li>
+          порядку — інакше дедлоки (<a href="33-race-conditions.html">туторіал 33, B3</a>).</li>
       </ul>
 <div class="codecard"><div class="bar"><span class="path">хто кого блокує</span></div><pre class="jb"><code><span class="jb-ln" aria-hidden="true"></span><span class="k">SELECT</span><span class="w"> </span><span class="n">pid</span><span class="p">,</span><span class="w"> </span><span class="k">state</span><span class="p">,</span><span class="w"> </span><span class="n">now</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">xact_start</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">xact_age</span><span class="p">,</span><span class="w"> </span><span class="n">wait_event_type</span><span class="p">,</span><span class="w"> </span><span class="k">left</span><span class="p">(</span><span class="n">query</span><span class="p">,</span><span class="w"> </span><span class="mi">80</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">query</span><span class="p">,</span>
 <span class="jb-ln" aria-hidden="true"></span><span class="w">       </span><span class="n">pg_blocking_pids</span><span class="p">(</span><span class="n">pid</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">blocked_by</span>
@@ -1143,7 +1144,7 @@
           <tr><td><b>Денормалізовані лічильники / зведені таблиці</b></td><td>O(1) читання метрик</td><td>треба оновлювати атомарно (тригер або в тій самій транзакції)</td></tr>
           <tr><td><b>Read-репліки</b></td><td>знімають читання з primary</td><td>replication lag: read-your-writes (<a href="../system-design/05-replication-sharding.html">SD 5</a>)</td></tr>
           <tr><td><b>Кеш (Redis)</b></td><td>гарячі ключі без БД</td><td>інвалідація, гонки (<a href="../system-design/03-caching.html">SD 3</a>)</td></tr>
-          <tr><td><b>OLAP-сховище</b> (ClickHouse)</td><td>агрегації по мільярдах рядків</td><td>ще одна система й ETL (<a href="28-databases-by-example.html">туторіал 28</a>)</td></tr>
+          <tr><td><b>OLAP-сховище</b> (ClickHouse)</td><td>агрегації по мільярдах рядків</td><td>ще одна система й ETL (<a href="32-databases-by-example.html">туторіал 32</a>)</td></tr>
         </tbody>
       </table></div>
       <h3>Корисний SQL, про який питають</h3>
@@ -1178,7 +1179,7 @@
           <tr><td>Список без ліміту</td><td><code>TenantScopedRepository.list()</code> → <code>GET /deliveries</code></td><td>пам'ять і час ростуть лінійно з клієнтом</td><td>keyset-пагінація (розділ 7)</td></tr>
           <tr><td><code>date(created_at) = today</code></td><td><code>DashboardService</code></td><td>індекс не застосовний; кілька окремих COUNT</td><td>діапазон + <code>FILTER</code> (розділ 5)</td></tr>
           <tr><td>Loop-delete</td><td><code>RouteStopRepository.delete_by_ids</code></td><td>3N запитів і N commit'ів</td><td>один <code>DELETE … WHERE id IN</code></td></tr>
-          <tr><td>commit у репозиторії</td><td><code>BaseRepository.create/update</code></td><td>кілька записів в одному запиті не атомарні</td><td>Unit of Work на запит (<a href="31-fastapi-deep-dive.html">туторіал 31, розділ 3</a>)</td></tr>
+          <tr><td>commit у репозиторії</td><td><code>BaseRepository.create/update</code></td><td>кілька записів в одному запиті не атомарні</td><td>Unit of Work на запит (<a href="26-fastapi-deep-dive.html">туторіал 26, розділ 3</a>)</td></tr>
           <tr><td>Пул за замовчуванням</td><td><code>app/db/session.py</code></td><td>до 15 з'єднань на процес, <code>pool_timeout</code> 30 с</td><td>явні <code>pool_size</code>, <code>pool_timeout</code>, <code>pool_pre_ping</code></td></tr>
         </tbody>
       </table></div>
@@ -1255,7 +1256,7 @@
       <details class="qa"><summary><span class="qnum">13</span>Що робить VACUUM і чим він відрізняється від VACUUM FULL?</summary><div class="a">
         <p>VACUUM позначає місце мертвих версій для перевикористання, оновлює visibility map і freeze-статуси, не блокуючи
         читання й запис. VACUUM FULL переписує таблицю повністю з ACCESS EXCLUSIVE локом — у продакшені замість нього
-        <code>pg_repack</code>. Детально — <a href="19-postgres-storage-and-memory.html">туторіал 19</a>.</p></div></details>
+        <code>pg_repack</code>. Детально — <a href="30-postgres-storage-and-memory.html">туторіал 30</a>.</p></div></details>
 
       <details class="qa"><summary><span class="qnum">14</span>Як знайти найповільніші запити в продакшені?</summary><div class="a">
         <p><code>pg_stat_statements</code> за <code>total_exec_time</code>; <code>log_min_duration_statement</code> і
@@ -1397,7 +1398,7 @@
 </div>
 
 <footer class="page">
-  Плани в прикладах — ілюстративні (синтетична таблиця на 200 000 доставок); на ваших даних числа будуть іншими, а форма плану — такою ж. Поведінка описана для PostgreSQL 14–17 і SQLAlchemy 2.0. Пов'язане: <a href="19-postgres-storage-and-memory.html">19 · MVCC і VACUUM</a>, <a href="29-race-conditions.html">29 · Блокування</a>, <a href="../system-design/04-databases-storage.html">SD 4 · Індекси й ізоляція</a>, <a href="31-fastapi-deep-dive.html">31 · FastAPI углиб</a>.
+  Плани в прикладах — ілюстративні (синтетична таблиця на 200 000 доставок); на ваших даних числа будуть іншими, а форма плану — такою ж. Поведінка описана для PostgreSQL 14–17 і SQLAlchemy 2.0. Пов'язане: <a href="30-postgres-storage-and-memory.html">30 · MVCC і VACUUM</a>, <a href="33-race-conditions.html">33 · Блокування</a>, <a href="../system-design/04-databases-storage.html">SD 4 · Індекси й ізоляція</a>, <a href="26-fastapi-deep-dive.html">26 · FastAPI углиб</a>.
 </footer>
 
 <script>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>30. Code Review: знайди помилки — AI Delivery Planner</title>
+<title>25. Code Review: знайди помилки — AI Delivery Planner</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27><polygon points=%2750,8 92,50 50,92 8,50%27 fill=%27white%27/></svg>">
 <script>
 (function(){
@@ -455,7 +455,7 @@
 
 
 <div class="hero">
-  <div class="kicker">Бонус-туторіал 30 · Підготовка до співбесіди</div>
+  <div class="kicker">Бонус-туторіал 25 · Підготовка до співбесіди</div>
   <h1>Code Review: знайди помилки в коді джуна (і поясни, як правильно)</h1>
   <p class="lead">
     Частий формат співбесіди: «ось PR, проведіть code review». Тут <b>5 прикладів поганого Python-коду</b> з домену
@@ -513,24 +513,24 @@
         <a href="14-oop-and-solid.html">14. ООП &amp; SOLID</a>
         <a href="15-serialization-and-numbers.html">15. Серіалізація &amp; числа</a>
         <a href="16-pydantic.html">16. Pydantic</a>
-        <a href="17-databases-fundamentals.html">17. 🗄️ Бази даних: основи</a>
-        <a href="18-databases-interview-qa.html">18. 🗄️ Бази даних: Q&amp;A</a>
-        <a href="19-postgres-storage-and-memory.html">19. 🗄️ Postgres storage &amp; пам'ять</a>
-        <a href="20-redis.html">20. 🗄️ Redis</a>
-        <a href="21-route-optimization-or-tools.html">21. OR-Tools &amp; VRP</a>
-        <a href="22-multi-tenancy-saas.html">22. Multi-tenancy</a>
-        <a href="23-testing-cicd-monitoring-cloud.html">23. Тести, CI/CD, моніторинг</a>
-        <a href="24-senior-interview-qa.html">24. 74 питання Senior</a>
-        <a href="25-system-design.html">25. Системний дизайн</a>
-        <a href="26-sentry-monitoring.html">26. Sentry: моніторинг</a>
-        <a href="27-kubernetes.html">27. Kubernetes</a>
-        <a href="28-databases-by-example.html">28. 🗄️ Бази даних на прикладі</a>
-        <a href="29-race-conditions.html">29. 🗄️ Race conditions</a>
-        <a href="30-code-review.html" class="active">30. Code Review</a>
-        <a href="31-fastapi-deep-dive.html">31. FastAPI углиб</a>
-        <a href="32-postgres-performance.html">32. 🗄️ Postgres: продуктивність</a>
-        <a href="33-docker.html">33. 🐳 Docker</a>
-        <a href="34-system-design-instagram.html">34. ❗ Системний дизайн: Instagram</a>
+        <a href="17-route-optimization-or-tools.html">17. OR-Tools &amp; VRP</a>
+        <a href="18-multi-tenancy-saas.html">18. Multi-tenancy</a>
+        <a href="19-testing-cicd-monitoring-cloud.html">19. Тести, CI/CD, моніторинг</a>
+        <a href="20-senior-interview-qa.html">20. 74 питання Senior</a>
+        <a href="21-system-design.html">21. Системний дизайн</a>
+        <a href="22-system-design-instagram.html">22. ❗ Системний дизайн: Instagram</a>
+        <a href="23-sentry-monitoring.html">23. Sentry: моніторинг</a>
+        <a href="24-kubernetes.html">24. Kubernetes</a>
+        <a href="25-code-review.html" class="active">25. Code Review</a>
+        <a href="26-fastapi-deep-dive.html">26. FastAPI углиб</a>
+        <a href="27-docker.html">27. 🐳 Docker</a>
+        <a href="28-databases-fundamentals.html">28. 🗄️ Бази даних: основи</a>
+        <a href="29-databases-interview-qa.html">29. 🗄️ Бази даних: Q&amp;A</a>
+        <a href="30-postgres-storage-and-memory.html">30. 🗄️ Postgres storage &amp; пам'ять</a>
+        <a href="31-redis.html">31. 🗄️ Redis</a>
+        <a href="32-databases-by-example.html">32. 🗄️ Бази даних на прикладі</a>
+        <a href="33-race-conditions.html">33. 🗄️ Race conditions</a>
+        <a href="34-postgres-performance.html">34. 🗄️ Postgres: продуктивність</a>
       </nav>
       <nav class="nav-links sysdesign">
         <a href="../system-design/01-interview-framework.html">1. Фреймворк співбесіди</a>
@@ -610,6 +610,7 @@
         <a href="../ai-doc/04-agent-context.html">4. Контекст без галюцинацій</a>
         <a href="../ai-doc/05-shortcuts-debugger-automation.html">5. Шорткати, дебагер, рутина</a>
         <a href="../ai-doc/06-ci-cd-optimization.html">6. Оптимізація CI/CD</a>
+        <a href="../ai-doc/07-ai-components-in-product.html">7. AI-компоненти в продукті</a>
       </nav>
       <nav class="nav-links mock">
         <a href="../interview-ai/01-python-databases.html">1. Python, БД, System Design</a>
@@ -693,7 +694,7 @@
       <details class="issues"><summary>🔎 Показати проблеми (10)</summary><div class="a">
         <ol class="issue-list">
           <li><span class="sev crit">Critical</span> <b>SQL-ін'єкція.</b> <code>q</code> і <code>org_id</code> вклеєні f-рядком у SQL. Запит <code>q=%' OR '1'='1</code> поверне доставки <i>всіх</i> організацій, а <code>'; DROP TABLE …</code> залежить лише від прав користувача БД.</li>
-          <li><span class="sev crit">Critical</span> <b>IDOR / доступ до чужих даних.</b> <code>org_id</code> приходить з query-параметра, а не з токена. Будь-хто підставляє чужий id і читає чужі доставки (<a href="22-multi-tenancy-saas.html">туторіал 22</a>).</li>
+          <li><span class="sev crit">Critical</span> <b>IDOR / доступ до чужих даних.</b> <code>org_id</code> приходить з query-параметра, а не з токена. Будь-хто підставляє чужий id і читає чужі доставки (<a href="18-multi-tenancy-saas.html">туторіал 18</a>).</li>
           <li><span class="sev high">High</span> <b>Блокуючий <code>requests</code> у <code>async def</code>.</b> Кожен виклик блокує event loop, тож усі інші запити воркера стоять.</li>
           <li><span class="sev high">High</span> <b>Немає таймауту.</b> <code>requests</code> за замовчуванням чекає вічно; повисне API погоди — повисне ендпоінт.</li>
           <li><span class="sev high">High</span> <b>Голий <code>except: return []</code>.</b> Ковтає все, навіть <code>KeyboardInterrupt</code>/<code>CancelledError</code> і помилки SQL. Клієнт бачить «нічого не знайдено» замість 500, а в логах порожньо.</li>
@@ -853,7 +854,7 @@
         <li><b>Секрети</b> лише з конфігурації (pydantic-settings, env, Vault). У логи не потрапляють ні ключ, ні адреса: логуємо тип помилки і номер спроби.</li>
         <li><b>Ретраїмо лише тимчасове</b> (таймаут, мережа, 5xx, <code>OVER_QUERY_LIMIT</code>). Помилки, що не зникнуть, піднімаємо одразу окремими типами винятків, щоб викликач міг відрізнити «адреси не існує» від «сервіс недоступний».</li>
         <li><b><code>await asyncio.sleep</code></b> замість <code>time.sleep</code>: пауза віддає керування event loop, і інші запити обробляються.</li>
-        <li><b>Кеш з межею і TTL</b>, нормалізований ключ, кешується лише успіх. Для кількох інстансів — Redis з тим самим ключем (<a href="20-redis.html">туторіал 20</a>).</li>
+        <li><b>Кеш з межею і TTL</b>, нормалізований ключ, кешується лише успіх. Для кількох інстансів — Redis з тим самим ключем (<a href="31-redis.html">туторіал 31</a>).</li>
         <li><b>Один <code>httpx.AsyncClient</code> на застосунок</b> (у lifespan): пул з'єднань, keep-alive, явні таймаути.</li>
         <li><b>Повертаємо значення-об'єкт</b> <code>Coordinates</code> (frozen dataclass), а не голий tuple або <code>None</code>.</li>
       </ul>
@@ -903,7 +904,7 @@
         </ol>
         <p><b>Тонкий момент про гонку.</b> <code>processed = processed + 1</code> між двома <code>await</code> не має <code>await</code>, тому в asyncio <i>сама по собі</i> ця
         операція атомарна відносно інших корутин (на відміну від потоків). Проблема тут не в цьому рядку, а в тому, що стан глобальний і спільний для різних запусків.
-        Варто проговорити цю різницю вголос, бо інтерв'юер часто перевіряє саме її (<a href="29-race-conditions.html">туторіал 29, розділ A2</a>).</p>
+        Варто проговорити цю різницю вголос, бо інтерв'юер часто перевіряє саме її (<a href="33-race-conditions.html">туторіал 33, розділ A2</a>).</p>
       </div></details>
 
       <div class="codecard good"><div class="bar"><span class="path">✅ після рев'ю: ендпоінт ставить задачу, воркер обробляє батчами з обмеженою конкурентністю</span></div><pre class="jb"><code><span class="jb-ln" aria-hidden="true"></span><span class="kn">import</span><span class="w"> </span><span class="nn">asyncio</span><span class="o">,</span><span class="w"> </span><span class="nn">logging</span>
@@ -1031,7 +1032,7 @@
         <ol class="issue-list">
           <li><span class="sev crit">Critical</span> <b>Немає перевірки підпису.</b> Будь-хто може надіслати POST з <code>plan: "enterprise"</code> і отримати безкоштовний тариф. Підпис (HMAC) треба перевіряти по <i>сирому</i> тілу запиту, до парсингу JSON.</li>
           <li><span class="sev crit">Critical</span> <b>Не ідемпотентно.</b> Провайдери доставляють вебхуки at-least-once. Повтор того самого події двічі додасть <code>paid_amount</code>. Немає перевірки <code>event_id</code>.</li>
-          <li><span class="sev crit">Critical</span> <b>Гроші у <code>float</code></b> (<code>0.1 + 0.2 != 0.3</code>) і read-modify-write <code>paid_amount + …</code> у Python → lost update при паралельних подіях (<a href="29-race-conditions.html">туторіал 29, B1</a>).</li>
+          <li><span class="sev crit">Critical</span> <b>Гроші у <code>float</code></b> (<code>0.1 + 0.2 != 0.3</code>) і read-modify-write <code>paid_amount + …</code> у Python → lost update при паралельних подіях (<a href="33-race-conditions.html">туторіал 33, B1</a>).</li>
           <li><span class="sev high">High</span> <b>Ковтаємо помилку і відповідаємо 200.</b> Провайдер вважає подію доставленою і більше не повторить, а план не оновлено. Гроші взяли, сервіс не дали.</li>
           <li><span class="sev high">High</span> <b>Синхронний SMTP усередині транзакції і в async-ендпоінті:</b> блокує event loop на 2 с і тримає транзакцію відкритою. Якщо <code>commit</code> потім впаде, лист «оплату отримано» вже пішов.</li>
           <li><span class="sev high">High</span> <b><code>.delay(...).get()</code> у запиті</b> — синхронне очікування Celery-задачі. Блокує loop, нівелює сенс черги, а провайдер отримає таймаут і почне ретраї (знову див. ідемпотентність).</li>
@@ -1220,7 +1221,7 @@
         <li><b>Незмінні значення в кеші</b> і окремий DTO відповіді: дані запиту (email) ніколи не змішуються зі спільним станом.</li>
         <li><b>Скасування поважається:</b> немає голого <code>except</code>; таймаут і помилки OpenAI піднімаються і не кешуються. Заглушку «недоступно» можна показати на рівні ендпоінта, не кешуючи її.</li>
         <li><b>Фонові задачі під контролем:</b> сильні посилання, лог помилок, очікування при shutdown. Для важливого (облік використання, за яким білінг) краще черга або outbox, ніж задача в пам'яті процесу.</li>
-        <li><b>Межі процесу:</b> кеш і singleflight тут — на інстанс. На кількох машинах спільний кеш і лок — Redis (<code>SET NX</code> + TTL), див. <a href="29-race-conditions.html">туторіал 29, D1–D2</a>.</li>
+        <li><b>Межі процесу:</b> кеш і singleflight тут — на інстанс. На кількох машинах спільний кеш і лок — Redis (<code>SET NX</code> + TTL), див. <a href="33-race-conditions.html">туторіал 33, D1–D2</a>.</li>
       </ul>
       <figure class="db">
         <svg viewBox="0 0 820 220" role="img" aria-label="Deadlock threading.Lock в asyncio">
@@ -1306,7 +1307,7 @@
 <span class="jb-ln" aria-hidden="true"></span>    <span class="o">.</span><span class="n">options</span><span class="p">(</span><span class="n">selectinload</span><span class="p">(</span><span class="n">Route</span><span class="o">.</span><span class="n">stops</span><span class="p">)</span><span class="o">.</span><span class="n">joinedload</span><span class="p">(</span><span class="n">RouteStop</span><span class="o">.</span><span class="n">delivery</span><span class="p">))</span>
 <span class="jb-ln" aria-hidden="true"></span><span class="p">)</span>
 <span class="jb-ln" aria-hidden="true"></span><span class="n">routes</span> <span class="o">=</span> <span class="p">(</span><span class="k">await</span> <span class="n">session</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="n">stmt</span><span class="p">))</span><span class="o">.</span><span class="n">scalars</span><span class="p">()</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>    <span class="c1"># 2–3 запити замість 1 + N + N·M</span></code></pre></div>
-      <p><b>Чому погано:</b> 50 маршрутів × 30 зупинок = 1 551 запит на одну сторінку. Локально з 3 рядками непомітно, у проді — секунди. Той самий патерн з HTTP: виклик API в циклі замість батч-ендпоінта або обмеженої конкурентності (приклад 1, приклад 3). Детальніше: <a href="18-databases-interview-qa.html">туторіал 18, питання 22</a>.</p>
+      <p><b>Чому погано:</b> 50 маршрутів × 30 зупинок = 1 551 запит на одну сторінку. Локально з 3 рядками непомітно, у проді — секунди. Той самий патерн з HTTP: виклик API в циклі замість батч-ендпоінта або обмеженої конкурентності (приклад 1, приклад 3). Детальніше: <a href="29-databases-interview-qa.html">туторіал 29, питання 22</a>.</p>
 
       <h3>5. «Товстий» ендпоінт (God function) і змішування шарів</h3>
       <div class="codecard bad"><div class="bar"><span class="path">❌ 200 рядків в одному роутері</span></div><pre class="jb"><code><span class="jb-ln" aria-hidden="true"></span><span class="nd">@router</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="s2">"/routes/optimize"</span><span class="p">)</span>
@@ -1374,7 +1375,7 @@
         <tbody>
           <tr><td><b>Безпека</b></td><td>Параметризовані запити? Тенант/власник з токена, а не з запиту? Секрети з конфігу? Вхід провалідовано (Pydantic, ліміти)? Підписи вебхуків?</td></tr>
           <tr><td><b>Async</b></td><td>Немає блокуючих викликів у <code>async def</code>? Усі корутини з <code>await</code>? Конкурентність обмежена? Сесія БД не ділиться між задачами? Фонові задачі мають посилання? Скасування не ковтається? Немає <code>threading.Lock</code> навколо <code>await</code>?</td></tr>
-          <tr><td><b>Конкурентність / дані</b></td><td>Read-modify-write і check-then-act атомарні (умовний UPDATE, UNIQUE)? Ідемпотентність для повторів? Транзакції короткі, без зовнішніх викликів усередині? (<a href="29-race-conditions.html">туторіал 29</a>)</td></tr>
+          <tr><td><b>Конкурентність / дані</b></td><td>Read-modify-write і check-then-act атомарні (умовний UPDATE, UNIQUE)? Ідемпотентність для повторів? Транзакції короткі, без зовнішніх викликів усередині? (<a href="33-race-conditions.html">туторіал 33</a>)</td></tr>
           <tr><td><b>Зовнішні API</b></td><td>Таймаути? Ретраї лише для тимчасових помилок, з backoff і jitter? Статус відповіді перевіряється? Спільний клієнт з пулом? Що буде, якщо API лежить 10 хвилин?</td></tr>
           <tr><td><b>Кеш</b></td><td>Межа розміру і TTL? Ключ включає тенанта і всі параметри? Кешуються лише успіхи? Значення незмінні? Що з інвалідацією і кількома інстансами?</td></tr>
           <tr><td><b>Логи</b></td><td><code>getLogger(__name__)</code>, без <code>print</code>? Без PII і секретів? <code>log.exception</code> для помилок? Структуровані поля, а не f-рядки? (<a href="11-logging.html">туторіал 11</a>)</td></tr>
@@ -1391,8 +1392,8 @@
     <div class="card">
       Пов'язане: <a href="06-gil-and-concurrency.html">6 · GIL і конкурентність</a> ·
       <a href="10-wsgi-asgi.html">10 · WSGI vs ASGI</a> · <a href="11-logging.html">11 · логування</a> ·
-      <a href="22-multi-tenancy-saas.html">22 · multi-tenancy та IDOR</a> · <a href="24-senior-interview-qa.html">24 · питання Senior</a> ·
-      <a href="29-race-conditions.html">29 · race conditions</a>.
+      <a href="18-multi-tenancy-saas.html">18 · multi-tenancy та IDOR</a> · <a href="20-senior-interview-qa.html">20 · питання Senior</a> ·
+      <a href="33-race-conditions.html">33 · race conditions</a>.
     </div>
 
     </article>

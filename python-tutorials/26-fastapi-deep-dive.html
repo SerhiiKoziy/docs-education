@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>31. FastAPI углиб — AI Delivery Planner</title>
+<title>26. FastAPI углиб — AI Delivery Planner</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27><polygon points=%2750,8 92,50 50,92 8,50%27 fill=%27white%27/></svg>">
 <script>
 (function(){
@@ -455,7 +455,7 @@
 
 
 <div class="hero">
-  <div class="kicker">Туторіал 31 · Python &amp; FastAPI backend engineering</div>
+  <div class="kicker">Туторіал 26 · Python &amp; FastAPI backend engineering</div>
   <h1>FastAPI углиб: що відбувається між запитом і відповіддю</h1>
   <p class="lead">
     Співбесіда з теми «Python and FastAPI backend engineering» рідко питає «як написати ендпоінт». Питають, <b>як він виконується</b>: де event loop, а де threadpool, коли закривається сесія з <code>yield</code>-залежності, чому <code>BaseHTTPMiddleware</code> повільніший за ASGI-middleware, куди подіти фонову роботу і скільки воркерів запускати. Кожну тему прив'язано до коду цього репозиторію, з тим, що в ньому зроблено добре і що варто покращити. Наприкінці — 20 питань співбесіди, задачі та шпаргалка.
@@ -512,24 +512,24 @@
         <a href="14-oop-and-solid.html">14. ООП &amp; SOLID</a>
         <a href="15-serialization-and-numbers.html">15. Серіалізація &amp; числа</a>
         <a href="16-pydantic.html">16. Pydantic</a>
-        <a href="17-databases-fundamentals.html">17. 🗄️ Бази даних: основи</a>
-        <a href="18-databases-interview-qa.html">18. 🗄️ Бази даних: Q&amp;A</a>
-        <a href="19-postgres-storage-and-memory.html">19. 🗄️ Postgres storage &amp; пам'ять</a>
-        <a href="20-redis.html">20. 🗄️ Redis</a>
-        <a href="21-route-optimization-or-tools.html">21. OR-Tools &amp; VRP</a>
-        <a href="22-multi-tenancy-saas.html">22. Multi-tenancy</a>
-        <a href="23-testing-cicd-monitoring-cloud.html">23. Тести, CI/CD, моніторинг</a>
-        <a href="24-senior-interview-qa.html">24. 74 питання Senior</a>
-        <a href="25-system-design.html">25. Системний дизайн</a>
-        <a href="26-sentry-monitoring.html">26. Sentry: моніторинг</a>
-        <a href="27-kubernetes.html">27. Kubernetes</a>
-        <a href="28-databases-by-example.html">28. 🗄️ Бази даних на прикладі</a>
-        <a href="29-race-conditions.html">29. 🗄️ Race conditions</a>
-        <a href="30-code-review.html">30. Code Review</a>
-        <a href="31-fastapi-deep-dive.html" class="active">31. FastAPI углиб</a>
-        <a href="32-postgres-performance.html">32. 🗄️ Postgres: продуктивність</a>
-        <a href="33-docker.html">33. 🐳 Docker</a>
-        <a href="34-system-design-instagram.html">34. ❗ Системний дизайн: Instagram</a>
+        <a href="17-route-optimization-or-tools.html">17. OR-Tools &amp; VRP</a>
+        <a href="18-multi-tenancy-saas.html">18. Multi-tenancy</a>
+        <a href="19-testing-cicd-monitoring-cloud.html">19. Тести, CI/CD, моніторинг</a>
+        <a href="20-senior-interview-qa.html">20. 74 питання Senior</a>
+        <a href="21-system-design.html">21. Системний дизайн</a>
+        <a href="22-system-design-instagram.html">22. ❗ Системний дизайн: Instagram</a>
+        <a href="23-sentry-monitoring.html">23. Sentry: моніторинг</a>
+        <a href="24-kubernetes.html">24. Kubernetes</a>
+        <a href="25-code-review.html">25. Code Review</a>
+        <a href="26-fastapi-deep-dive.html" class="active">26. FastAPI углиб</a>
+        <a href="27-docker.html">27. 🐳 Docker</a>
+        <a href="28-databases-fundamentals.html">28. 🗄️ Бази даних: основи</a>
+        <a href="29-databases-interview-qa.html">29. 🗄️ Бази даних: Q&amp;A</a>
+        <a href="30-postgres-storage-and-memory.html">30. 🗄️ Postgres storage &amp; пам'ять</a>
+        <a href="31-redis.html">31. 🗄️ Redis</a>
+        <a href="32-databases-by-example.html">32. 🗄️ Бази даних на прикладі</a>
+        <a href="33-race-conditions.html">33. 🗄️ Race conditions</a>
+        <a href="34-postgres-performance.html">34. 🗄️ Postgres: продуктивність</a>
       </nav>
       <nav class="nav-links sysdesign">
         <a href="../system-design/01-interview-framework.html">1. Фреймворк співбесіди</a>
@@ -609,6 +609,7 @@
         <a href="../ai-doc/04-agent-context.html">4. Контекст без галюцинацій</a>
         <a href="../ai-doc/05-shortcuts-debugger-automation.html">5. Шорткати, дебагер, рутина</a>
         <a href="../ai-doc/06-ci-cd-optimization.html">6. Оптимізація CI/CD</a>
+        <a href="../ai-doc/07-ai-components-in-product.html">7. AI-компоненти в продукті</a>
       </nav>
       <nav class="nav-links mock">
         <a href="../interview-ai/01-python-databases.html">1. Python, БД, System Design</a>
@@ -766,7 +767,7 @@
         </tbody>
       </table></div>
       <p>У проєкті солвер маршрутів OR-Tools — синхронний і CPU-важкий, тому його викликають через
-      <code>asyncio.to_thread</code> (детально — <a href="21-route-optimization-or-tools.html">туторіал 21, розділ 08</a>):</p>
+      <code>asyncio.to_thread</code> (детально — <a href="17-route-optimization-or-tools.html">туторіал 17, розділ 08</a>):</p>
 <div class="codecard good"><div class="bar"><span class="path">app/services/route_optimizer/service.py (спрощено)</span></div><pre class="jb"><code><span class="jb-ln" aria-hidden="true"></span>    <span class="c1"># OR-Tools blocks for seconds: the solve runs in a worker thread, so the</span>
 <span class="jb-ln" aria-hidden="true"></span>    <span class="c1"># event loop keeps serving other requests while the solver searches.</span>
 <span class="jb-ln" aria-hidden="true"></span>    <span class="n">result</span> <span class="o">=</span> <span class="k">await</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">to_thread</span><span class="p">(</span><span class="n">_build_and_solve</span><span class="p">,</span> <span class="n">solver</span><span class="p">)</span></code></pre></div>
@@ -791,7 +792,7 @@
         (<code>min(32, cpu + 4)</code> потоків). <b>3.</b> Знайти блокування допомагає
         <code>PYTHONASYNCIODEBUG=1</code> або <code>loop.slow_callback_duration</code>: asyncio тоді логує
         колбеки, що тримали loop довше 100 мс.</div></div>
-      <p class="deeper">Глибше: <a href="06-gil-and-concurrency.html">6 · GIL і конкурентність</a>, <a href="02-async-and-security.html">2 · Async у FastAPI-запиті</a>, <a href="30-code-review.html">30 · 12 async-пасток</a>.</p>
+      <p class="deeper">Глибше: <a href="06-gil-and-concurrency.html">6 · GIL і конкурентність</a>, <a href="02-async-and-security.html">2 · Async у FastAPI-запиті</a>, <a href="25-code-review.html">25 · 12 async-пасток</a>.</p>
     </section>
 
     <!-- ============ 3 ============ -->
@@ -934,7 +935,7 @@
       <h3>4.3 Вартість серіалізації</h3>
       <p>На великих списках (тисячі доставок) серіалізація стає помітною. Що допомагає:</p>
       <ol>
-        <li>Пагінація: не віддавати 10 000 рядків одним запитом (<a href="32-postgres-performance.html">туторіал 32, розділ 07</a>).</li>
+        <li>Пагінація: не віддавати 10 000 рядків одним запитом (<a href="34-postgres-performance.html">туторіал 34, розділ 07</a>).</li>
         <li>Повертати модель один раз: в проєкті <code>[DeliveryRead.model_validate(d) for d in deliveries]</code>,
           а потім FastAPI ще раз валідує список через <code>response_model</code>. Подвійна робота — відомий
           компроміс; у гарячих ендпоінтах повертають ORM-об'єкти і дають FastAPI зробити валідацію один раз.</li>
@@ -1115,7 +1116,7 @@
           Залежності працюють, але <code>HTTPException</code> — ні; закривають через
           <code>websocket.close(code=1008)</code>.</li>
         <li>На кількох інстансах для розсилки подій потрібен спільний брокер (Redis Pub/Sub,
-          <a href="20-redis.html">туторіал 20</a>).</li>
+          <a href="31-redis.html">туторіал 31</a>).</li>
       </ul>
     </section>
 
@@ -1135,7 +1136,7 @@
           <tr><td>Не злити зайве</td><td><code>response_model</code> + загальний handler для 500</td></tr>
         </tbody>
       </table></div>
-      <p class="deeper">Глибше: <a href="02-async-and-security.html">2 · Безпека</a>, <a href="22-multi-tenancy-saas.html">22 · Multi-tenancy</a>.</p>
+      <p class="deeper">Глибше: <a href="02-async-and-security.html">2 · Безпека</a>, <a href="18-multi-tenancy-saas.html">18 · Multi-tenancy</a>.</p>
     </section>
 
     <!-- ============ 11 ============ -->
@@ -1170,7 +1171,7 @@
         Швидко, але це не Postgres: немає <code>SELECT … FOR UPDATE</code>, інша поведінка типів і транзакцій,
         немає частина індексів. Для запитів, де важлива семантика Postgres (локи, <code>ON CONFLICT</code>, JSONB),
         потрібні інтеграційні тести на справжньому Postgres (testcontainers або сервіс у CI).</div></div>
-      <p class="deeper">Глибше: <a href="23-testing-cicd-monitoring-cloud.html">23 · Тести, CI/CD</a>.</p>
+      <p class="deeper">Глибше: <a href="19-testing-cicd-monitoring-cloud.html">19 · Тести, CI/CD</a>.</p>
     </section>
 
     <!-- ============ 12 ============ -->
@@ -1184,7 +1185,7 @@
         <li>Стартова формула для I/O-bound API: <b>воркерів ≈ кількість ядер</b> (не <code>2×CPU+1</code>, як для
           sync WSGI, бо async-воркер і так тримає тисячі з'єднань).</li>
         <li>У Kubernetes частіше <b>1 воркер на под</b> і масштабування подами: простіше лімітувати пам'ять і бачити
-          метрики (<a href="27-kubernetes.html">туторіал 27</a>).</li>
+          метрики (<a href="24-kubernetes.html">туторіал 24</a>).</li>
         <li>У проєкті: Fly <code>shared-cpu-1x</code>, 512 MB, один процес <code>uvicorn app.main:app</code>.
           Для такого розміру це правильно; масштабування — машинами Fly.</li>
       </ul>
@@ -1193,11 +1194,11 @@
         3 машини × 4 воркери × (<code>pool_size</code> 5 + <code>max_overflow</code> 10) = до <b>180 з'єднань</b>,
         а в Postgres <code>max_connections=100</code>. Під піком нові запити отримують
         «too many connections». Рішення: зменшити пул, поставити PgBouncer, порахувати бюджет
-        (<a href="32-postgres-performance.html">туторіал 32, розділ 08</a>).</div></div>
+        (<a href="34-postgres-performance.html">туторіал 34, розділ 08</a>).</div></div>
       <h3>12.3 Чек-лист швидкості</h3>
       <ol>
         <li><b>Спочатку виміряй</b>: p95/p99 latency по ендпоінтах, кількість SQL-запитів на запит (APM, Sentry,
-          <a href="26-sentry-monitoring.html">туторіал 26</a>). Профайлер на живому процесі — <code>py-spy</code>.</li>
+          <a href="23-sentry-monitoring.html">туторіал 23</a>). Профайлер на живому процесі — <code>py-spy</code>.</li>
         <li>Найчастіший винуватець — <b>база</b>: N+1, відсутній індекс, OFFSET-пагінація, довгі транзакції.</li>
         <li>Далі — <b>блокування event loop</b> (розділ 2) і зовнішні API без таймаутів.</li>
         <li>Потім — серіалізація великих відповідей (розділ 4) і кешування (Redis, HTTP <code>ETag</code>/<code>Cache-Control</code>).</li>
@@ -1308,12 +1309,12 @@
 
       <details class="qa"><summary><span class="qnum">17</span>Чому на кількох воркерах in-memory rate limiter не працює?</summary><div class="a">
         <p>Кожен процес має свій лічильник: з 4 воркерами ліміт фактично ×4, а з кількома машинами — ще більше.
-        Потрібне спільне сховище: атомарний <code>INCR</code> + TTL у Redis (<a href="20-redis.html">туторіал 20</a>).</p></div></details>
+        Потрібне спільне сховище: атомарний <code>INCR</code> + TTL у Redis (<a href="31-redis.html">туторіал 31</a>).</p></div></details>
 
       <details class="qa"><summary><span class="qnum">18</span>Як зробити ідемпотентний POST (повторна відправка форми / ретрай клієнта)?</summary><div class="a">
         <p>Клієнт шле заголовок <code>Idempotency-Key</code>; сервер зберігає ключ з результатом (унікальний індекс у
         БД або Redis <code>SET NX</code>) і на повтор повертає той самий результат
-        (<a href="29-race-conditions.html">туторіал 29, розділ C</a>).</p></div></details>
+        (<a href="33-race-conditions.html">туторіал 33, розділ C</a>).</p></div></details>
 
       <details class="qa"><summary><span class="qnum">19</span>Як версіонувати API?</summary><div class="a">
         <p>Найпоширеніше — префікс шляху (<code>/api/v1</code>, як у проєкті) з окремими роутерами на версію; рідше —
@@ -1415,7 +1416,7 @@
 </div>
 
 <footer class="page">
-  Поведінка описана для FastAPI 0.11x / Starlette 0.4x / Pydantic v2 / Python 3.12. Код «з репозиторію» взято з гілки <code>main</code> <code>ai-delivery-planner-backend</code>; «покращені» варіанти — пропозиції, яких у репозиторії поки немає. Пов'язане: <a href="02-async-and-security.html">2 · Async &amp; безпека</a>, <a href="10-wsgi-asgi.html">10 · WSGI vs ASGI</a>, <a href="16-pydantic.html">16 · Pydantic</a>, <a href="32-postgres-performance.html">32 · Postgres: продуктивність</a>.
+  Поведінка описана для FastAPI 0.11x / Starlette 0.4x / Pydantic v2 / Python 3.12. Код «з репозиторію» взято з гілки <code>main</code> <code>ai-delivery-planner-backend</code>; «покращені» варіанти — пропозиції, яких у репозиторії поки немає. Пов'язане: <a href="02-async-and-security.html">2 · Async &amp; безпека</a>, <a href="10-wsgi-asgi.html">10 · WSGI vs ASGI</a>, <a href="16-pydantic.html">16 · Pydantic</a>, <a href="34-postgres-performance.html">34 · Postgres: продуктивність</a>.
 </footer>
 
 <script>

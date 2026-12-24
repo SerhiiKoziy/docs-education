@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>33. Docker: образи, налаштування і деплой — AI Delivery Planner</title>
+<title>27. Docker: образи, налаштування і деплой — AI Delivery Planner</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27><polygon points=%2750,8 92,50 50,92 8,50%27 fill=%27white%27/></svg>">
 <script>
 (function(){
@@ -455,7 +455,7 @@
 
 
 <div class="hero">
-  <div class="kicker">Туторіал 33 · Docker and deployment</div>
+  <div class="kicker">Туторіал 27 · Docker and deployment</div>
   <h1>Docker: образи, налштування і деплой — від Dockerfile до продакшну</h1>
   <p class="lead">
     На співбесіді про Docker питають не «напиши <code>docker run</code>», а <b>«чому твій Dockerfile саме такий і що станеться в продакшні»</b>: чому залежності копіюються до коду, чому контейнер не бачить <code>localhost</code>, звідки exit code 137, чому секрет в <code>ARG</code> — це витік, чим Cloud Run відрізняється від Fargate і Kubernetes і як мігрувати БД під час rolling-деплою. Усе — на реальному <code>Dockerfile</code>, <code>fly.toml</code> і CI цього проєкту, з аудитом того, що в них варто покращити.
@@ -512,24 +512,24 @@
         <a href="14-oop-and-solid.html">14. ООП &amp; SOLID</a>
         <a href="15-serialization-and-numbers.html">15. Серіалізація &amp; числа</a>
         <a href="16-pydantic.html">16. Pydantic</a>
-        <a href="17-databases-fundamentals.html">17. 🗄️ Бази даних: основи</a>
-        <a href="18-databases-interview-qa.html">18. 🗄️ Бази даних: Q&amp;A</a>
-        <a href="19-postgres-storage-and-memory.html">19. 🗄️ Postgres storage &amp; пам'ять</a>
-        <a href="20-redis.html">20. 🗄️ Redis</a>
-        <a href="21-route-optimization-or-tools.html">21. OR-Tools &amp; VRP</a>
-        <a href="22-multi-tenancy-saas.html">22. Multi-tenancy</a>
-        <a href="23-testing-cicd-monitoring-cloud.html">23. Тести, CI/CD, моніторинг</a>
-        <a href="24-senior-interview-qa.html">24. 74 питання Senior</a>
-        <a href="25-system-design.html">25. Системний дизайн</a>
-        <a href="26-sentry-monitoring.html">26. Sentry: моніторинг</a>
-        <a href="27-kubernetes.html">27. Kubernetes</a>
-        <a href="28-databases-by-example.html">28. 🗄️ Бази даних на прикладі</a>
-        <a href="29-race-conditions.html">29. 🗄️ Race conditions</a>
-        <a href="30-code-review.html">30. Code Review</a>
-        <a href="31-fastapi-deep-dive.html">31. FastAPI углиб</a>
-        <a href="32-postgres-performance.html">32. 🗄️ Postgres: продуктивність</a>
-        <a href="33-docker.html" class="active">33. 🐳 Docker</a>
-        <a href="34-system-design-instagram.html">34. ❗ Системний дизайн: Instagram</a>
+        <a href="17-route-optimization-or-tools.html">17. OR-Tools &amp; VRP</a>
+        <a href="18-multi-tenancy-saas.html">18. Multi-tenancy</a>
+        <a href="19-testing-cicd-monitoring-cloud.html">19. Тести, CI/CD, моніторинг</a>
+        <a href="20-senior-interview-qa.html">20. 74 питання Senior</a>
+        <a href="21-system-design.html">21. Системний дизайн</a>
+        <a href="22-system-design-instagram.html">22. ❗ Системний дизайн: Instagram</a>
+        <a href="23-sentry-monitoring.html">23. Sentry: моніторинг</a>
+        <a href="24-kubernetes.html">24. Kubernetes</a>
+        <a href="25-code-review.html">25. Code Review</a>
+        <a href="26-fastapi-deep-dive.html">26. FastAPI углиб</a>
+        <a href="27-docker.html" class="active">27. 🐳 Docker</a>
+        <a href="28-databases-fundamentals.html">28. 🗄️ Бази даних: основи</a>
+        <a href="29-databases-interview-qa.html">29. 🗄️ Бази даних: Q&amp;A</a>
+        <a href="30-postgres-storage-and-memory.html">30. 🗄️ Postgres storage &amp; пам'ять</a>
+        <a href="31-redis.html">31. 🗄️ Redis</a>
+        <a href="32-databases-by-example.html">32. 🗄️ Бази даних на прикладі</a>
+        <a href="33-race-conditions.html">33. 🗄️ Race conditions</a>
+        <a href="34-postgres-performance.html">34. 🗄️ Postgres: продуктивність</a>
       </nav>
       <nav class="nav-links sysdesign">
         <a href="../system-design/01-interview-framework.html">1. Фреймворк співбесіди</a>
@@ -609,6 +609,7 @@
         <a href="../ai-doc/04-agent-context.html">4. Контекст без галюцинацій</a>
         <a href="../ai-doc/05-shortcuts-debugger-automation.html">5. Шорткати, дебагер, рутина</a>
         <a href="../ai-doc/06-ci-cd-optimization.html">6. Оптимізація CI/CD</a>
+        <a href="../ai-doc/07-ai-components-in-product.html">7. AI-компоненти в продукті</a>
       </nav>
       <nav class="nav-links mock">
         <a href="../interview-ai/01-python-databases.html">1. Python, БД, System Design</a>
@@ -1306,7 +1307,7 @@
         <code>[processes]</code> з <code>app = "uvicorn …"</code> і <code>worker = "celery -A app.workers.celery_app worker"</code>.
         Fly підніме окремі групи машин з того самого образу і масштабуватиме їх незалежно
         (<code>fly scale count worker=2</code>). У Kubernetes це два Deployment-и з одним <code>image</code> і різними <code>command</code>
-        (<a href="27-kubernetes.html">туторіал 27, розділ 9</a>).</div></div>
+        (<a href="24-kubernetes.html">туторіал 24, розділ 9</a>).</div></div>
       <div class="callout fe"><div class="ic">⚛️</div><div class="body"><span class="tag">Аналогія з фронтенду</span><br>
         Фронтенд цього продукту живе на Vercel: push → Vercel сам збирає й деплоїть, атомарно перемикає трафік і дає
         instant rollback. Fly робить те саме для бекенду, тільки «рецептом збірки» є не framework preset, а наш
@@ -1324,7 +1325,7 @@
           <tr><td><b>PaaS з образів</b></td><td><b>Fly.io ✅</b>, Render, Railway, Heroku (container)</td><td><code>fly deploy</code> / push у git</td><td>TLS, health checks, rolling, секрети, логи з коробки. Менше контролю над мережею. Привʼязка до конфігу платформи (<code>fly.toml</code>).</td><td>Маленька команда, треба швидко і без DevOps — <b>наш випадок</b></td></tr>
           <tr><td><b>Serverless-контейнери</b></td><td>Google Cloud Run, Azure Container Apps</td><td><code>gcloud run deploy --image …</code></td><td>Scale-to-zero і оплата за запити. Cold start (важкий образ з pandas + ortools стартує повільніше). Слухати <code>$PORT</code> (за замовчуванням 8080). Stateless, ліміт часу запиту. Міграції — окремий Cloud Run Job.</td><td>Нерівномірний трафік, багато дрібних сервісів, вже в GCP</td></tr>
           <tr><td><b>Керована оркестрація</b></td><td>AWS ECS на Fargate (або EC2)</td><td>Task definition + Service за ALB; <code>aws ecs update-service</code></td><td>Без серверів, глибока інтеграція з IAM, VPC, Secrets Manager, CloudWatch. Більше конфігурації (Terraform/CDK). Міграції через <code>run-task</code>.</td><td>Компанія на AWS, потрібні VPC-приватні RDS і ElastiCache</td></tr>
-          <tr><td><b>Kubernetes</b></td><td>EKS, GKE, AKS, k3s</td><td><code>kubectl apply</code>, Helm, GitOps (Argo CD)</td><td>Максимум гнучкості: HPA, KEDA, мультисервісність, екосистема. Найвища складність і ціна володіння.</td><td>Десятки сервісів, платформна команда, мульти-клауд. Див. <a href="27-kubernetes.html">туторіал 27</a></td></tr>
+          <tr><td><b>Kubernetes</b></td><td>EKS, GKE, AKS, k3s</td><td><code>kubectl apply</code>, Helm, GitOps (Argo CD)</td><td>Максимум гнучкості: HPA, KEDA, мультисервісність, екосистема. Найвища складність і ціна володіння.</td><td>Десятки сервісів, платформна команда, мульти-клауд. Див. <a href="24-kubernetes.html">туторіал 24</a></td></tr>
           <tr><td><b>FaaS з контейнером</b></td><td>AWS Lambda (container image до 10 ГБ)</td><td>Push в ECR, оновити функцію</td><td>Потрібен адаптер (Mangum / Lambda Web Adapter), ліміт 15 хв, cold start. Пул з'єднань до Postgres — через RDS Proxy.</td><td>Рідкісні події, cron-задачі, не основний API</td></tr>
         </tbody>
       </table></div>
@@ -1338,7 +1339,7 @@
         <li><b>Міграції.</b> На кожній платформі є свій механізм «одноразового запуску образу перед релізом»: Fly
           <code>release_command</code>, Heroku <code>release</code> phase, Cloud Run Job, ECS <code>run-task</code>, k8s Job / Helm hook.</li>
         <li><b>Пул з'єднань.</b> При горизонтальному масштабуванні <code>машини × pool_size</code> може перевищити
-          <code>max_connections</code> Postgres. Звідси PgBouncer (<a href="32-postgres-performance.html">туторіал 32, розділ 8</a>).</li>
+          <code>max_connections</code> Postgres. Звідси PgBouncer (<a href="34-postgres-performance.html">туторіал 34, розділ 8</a>).</li>
         <li><b>Холодний старт.</b> Розмір образу і час імпорту (<code>import pandas, ortools</code> — сотні мс) важать для
           scale-to-zero. У нас <code>min_machines_running = 1</code>, тож проблеми немає.</li>
       </ul>
@@ -1366,7 +1367,7 @@
       <p><code>release_command</code> накочує міграцію <b>до</b> того, як оновиться перша машина. Тобто старий код якийсь час
       працює з новою схемою. Перейменування колонки одним кроком зламає старі машини. Тому міграції пишуть за
       патерном <b>expand → migrate → contract</b>: додати нову колонку, писати в обидві, перенести дані, перемкнути
-      читання, і лише в наступному релізі видалити стару. Деталі — <a href="32-postgres-performance.html">туторіал 32, розділ 10</a>.</p>
+      читання, і лише в наступному релізі видалити стару. Деталі — <a href="34-postgres-performance.html">туторіал 34, розділ 10</a>.</p>
       <h3>Теги образів і rollback</h3>
       <ul>
         <li><b><code>:latest</code> у продакшні — антипатерн.</b> Тег змінний: дві машини можуть стягнути різні образи, і
@@ -1750,7 +1751,7 @@
 </div>
 
 <footer class="page">
-Розміри шарів орієнтовні (виміряні за розміром site-packages). Поведінка описана для Docker Engine з BuildKit, Compose v2 і Fly.io Machines. Пов'язане: <a href="12-packaging-and-dependencies.html">12 · Пакування</a>, <a href="23-testing-cicd-monitoring-cloud.html">23 · CI/CD і хмара</a>, <a href="27-kubernetes.html">27 · Kubernetes</a>, <a href="32-postgres-performance.html">32 · Міграції без простою</a>, <a href="00-backend-from-scratch.html">0 · Бекенд з нуля</a>.
+Розміри шарів орієнтовні (виміряні за розміром site-packages). Поведінка описана для Docker Engine з BuildKit, Compose v2 і Fly.io Machines. Пов'язане: <a href="12-packaging-and-dependencies.html">12 · Пакування</a>, <a href="19-testing-cicd-monitoring-cloud.html">19 · CI/CD і хмара</a>, <a href="24-kubernetes.html">24 · Kubernetes</a>, <a href="34-postgres-performance.html">34 · Міграції без простою</a>, <a href="00-backend-from-scratch.html">0 · Бекенд з нуля</a>.
 </footer>
 
 <script>

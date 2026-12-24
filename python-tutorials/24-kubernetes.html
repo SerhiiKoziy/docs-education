@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>27. Kubernetes — AI Delivery Planner</title>
+<title>24. Kubernetes — AI Delivery Planner</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27><polygon points=%2750,8 92,50 50,92 8,50%27 fill=%27white%27/></svg>">
 <script>
 (function(){
@@ -358,7 +358,7 @@
 </header>
 
 <div class="hero">
-  <div class="kicker">Бонус-туторіал 27 · Деплой і оркестрація</div>
+  <div class="kicker">Бонус-туторіал 24 · Деплой і оркестрація</div>
   <h1>Kubernetes: як налаштувати, які є варіанти, детальні кейси</h1>
   <p class="lead">
     Від "що таке под" до готових маніфестів саме для цього бекенду: FastAPI-API, Celery-воркери з OR-Tools,
@@ -413,24 +413,24 @@
         <a href="14-oop-and-solid.html">14. ООП &amp; SOLID</a>
         <a href="15-serialization-and-numbers.html">15. Серіалізація &amp; числа</a>
         <a href="16-pydantic.html">16. Pydantic</a>
-        <a href="17-databases-fundamentals.html">17. 🗄️ Бази даних: основи</a>
-        <a href="18-databases-interview-qa.html">18. 🗄️ Бази даних: Q&amp;A</a>
-        <a href="19-postgres-storage-and-memory.html">19. 🗄️ Postgres storage &amp; пам'ять</a>
-        <a href="20-redis.html">20. 🗄️ Redis</a>
-        <a href="21-route-optimization-or-tools.html">21. OR-Tools &amp; VRP</a>
-        <a href="22-multi-tenancy-saas.html">22. Multi-tenancy</a>
-        <a href="23-testing-cicd-monitoring-cloud.html">23. Тести, CI/CD, моніторинг</a>
-        <a href="24-senior-interview-qa.html">24. 74 питання Senior</a>
-        <a href="25-system-design.html">25. Системний дизайн</a>
-        <a href="26-sentry-monitoring.html">26. Sentry: моніторинг</a>
-        <a href="27-kubernetes.html" class="active">27. Kubernetes</a>
-        <a href="28-databases-by-example.html">28. 🗄️ Бази даних на прикладі</a>
-        <a href="29-race-conditions.html">29. 🗄️ Race conditions</a>
-        <a href="30-code-review.html">30. Code Review</a>
-        <a href="31-fastapi-deep-dive.html">31. FastAPI углиб</a>
-        <a href="32-postgres-performance.html">32. 🗄️ Postgres: продуктивність</a>
-        <a href="33-docker.html">33. 🐳 Docker</a>
-        <a href="34-system-design-instagram.html">34. ❗ Системний дизайн: Instagram</a>
+        <a href="17-route-optimization-or-tools.html">17. OR-Tools &amp; VRP</a>
+        <a href="18-multi-tenancy-saas.html">18. Multi-tenancy</a>
+        <a href="19-testing-cicd-monitoring-cloud.html">19. Тести, CI/CD, моніторинг</a>
+        <a href="20-senior-interview-qa.html">20. 74 питання Senior</a>
+        <a href="21-system-design.html">21. Системний дизайн</a>
+        <a href="22-system-design-instagram.html">22. ❗ Системний дизайн: Instagram</a>
+        <a href="23-sentry-monitoring.html">23. Sentry: моніторинг</a>
+        <a href="24-kubernetes.html" class="active">24. Kubernetes</a>
+        <a href="25-code-review.html">25. Code Review</a>
+        <a href="26-fastapi-deep-dive.html">26. FastAPI углиб</a>
+        <a href="27-docker.html">27. 🐳 Docker</a>
+        <a href="28-databases-fundamentals.html">28. 🗄️ Бази даних: основи</a>
+        <a href="29-databases-interview-qa.html">29. 🗄️ Бази даних: Q&amp;A</a>
+        <a href="30-postgres-storage-and-memory.html">30. 🗄️ Postgres storage &amp; пам'ять</a>
+        <a href="31-redis.html">31. 🗄️ Redis</a>
+        <a href="32-databases-by-example.html">32. 🗄️ Бази даних на прикладі</a>
+        <a href="33-race-conditions.html">33. 🗄️ Race conditions</a>
+        <a href="34-postgres-performance.html">34. 🗄️ Postgres: продуктивність</a>
       </nav>
       <nav class="nav-links sysdesign">
         <a href="../system-design/01-interview-framework.html">1. Фреймворк співбесіди</a>
@@ -510,6 +510,7 @@
         <a href="../ai-doc/04-agent-context.html">4. Контекст без галюцинацій</a>
         <a href="../ai-doc/05-shortcuts-debugger-automation.html">5. Шорткати, дебагер, рутина</a>
         <a href="../ai-doc/06-ci-cd-optimization.html">6. Оптимізація CI/CD</a>
+        <a href="../ai-doc/07-ai-components-in-product.html">7. AI-компоненти в продукті</a>
       </nav>
       <nav class="nav-links mock">
         <a href="../interview-ai/01-python-databases.html">1. Python, БД, System Design</a>
@@ -1073,7 +1074,7 @@ kubectl -n planner rollout status deploy/api --timeout=300s</code></pre>
         <b>Rolling update означає, що стара і нова версії коду працюють одночасно</b> з <i>новою</i> схемою БД. Тому міграції мають
         бути зворотно сумісні: <b>expand → migrate → contract</b>. Спершу додаєте колонку (nullable), деплоїте код, що пише в обидві,
         переносите дані, і лише в <i>наступному</i> релізі видаляєте стару. Перейменування колонки "в один реліз" гарантує 500-ті помилки
-        на старих подах під час деплою. Детальніше про БД — <a href="17-databases-fundamentals.html">туторіал 17</a>.
+        на старих подах під час деплою. Детальніше про БД — <a href="28-databases-fundamentals.html">туторіал 28</a>.
       </div></div>
     </section>
 
@@ -1158,7 +1159,7 @@ spec:
       <div class="callout info"><div class="ic">💡</div><div class="body">
         Розділяйте черги за природою задач: <code>optimize</code> (CPU, мало паралельності, великі ліміти пам'яті) і <code>ai</code>
         (I/O, висока concurrency, малий CPU). Кожна черга отримує свій Deployment і свій ScaledObject. Так довгий солвер не блокує швидкі AI-задачі.
-        Про черги загалом — <a href="20-redis.html">туторіал 20</a>, про солвер — <a href="21-route-optimization-or-tools.html">туторіал 21</a>.
+        Про черги загалом — <a href="31-redis.html">туторіал 31</a>, про солвер — <a href="17-route-optimization-or-tools.html">туторіал 17</a>.
       </div></div>
     </section>
 
@@ -1283,7 +1284,7 @@ spec:
         <b>Пул з'єднань × кількість подів.</b> Якщо в кожному поді SQLAlchemy тримає <code>pool_size=10, max_overflow=10</code>, то HPA до 10 реплік означає
         до 200 з'єднань з API плюс воркери. Дрібні інстанси Postgres мають <code>max_connections</code> близько 100. Рахуйте ліміт заздалегідь,
         зменшуйте пул на под або ставте <b>PgBouncer</b> (transaction pooling; з asyncpg тоді треба вимкнути кеш prepared statements).
-        Детальніше — <a href="19-postgres-storage-and-memory.html">туторіал 19</a>.
+        Детальніше — <a href="30-postgres-storage-and-memory.html">туторіал 30</a>.
       </div></div>
     </section>
 
@@ -1575,7 +1576,7 @@ kubectl -n planner run tmp --rm -it --image=curlimages/curl -- curl -sv http://a
         <li><b>Локально:</b> kind-кластер, Kustomize base, прогнати API + worker + migrate Job проти docker Postgres/Redis.</li>
         <li><b>Інфраструктура:</b> managed кластер (Terraform/OpenTofu), managed Postgres і Redis, ingress-контролер або Gateway, cert-manager, External Secrets, metrics-server, KEDA.</li>
         <li><b>Staging overlay</b> + GitOps (Argo CD), навантажувальний тест, перевірка rolling update без помилок (кейс 3) і kill-тест воркера (кейс 7).</li>
-        <li><b>Observability:</b> Prometheus/Grafana або managed-аналог, алерти на OOMKilled, CrashLoopBackOff, throttling, довжину черги; Sentry (<a href="26-sentry-monitoring.html">туторіал 26</a>).</li>
+        <li><b>Observability:</b> Prometheus/Grafana або managed-аналог, алерти на OOMKilled, CrashLoopBackOff, throttling, довжину черги; Sentry (<a href="23-sentry-monitoring.html">туторіал 23</a>).</li>
         <li><b>Переключення:</b> знизити TTL DNS заздалегідь, розгорнути prod, перевести DNS, тримати Fly.io теплим кілька днів для відкату.</li>
       </ol>
     </section>
@@ -1684,9 +1685,9 @@ kubectl -n planner run tmp --rm -it --image=curlimages/curl -- curl -sv http://a
 
     <div class="card">
       Пов'язані туторіали: драбина масштабування — <a href="03-scaling.html">3</a>, пакування й Docker —
-      <a href="12-packaging-and-dependencies.html">12</a>, Redis і черги — <a href="20-redis.html">20</a>,
-      CI/CD і моніторинг — <a href="23-testing-cicd-monitoring-cloud.html">23</a>, питання про Docker/Kubernetes —
-      <a href="24-senior-interview-qa.html#catI">24 (розділ I)</a>, системний дизайн — <a href="25-system-design.html">25</a>.
+      <a href="12-packaging-and-dependencies.html">12</a>, Redis і черги — <a href="31-redis.html">31</a>,
+      CI/CD і моніторинг — <a href="19-testing-cicd-monitoring-cloud.html">19</a>, питання про Docker/Kubernetes —
+      <a href="20-senior-interview-qa.html#catI">20 (розділ I)</a>, системний дизайн — <a href="21-system-design.html">21</a>.
     </div>
 
     </article>

@@ -269,7 +269,7 @@
 Підтеми для заглиблення (постав у цьому формулюванні):
 - D-DI-FASTAPI [M] → «У FastAPI залежність з yield схожа на контекстний менеджер. Як там влаштовано commit і rollback сесії?»
 Червоні прапорці: «__exit__ не викликається, якщо стався виняток»
-Глибше: python-tutorials/05-classes-decorators-syntax.html#s18; python-tutorials/31-fastapi-deep-dive.html#s6
+Глибше: python-tutorials/05-classes-decorators-syntax.html#s18; python-tutorials/26-fastapi-deep-dive.html#s6
 
 ### PY-GEN-04 [M] Винятки в застосунку
 Питання: Як ви будуєте ієрархію винятків у застосунку і що робить raise ... from ...?
@@ -328,7 +328,7 @@
 - D-FASTAPI-DEF [M] → «Ви сказали «зробити ендпоінт def». Де тоді він виконується і чи є в цього підходу межі?»
 - D-CPU-IN-ASYNC [M] → «А якщо блокує не I/O, а важкий розрахунок — to_thread так само допоможе?»
 Червоні прапорці: «async def автоматично робить будь-який код неблокуючим»
-Глибше: python-tutorials/02-async-and-security.html#a5; python-tutorials/02-async-and-security.html#a6; python-tutorials/31-fastapi-deep-dive.html#s2
+Глибше: python-tutorials/02-async-and-security.html#a5; python-tutorials/02-async-and-security.html#a6; python-tutorials/26-fastapi-deep-dive.html#s2
 
 ### PY-CONC-04 [M] create_task, gather, TaskGroup
 Питання: Як запустити кілька корутин паралельно? Чим відрізняються create_task, gather і TaskGroup?
@@ -342,7 +342,7 @@
 - D-CANCEL [S] → «TaskGroup скасовує інші задачі. Як саме відбувається скасування корутини і що вона має зробити?»
 - D-EXC-GROUP [S] → «Ви згадали ExceptionGroup. Як його обробляти?»
 Червоні прапорці: «gather виконує корутини в різних потоках»
-Глибше: python-tutorials/06-gil-and-concurrency.html#s9; python-tutorials/30-code-review.html#ex3; python-tutorials/31-fastapi-deep-dive.html#s8
+Глибше: python-tutorials/06-gil-and-concurrency.html#s9; python-tutorials/25-code-review.html#ex3; python-tutorials/26-fastapi-deep-dive.html#s8
 
 ### PY-CONC-05 [S] Гонки в asyncio
 Питання: Чи можливі race conditions в asyncio-коді, якщо він виконується в одному потоці? Наведіть приклад.
@@ -356,7 +356,7 @@
 - D-DB-ATOMIC [M] → «Як зробити списання квоти атомарним саме на рівні Postgres?»
 - D-REDIS-LOCK [S] → «А якщо критична секція не вміщується в один SQL — як зробити лок між інстансами?»
 Червоні прапорці: «В asyncio немає гонок, бо він однопотоковий»
-Глибше: python-tutorials/29-race-conditions.html#s0; python-tutorials/29-race-conditions.html#sA; python-tutorials/29-race-conditions.html#sH
+Глибше: python-tutorials/33-race-conditions.html#s0; python-tutorials/33-race-conditions.html#sA; python-tutorials/33-race-conditions.html#sH
 
 ### PY-CONC-06 [S] Як працює async/await під капотом
 Питання: Як async/await працює під капотом? Що таке корутина і що робить event loop?
@@ -398,7 +398,7 @@
 Підтеми для заглиблення (постав у цьому формулюванні):
 - D-CLOSURE [M] → «Ви згадали замикання. Покажіть на прикладі, як замикання тримає зайве живим.»
 Червоні прапорці: «У Python не буває витоків пам'яті, бо є GC»
-Глибше: python-tutorials/09-memory-management.html#s10; python-tutorials/09-memory-management.html#s14; python-tutorials/19-postgres-storage-and-memory.html#s5; python-tutorials/19-postgres-storage-and-memory.html#s7; python-tutorials/19-postgres-storage-and-memory.html#s8
+Глибше: python-tutorials/09-memory-management.html#s10; python-tutorials/09-memory-management.html#s14; python-tutorials/30-postgres-storage-and-memory.html#s5; python-tutorials/30-postgres-storage-and-memory.html#s7; python-tutorials/30-postgres-storage-and-memory.html#s8
 
 ### PY-MEM-03 [M] Профілювання повільного коду
 Питання: Функція працює повільно. Як знайдете вузьке місце і що зазвичай прискорює Python-код?
@@ -411,7 +411,7 @@
 Підтеми для заглиблення (постав у цьому формулюванні):
 - D-SLOTS [M] → «Ще один інструмент оптимізації — __slots__. Коли він реально щось дає?»
 Червоні прапорці: «Python повільний, тому профілювати немає сенсу — треба переписати на Go»
-Глибше: python-tutorials/24-senior-interview-qa.html#catB; python-tutorials/09-memory-management.html#s14
+Глибше: python-tutorials/20-senior-interview-qa.html#catB; python-tutorials/09-memory-management.html#s14
 
 ## Python › Веб: ASGI, FastAPI, Pydantic
 
@@ -440,7 +440,7 @@
 - D-ASYNC-SESSION [M] → «Ви створюєте async-сесію SQLAlchemy на запит. Які в неї підводні камені?»
 - D-DI-FASTAPI [M] → «Як через DI тримати сервісний шар незалежним від FastAPI?»
 Червоні прапорці: «Depends створює сінглтон на весь застосунок»
-Глибше: python-tutorials/31-fastapi-deep-dive.html#s3; python-tutorials/01-architecture.html#s9; python-tutorials/00-backend-from-scratch.html#s11
+Глибше: python-tutorials/26-fastapi-deep-dive.html#s3; python-tutorials/01-architecture.html#s9; python-tutorials/00-backend-from-scratch.html#s11
 
 ### PY-WEB-03 [M] Валідація запиту через Pydantic
 Питання: Що відбувається з тілом запиту, поки воно стане Pydantic-об'єктом у вашому ендпоінті? І що робить response_model?
@@ -454,7 +454,7 @@
 Підтеми для заглиблення (постав у цьому формулюванні):
 - D-PYDANTIC-CORE [M] → «Що змінилося в Pydantic v2 порівняно з v1 і чому він став швидшим?»
 Червоні прапорці: «Pydantic перевіряє лише типи і не змінює значення»
-Глибше: python-tutorials/16-pydantic.html#s4; python-tutorials/16-pydantic.html#s5; python-tutorials/16-pydantic.html#s8; python-tutorials/31-fastapi-deep-dive.html#s4
+Глибше: python-tutorials/16-pydantic.html#s4; python-tutorials/16-pydantic.html#s5; python-tutorials/16-pydantic.html#s8; python-tutorials/26-fastapi-deep-dive.html#s4
 
 ### PY-WEB-04 [M] Фонова робота: BackgroundTasks, create_task, Celery
 Питання: Після запиту треба надіслати email або перерахувати маршрути. BackgroundTasks, asyncio.create_task чи Celery — що і коли?
@@ -468,7 +468,7 @@
 - D-IDEMPOTENCY [M] → «Задача списує кошти. Брокер доставив її двічі. Як захиститися?»
 - D-SKIP-LOCKED [S] → «А якщо не хочеться тягнути Celery — як зробити просту чергу задач прямо в Postgres?»
 Червоні прапорці: «BackgroundTasks виконуються в окремому процесі»
-Глибше: python-tutorials/31-fastapi-deep-dive.html#s8; python-tutorials/20-redis.html#s5; python-tutorials/00-backend-from-scratch.html#s17
+Глибше: python-tutorials/26-fastapi-deep-dive.html#s8; python-tutorials/31-redis.html#s5; python-tutorials/00-backend-from-scratch.html#s17
 
 ### PY-WEB-05 [S] Lifespan і спільні ресурси
 Питання: Де у FastAPI-застосунку створювати пул з'єднань до БД або HTTP-клієнт і як їх коректно закривати?
@@ -481,7 +481,7 @@
 Підтеми для заглиблення (постав у цьому формулюванні):
 - D-POOL-SIZING [S] → «Як ви оберете pool_size і що робити, коли з'єднань не вистачає?»
 Червоні прапорці: «Пул з'єднань спільний для всіх воркерів gunicorn»
-Глибше: python-tutorials/31-fastapi-deep-dive.html#s6; python-tutorials/31-fastapi-deep-dive.html#s12; python-tutorials/32-postgres-performance.html#s8
+Глибше: python-tutorials/26-fastapi-deep-dive.html#s6; python-tutorials/26-fastapi-deep-dive.html#s12; python-tutorials/34-postgres-performance.html#s8
 
 ## Python › Екосистема: залежності, тести, логи, числа
 
@@ -507,7 +507,7 @@
 Підтеми для заглиблення (постав у цьому формулюванні):
 - D-DI-FASTAPI [M] → «Як архітектура з DI полегшує підміну реалізацій у тестах?»
 Червоні прапорці: «Моки БД повністю замінюють інтеграційні тести»
-Глибше: python-tutorials/23-testing-cicd-monitoring-cloud.html#s1; python-tutorials/23-testing-cicd-monitoring-cloud.html#s2; python-tutorials/23-testing-cicd-monitoring-cloud.html#s3; python-tutorials/00-backend-from-scratch.html#s19; python-tutorials/31-fastapi-deep-dive.html#s11
+Глибше: python-tutorials/19-testing-cicd-monitoring-cloud.html#s1; python-tutorials/19-testing-cicd-monitoring-cloud.html#s2; python-tutorials/19-testing-cicd-monitoring-cloud.html#s3; python-tutorials/00-backend-from-scratch.html#s19; python-tutorials/26-fastapi-deep-dive.html#s11
 
 ### PY-TOOL-03 [J] float vs Decimal, гроші
 Питання: Чому 0.1 + 0.2 != 0.3 у Python і як правильно зберігати та рахувати гроші?
@@ -546,7 +546,7 @@
 - D-MVCC [M] → «Ви згадали ізоляцію. Як Postgres дає читати дані, не блокуючи тих, хто пише?»
 - D-CAP [M] → «Як ACID співвідноситься з CAP-теоремою, про яку говорять для розподілених баз?»
 Червоні прапорці: «Consistency в ACID і в CAP — одне й те саме»
-Глибше: python-tutorials/17-databases-fundamentals.html#s6; python-tutorials/19-postgres-storage-and-memory.html#s1
+Глибше: python-tutorials/28-databases-fundamentals.html#s6; python-tutorials/30-postgres-storage-and-memory.html#s1
 
 ### DB-PG-02 [M] Рівні ізоляції та аномалії
 Питання: Які рівні ізоляції є в Postgres, від яких аномалій вони захищають і який стоїть за замовчуванням?
@@ -560,7 +560,7 @@
 - D-WRITE-SKEW [S] → «Ви згадали write skew. Наведіть приклад, де Repeatable Read не рятує.»
 - D-MVCC [M] → «На чому технічно тримаються ці знімки?»
 Червоні прапорці: «Read Uncommitted у Postgres дозволяє брудне читання»; «Serializable означає, що транзакції виконуються по черзі»
-Глибше: python-tutorials/29-race-conditions.html#sB5; python-tutorials/18-databases-interview-qa.html#catA; python-tutorials/19-postgres-storage-and-memory.html#s3
+Глибше: python-tutorials/33-race-conditions.html#sB5; python-tutorials/29-databases-interview-qa.html#catA; python-tutorials/30-postgres-storage-and-memory.html#s3
 
 ### DB-PG-03 [M] UPDATE, bloat і VACUUM
 Питання: Що насправді робить UPDATE у Postgres і чому таблиця з часом може «роздуватися»?
@@ -574,7 +574,7 @@
 - D-MVCC [M] → «Розкажіть про приховані системні колонки xmin/xmax і як транзакція вирішує, чи бачить версію.»
 - D-LONG-TX [S] → «Ви згадали довгі транзакції. Як вони виникають у Python-застосунку і чим ще шкодять?»
 Червоні прапорці: «DELETE одразу звільняє місце на диску»
-Глибше: python-tutorials/19-postgres-storage-and-memory.html#s1; python-tutorials/19-postgres-storage-and-memory.html#s2; python-tutorials/19-postgres-storage-and-memory.html#s4
+Глибше: python-tutorials/30-postgres-storage-and-memory.html#s1; python-tutorials/30-postgres-storage-and-memory.html#s2; python-tutorials/30-postgres-storage-and-memory.html#s4
 
 ### DB-PG-04 [M] Lost update: конкурентне списання
 Питання: Два запити одночасно списують гроші з одного балансу. Як не втратити оновлення і не піти в мінус?
@@ -589,7 +589,7 @@
 - D-DEADLOCK [M] → «З FOR UPDATE переказ між двома рахунками може зависнути. Чому і як цього уникнути?»
 - D-WRITE-SKEW [S] → «А якщо інваріант охоплює кілька рядків — наприклад, сума по всіх рахунках клієнта?»
 Червоні прапорці: «Достатньо обгорнути код у транзакцію — і гонки не буде»
-Глибше: python-tutorials/29-race-conditions.html#sB1; python-tutorials/29-race-conditions.html#sB3; python-tutorials/29-race-conditions.html#sB4; python-tutorials/29-race-conditions.html#sB7
+Глибше: python-tutorials/33-race-conditions.html#sB1; python-tutorials/33-race-conditions.html#sB3; python-tutorials/33-race-conditions.html#sB4; python-tutorials/33-race-conditions.html#sB7
 
 ### DB-PG-05 [J] Нормалізація і денормалізація
 Питання: Що таке нормалізація? Коли і як свідомо денормалізують дані?
@@ -600,7 +600,7 @@
 - (30%) Денормалізація заради читання + приклади → уточнення: «Сторінка показує 50 постів з кількістю коментарів. Як зробити це швидко?»
 - (15%) Ціна: синхронізація, одне джерело правди → уточнення: «Як тримати денормалізований лічильник актуальним?»
 Червоні прапорці: «Денормалізація — це завжди помилка проєктування»
-Глибше: python-tutorials/18-databases-interview-qa.html#catF; python-tutorials/17-databases-fundamentals.html#s2
+Глибше: python-tutorials/29-databases-interview-qa.html#catF; python-tutorials/28-databases-fundamentals.html#s2
 
 ### DB-PG-06 [J] SQL чи NoSQL
 Питання: Як ви обираєте між Postgres і NoSQL-базою для нового сервісу?
@@ -613,7 +613,7 @@
 Підтеми для заглиблення (постав у цьому формулюванні):
 - D-CAP [M] → «Як CAP-теорема впливає на вибір бази?»
 Червоні прапорці: «NoSQL завжди швидший і масштабується краще»
-Глибше: python-tutorials/28-databases-by-example.html#s0; python-tutorials/28-databases-by-example.html#s10; python-tutorials/28-databases-by-example.html#s12; python-tutorials/17-databases-fundamentals.html#s7
+Глибше: python-tutorials/32-databases-by-example.html#s0; python-tutorials/32-databases-by-example.html#s10; python-tutorials/32-databases-by-example.html#s12; python-tutorials/28-databases-fundamentals.html#s7
 
 ### DB-PG-07 [M] Реплікація і read-your-writes
 Питання: Як працює реплікація в Postgres і які проблеми виникають, коли читаємо з реплік?
@@ -626,7 +626,7 @@
 Підтеми для заглиблення (постав у цьому формулюванні):
 - D-CAP [M] → «Як цей лаг пов'язаний з поняттям eventual consistency і CAP?»
 Червоні прапорці: «Репліки можна використовувати і для запису, щоб розвантажити primary»
-Глибше: python-tutorials/18-databases-interview-qa.html#catE; python-tutorials/25-system-design.html#s6
+Глибше: python-tutorials/29-databases-interview-qa.html#catE; python-tutorials/21-system-design.html#s6
 
 ### DB-PG-08 [M] Міграції схеми в команді
 Питання: Як ви працюєте з міграціями схеми (Alembic) у команді і як безпечно накочуєте їх у прод?
@@ -640,7 +640,7 @@
 - D-EXPAND-CONTRACT [M] → «Розпишіть по релізах, як ви перейменуєте колонку address у street_address без простою.»
 - D-LOCK-QUEUE [S] → «Навіть простий ALTER TABLE на проді може покласти сервіс. Чому?»
 Червоні прапорці: «Міграцію безпечно запускати в lifespan кожного воркера»
-Глибше: python-tutorials/19-postgres-storage-and-memory.html#s9; python-tutorials/00-backend-from-scratch.html#s8; python-tutorials/32-postgres-performance.html#s10
+Глибше: python-tutorials/30-postgres-storage-and-memory.html#s9; python-tutorials/00-backend-from-scratch.html#s8; python-tutorials/34-postgres-performance.html#s10
 
 ### DB-PG-09 [M] Транзакції в SQLAlchemy async
 Питання: Як ви керуєте сесією і транзакціями SQLAlchemy (async) у веб-запиті?
@@ -668,7 +668,7 @@
 - D-IDEMPOTENCY [M] → «Узагальніть: як зробити ідемпотентним будь-який POST-ендпоінт, який клієнт може ретраїти?»
 - D-DB-ATOMIC [M] → «Як переходи статусу pending → paid зробити атомарними без явних локів?»
 Червоні прапорці: «Достатньо перевірити в Python, чи вже є запис з таким ID»
-Глибше: python-tutorials/29-race-conditions.html#sB2; python-tutorials/29-race-conditions.html#sC; python-tutorials/02-async-and-security.html#a8; python-tutorials/30-code-review.html#ex4
+Глибше: python-tutorials/33-race-conditions.html#sB2; python-tutorials/33-race-conditions.html#sC; python-tutorials/02-async-and-security.html#a8; python-tutorials/25-code-review.html#ex4
 
 ### DB-PG-11 [M] Multi-tenancy на Postgres
 Питання: Як ізолювати дані різних організацій (орендарів) у SaaS на Postgres?
@@ -681,7 +681,7 @@
 Підтеми для заглиблення (постав у цьому формулюванні):
 - D-INDEX-TYPES [M] → «Поговорімо про індекси: в якому порядку колонок ви побудуєте індекс під «замовлення організації за датою» і чому?»
 Червоні прапорці: «UUID як ідентифікатори достатньо захищають від доступу до чужих даних»
-Глибше: python-tutorials/22-multi-tenancy-saas.html#s0; python-tutorials/22-multi-tenancy-saas.html#s1; python-tutorials/22-multi-tenancy-saas.html#s2; python-tutorials/22-multi-tenancy-saas.html#s3
+Глибше: python-tutorials/18-multi-tenancy-saas.html#s0; python-tutorials/18-multi-tenancy-saas.html#s1; python-tutorials/18-multi-tenancy-saas.html#s2; python-tutorials/18-multi-tenancy-saas.html#s3
 
 ### DB-PG-12 [M] JSONB: коли доречно
 Питання: Коли доречно зберігати дані в JSONB-колонці Postgres, а коли це шкідливо?
@@ -694,7 +694,7 @@
 Підтеми для заглиблення (постав у цьому формулюванні):
 - D-INDEX-TYPES [M] → «Ви згадали GIN. Які ще типи індексів є в Postgres і для чого кожен?»
 Червоні прапорці: «JSONB робить Postgres повноцінною документною базою, тому схема не потрібна»
-Глибше: python-tutorials/32-postgres-performance.html#s3; python-tutorials/28-databases-by-example.html#s2; python-tutorials/28-databases-by-example.html#s10
+Глибше: python-tutorials/34-postgres-performance.html#s3; python-tutorials/32-databases-by-example.html#s2; python-tutorials/32-databases-by-example.html#s10
 
 ## Бази даних › Продуктивність даних
 
@@ -710,7 +710,7 @@
 - D-N1 [J] → «Ви згадали N+1. Як його помітити в логах чи APM?»
 - D-PLANNER-STATS [S] → «А якщо EXPLAIN показує, що Postgres очікував 10 рядків, а отримав мільйон?»
 Червоні прапорці: «Треба одразу додати індекс на кожну колонку з WHERE»
-Глибше: python-tutorials/32-postgres-performance.html#s0; python-tutorials/32-postgres-performance.html#s1; python-tutorials/32-postgres-performance.html#s11; python-tutorials/26-sentry-monitoring.html#s6
+Глибше: python-tutorials/34-postgres-performance.html#s0; python-tutorials/34-postgres-performance.html#s1; python-tutorials/34-postgres-performance.html#s11; python-tutorials/23-sentry-monitoring.html#s6
 
 ### DB-PERF-02 [M] Читання EXPLAIN ANALYZE
 Питання: Як читати EXPLAIN ANALYZE? На що ви дивитесь насамперед?
@@ -724,7 +724,7 @@
 Підтеми для заглиблення (постав у цьому формулюванні):
 - D-PLANNER-STATS [S] → «Звідки планувальник бере свої оцінки і як їх виправити?»
 Червоні прапорці: «Cost у плані — це мілісекунди»
-Глибше: python-tutorials/32-postgres-performance.html#s1; python-tutorials/32-postgres-performance.html#s2
+Глибше: python-tutorials/34-postgres-performance.html#s1; python-tutorials/34-postgres-performance.html#s2
 
 ### DB-PERF-03 [J] Індекси: основи і ціна
 Питання: Як працює B-tree індекс, для яких операцій він підходить і чому не варто індексувати все?
@@ -738,7 +738,7 @@
 - D-INDEX-TYPES [M] → «B-tree — не єдиний тип. Що ви візьмете для пошуку по JSONB або по геоточках?»
 - D-COMPOSITE-INDEX [M] → «А як влаштований індекс на кілька колонок і чи важливий порядок?»
 Червоні прапорці: «Індекс завжди прискорює запит»
-Глибше: python-tutorials/32-postgres-performance.html#s3; python-tutorials/32-postgres-performance.html#s4
+Глибше: python-tutorials/34-postgres-performance.html#s3; python-tutorials/34-postgres-performance.html#s4
 
 ### DB-PERF-04 [M] Проєктування індексу під запит
 Питання: Є запит: WHERE org_id = ? AND status = ? ORDER BY created_at DESC LIMIT 20. Який індекс ви створите і чому саме так?
@@ -752,7 +752,7 @@
 - D-COMPOSITE-INDEX [M] → «Чому діапазонна умова посередині індексу «ламає» використання наступних колонок?»
 - D-KEYSET [M] → «Цей запит — сторінка списку. Як зробити наступні сторінки такими ж швидкими?»
 Червоні прапорці: «Порядок колонок у складеному індексі не має значення»
-Глибше: python-tutorials/32-postgres-performance.html#s4
+Глибше: python-tutorials/34-postgres-performance.html#s4
 
 ### DB-PERF-05 [M] Запити, що ламають індекси
 Питання: Індекс є, а Postgres його не використовує. Які типові причини?
@@ -766,7 +766,7 @@
 - D-PLANNER-STATS [S] → «Розкажіть, як статистика впливає на рішення використати індекс.»
 - D-INDEX-TYPES [M] → «Що таке GIN і чому саме він для trigram-пошуку?»
 Червоні прапорці: «Якщо індекс є, Postgres зобов'язаний його використати»
-Глибше: python-tutorials/32-postgres-performance.html#s5
+Глибше: python-tutorials/34-postgres-performance.html#s5
 
 ### DB-PERF-06 [J] N+1 в ORM
 Питання: Що таке проблема N+1 і як її знайти та виправити в SQLAlchemy?
@@ -779,7 +779,7 @@
 Підтеми для заглиблення (постав у цьому формулюванні):
 - D-ASYNC-SESSION [M] → «В async SQLAlchemy N+1 часто проявляється як помилка, а не як повільність. Чому?»
 Червоні прапорці: «joinedload завжди кращий, бо це один запит»
-Глибше: python-tutorials/32-postgres-performance.html#s6; python-tutorials/26-sentry-monitoring.html#s6
+Глибше: python-tutorials/34-postgres-performance.html#s6; python-tutorials/23-sentry-monitoring.html#s6
 
 ### DB-PERF-07 [M] Пагінація: OFFSET vs keyset
 Питання: Чому пагінація через OFFSET повільна на глибоких сторінках і як зробити краще?
@@ -792,7 +792,7 @@
 Підтеми для заглиблення (постав у цьому формулюванні):
 - D-KEYSET [M] → «Чому в курсорі обов'язково має бути унікальна колонка на кшталт id?»
 Червоні прапорці: «OFFSET повільний лише без індексу»
-Глибше: python-tutorials/32-postgres-performance.html#s7
+Глибше: python-tutorials/34-postgres-performance.html#s7
 
 ### DB-PERF-08 [M] Пул з'єднань і PgBouncer
 Питання: Навіщо потрібен пул з'єднань і PgBouncer? Які обмеження в transaction pooling?
@@ -805,7 +805,7 @@
 Підтеми для заглиблення (постав у цьому формулюванні):
 - D-POOL-SIZING [S] → «Як обрати розмір пулу? Чому більше з'єднань не означає швидше?»
 Червоні прапорці: «Чим більший pool_size, тим швидше працює застосунок»
-Глибше: python-tutorials/32-postgres-performance.html#s8
+Глибше: python-tutorials/34-postgres-performance.html#s8
 
 ### DB-PERF-09 [S] Міграції без простою на великих таблицях
 Питання: Як додати індекс і NOT NULL колонку до таблиці на 100 мільйонів рядків без простою?
@@ -820,7 +820,7 @@
 - D-LOCK-QUEUE [S] → «Поясніть детальніше, як один ALTER може покласти весь сервіс через чергу блокувань.»
 - D-EXPAND-CONTRACT [M] → «Як це вписується в процес деплою, коли працюють дві версії коду?»
 Червоні прапорці: «Будь-яке ADD COLUMN переписує всю таблицю»
-Глибше: python-tutorials/32-postgres-performance.html#s10; python-tutorials/19-postgres-storage-and-memory.html#s9
+Глибше: python-tutorials/34-postgres-performance.html#s10; python-tutorials/30-postgres-storage-and-memory.html#s9
 
 ### DB-PERF-10 [S] Дуже великі таблиці: партиціонування
 Питання: Таблиця подій має 2 мільярди рядків і росте на 10 мільйонів за день. Що будете робити?
@@ -833,7 +833,7 @@
 Підтеми для заглиблення (постав у цьому формулюванні):
 - D-INDEX-TYPES [M] → «Ви згадали BRIN. Чим він відрізняється від B-tree і чому підходить для часових рядів?»
 Червоні прапорці: «Партиціонування автоматично прискорює всі запити»
-Глибше: python-tutorials/32-postgres-performance.html#s12; python-tutorials/28-databases-by-example.html#s6
+Глибше: python-tutorials/34-postgres-performance.html#s12; python-tutorials/32-databases-by-example.html#s6
 
 ### DB-PERF-11 [M] Кеш перед базою
 Питання: Коли ставити Redis-кеш перед Postgres і як не отримати застарілі дані?
@@ -846,7 +846,7 @@
 Підтеми для заглиблення (постав у цьому формулюванні):
 - D-REDIS-LOCK [S] → «Для захисту від stampede ви згадали лок. Як зробити коректний лок у Redis?»
 Червоні прапорці: «Кеш можна оновлювати до запису в базу — так швидше»
-Глибше: python-tutorials/20-redis.html#s3; python-tutorials/20-redis.html#s8; python-tutorials/29-race-conditions.html#sE; python-tutorials/25-system-design.html#s5
+Глибше: python-tutorials/31-redis.html#s3; python-tutorials/31-redis.html#s8; python-tutorials/33-race-conditions.html#sE; python-tutorials/21-system-design.html#s5
 
 ### DB-PERF-12 [S] Запити «повисли»: діагностика блокувань
 Питання: У проді запити до однієї таблиці раптово «повисли». Як діагностуєте це на рівні Postgres і як запобігти повторенню?
@@ -860,7 +860,7 @@
 - D-LONG-TX [S] → «Звідки в Python-застосунку беруться сесії idle in transaction?»
 - D-DEADLOCK [M] → «А чим deadlock відрізняється від звичайного очікування на лок?»
 Червоні прапорці: «Postgres сам розблокує зависле очікування через якийсь час»
-Глибше: python-tutorials/32-postgres-performance.html#s9; python-tutorials/32-postgres-performance.html#s11
+Глибше: python-tutorials/34-postgres-performance.html#s9; python-tutorials/34-postgres-performance.html#s11
 
 ## Бази даних › Redis
 
@@ -876,7 +876,7 @@
 - D-REDIS-PERSIST [M] → «Ви сказали, що дані в пам'яті. Що буде з ними після перезапуску Redis, і як це налаштовується?»
 - D-REDIS-LOCK [S] → «Ви згадали локи. Як правильно зробити розподілений лок на Redis?»
 Червоні прапорці: «Redis багатопотоковий, тому для кожного ключа треба брати лок»; «Redis не зберігає дані на диск взагалі»
-Глибше: python-tutorials/20-redis.html#s0; python-tutorials/20-redis.html#s1; python-tutorials/20-redis.html#s2
+Глибше: python-tutorials/31-redis.html#s0; python-tutorials/31-redis.html#s1; python-tutorials/31-redis.html#s2
 
 ### RD-02 [M] TTL, expiration і eviction
 Питання: Як Redis видаляє ключі з TTL і що відбувається, коли закінчується пам'ять?
@@ -889,7 +889,7 @@
 Підтеми для заглиблення (постав у цьому формулюванні):
 - D-STAMPEDE [M] → «TTL однакового розміру на тисячах ключів може створити проблему, коли вони протухнуть разом. Яку і як її уникнути?»
 Червоні прапорці: «Ключ видаляється рівно в момент закінчення TTL»
-Глибше: python-tutorials/20-redis.html#s3; system-design/03-caching.html#s5
+Глибше: python-tutorials/31-redis.html#s3; system-design/03-caching.html#s5
 
 ### RD-03 [M] Атомарні лічильники і rate limiting
 Питання: Як зробити в Redis лічильник запитів для rate limiting без гонок і «вічних» ключів?
@@ -902,7 +902,7 @@
 Підтеми для заглиблення (постав у цьому формулюванні):
 - D-RATE-ALGO [M] → «Розкажіть детальніше про алгоритми rate limiting і їхні trade-offs.»
 Червоні прапорці: «Достатньо INCR і EXPIRE двома окремими командами»
-Глибше: python-tutorials/20-redis.html#s6; system-design/08-reliability-scale.html#s2; system-design/08-reliability-scale.html#s3
+Глибше: python-tutorials/31-redis.html#s6; system-design/08-reliability-scale.html#s2; system-design/08-reliability-scale.html#s3
 
 ### RD-04 [M] Pub/Sub, Lists і Streams
 Питання: Чим відрізняються Redis Pub/Sub, черга на Lists і Redis Streams? Що оберете для надійної черги подій?
@@ -915,7 +915,7 @@
 Підтеми для заглиблення (постав у цьому формулюванні):
 - D-PARTITION-ORDER [M] → «Якщо події одного замовлення мають оброблятися строго по черзі, а споживачів кілька — як це забезпечити?»
 Червоні прапорці: «Pub/Sub гарантує доставку, якщо підписник перепідключиться»
-Глибше: python-tutorials/20-redis.html#s4; system-design/07-async-messaging.html#s2
+Глибше: python-tutorials/31-redis.html#s4; system-design/07-async-messaging.html#s2
 
 ### RD-05 [M] Redis як брокер Celery
 Питання: Чим broker відрізняється від result backend у Celery, і які пастки має Redis у ролі брокера?
@@ -928,7 +928,7 @@
 Підтеми для заглиблення (постав у цьому формулюванні):
 - D-IDEMPOTENCY [M] → «Ви сказали, що повтори — норма. Як зробити задачу «надіслати рахунок» безпечною для повторного виконання?»
 Червоні прапорці: «Celery гарантує, що задача виконається рівно один раз»
-Глибше: python-tutorials/20-redis.html#s5; python-tutorials/31-fastapi-deep-dive.html#s8
+Глибше: python-tutorials/31-redis.html#s5; python-tutorials/26-fastapi-deep-dive.html#s8
 
 ### RD-06 [S] Sentinel vs Cluster
 Питання: Чим Redis Sentinel відрізняється від Redis Cluster і чи можна втратити записи при failover?
@@ -942,7 +942,7 @@
 - D-REDIS-PERSIST [M] → «Окрім реплікації, як ще Redis захищає дані від втрати і скільки можна втратити?»
 - D-CONSISTENT-HASH [M] → «Cluster використовує hash-слоти. Чим це відрізняється від consistent hashing?»
 Червоні прапорці: «Redis Cluster дає строгу узгодженість»
-Глибше: python-tutorials/20-redis.html#s7; system-design/03-caching.html#s10
+Глибше: python-tutorials/31-redis.html#s7; system-design/03-caching.html#s10
 
 ### RD-07 [S] Hot keys і big keys
 Питання: Один ключ Redis отримує половину всього трафіку, а інший займає 2 ГБ. Як знайдете такі ключі і що робитимете?
@@ -971,7 +971,7 @@
 Підтеми для заглиблення (постав у цьому формулюванні):
 - D-CONSISTENT-HASH [M] → «Якщо кеш теж розподілений на кілька вузлів — як вирішити, на якому вузлі лежить ключ, щоб додавання вузла не обнулило кеш?»
 Червоні прапорці: «Sticky sessions — нормальний спосіб масштабувати stateful-сервіс»
-Глибше: python-tutorials/25-system-design.html#s2; system-design/02-networking-entry.html#s6
+Глибше: python-tutorials/21-system-design.html#s2; system-design/02-networking-entry.html#s6
 
 ### SD-B-02 [M] Оцінки на серветці
 Питання: 10 мільйонів DAU, кожен робить 20 запитів на день, 10% з них — записи по 1 КБ. Оцініть середній і піковий QPS та обсяг сховища за рік. Які висновки для архітектури?
@@ -982,7 +982,7 @@
 - (30%) Сховище ≈ 20 ГБ/день, ≈ 7 ТБ/рік, ×3 з реплікацією → уточнення: «Скільки даних накопичиться за рік з урахуванням реплік?»
 - (20%) Висновки: кеш/репліки для читань, ретеншн/партиції для обсягу → уточнення: «Що з цих чисел випливає для вибору архітектури?»
 Червоні прапорці: «Оцінки на співбесіді мають бути точними до одиниць»
-Глибше: system-design/01-interview-framework.html#s6; system-design/01-interview-framework.html#s7; python-tutorials/25-system-design.html#s1
+Глибше: system-design/01-interview-framework.html#s6; system-design/01-interview-framework.html#s7; python-tutorials/21-system-design.html#s1
 
 ### SD-B-03 [M] Балансування навантаження
 Питання: Чим L4-балансувальник відрізняється від L7, які є алгоритми балансування і як балансувальник дізнається, що інстанс «помер»?
@@ -995,7 +995,7 @@
 Підтеми для заглиблення (постав у цьому формулюванні):
 - D-CONSISTENT-HASH [M] → «Ви згадали hashing. Чим consistent hashing кращий за hash(key) mod N?»
 Червоні прапорці: «Один балансувальник повністю вирішує проблему відмовостійкості»
-Глибше: system-design/02-networking-entry.html#s4; system-design/02-networking-entry.html#s5; system-design/02-networking-entry.html#s6; python-tutorials/25-system-design.html#s3
+Глибше: system-design/02-networking-entry.html#s4; system-design/02-networking-entry.html#s5; system-design/02-networking-entry.html#s6; python-tutorials/21-system-design.html#s3
 
 ### SD-B-04 [M] REST, gRPC, GraphQL і realtime
 Питання: Коли ви оберете REST, gRPC чи GraphQL? І як доставляти оновлення клієнту в реальному часі?
@@ -1019,7 +1019,7 @@
 - (20%) Модульний моноліт як старт → уточнення: «Стартап із п'яти розробників. Що порадите?»
 - (20%) API gateway, service discovery → уточнення: «Як клієнт знаходить потрібний сервіс серед двадцяти?»
 Червоні прапорці: «Мікросервіси автоматично роблять систему масштабованою»
-Глибше: python-tutorials/25-system-design.html#s10; system-design/02-networking-entry.html#s7
+Глибше: python-tutorials/21-system-design.html#s10; system-design/02-networking-entry.html#s7
 
 ## Системний дизайн › Дані на масштабі: кеш, реплікація, шардинг
 
@@ -1049,7 +1049,7 @@
 - D-CONSISTENT-HASH [M] → «Ви згадали resharding. Як consistent hashing зменшує обсяг перенесених даних?»
 - D-HOT-KEY [S] → «Один орендар став у сто разів більшим за інших. Що робити з його шардом?»
 Червоні прапорці: «Шардинг — перше, що треба зробити для масштабування БД»
-Глибше: system-design/05-replication-sharding.html#s7; system-design/05-replication-sharding.html#s9; system-design/05-replication-sharding.html#s10; python-tutorials/25-system-design.html#s6
+Глибше: system-design/05-replication-sharding.html#s7; system-design/05-replication-sharding.html#s9; system-design/05-replication-sharding.html#s10; python-tutorials/21-system-design.html#s6
 
 ### SD-D-03 [M] Моделі реплікації
 Питання: Які є моделі реплікації даних і які проблеми має кожна?
@@ -1168,7 +1168,7 @@
 Підтеми для заглиблення (постав у цьому формулюванні):
 - D-RATE-ALGO [M] → «Детальніше: як працює token bucket і чим він кращий за фіксоване вікно?»
 Червоні прапорці: «Rate limiting достатньо зробити в пам'яті кожного інстансу»
-Глибше: system-design/08-reliability-scale.html#s2; system-design/08-reliability-scale.html#s3; python-tutorials/25-system-design.html#s8; python-tutorials/02-async-and-security.html#b4
+Глибше: system-design/08-reliability-scale.html#s2; system-design/08-reliability-scale.html#s3; python-tutorials/21-system-design.html#s8; python-tutorials/02-async-and-security.html#b4
 
 ### SD-R-02 [M] Таймаути, ретраї, circuit breaker
 Питання: Ваш сервіс викликає зовнішній API, який іноді зависає. Як захистити свій сервіс?
@@ -1181,7 +1181,7 @@
 Підтеми для заглиблення (постав у цьому формулюванні):
 - D-IDEMPOTENCY [M] → «Ви сказали «ретраїти лише ідемпотентне». Як зробити ідемпотентним POST на створення платежу?»
 Червоні прапорці: «Більше ретраїв — вища надійність»
-Глибше: system-design/08-reliability-scale.html#s4; system-design/08-reliability-scale.html#s5; python-tutorials/25-system-design.html#s9
+Глибше: system-design/08-reliability-scale.html#s4; system-design/08-reliability-scale.html#s5; python-tutorials/21-system-design.html#s9
 
 ### SD-R-03 [M] SLI, SLO, SLA і перцентилі
 Питання: Що таке SLI, SLO, SLA і error budget? Чому латентність міряють перцентилями, а не середнім?
@@ -1314,7 +1314,7 @@
 Підтеми для заглиблення (постав у цьому формулюванні):
 - D-ARCH [M] → «Ви збираєте образ на MacBook з M-чипом і деплоїте на звичайний сервер. Що може піти не так?»
 Червоні прапорці: «Контейнер — це легка віртуальна машина зі своїм ядром»; «Дані в контейнері зберігаються між перезапусками з образу»
-Глибше: python-tutorials/33-docker.html#s0; python-tutorials/33-docker.html#s1
+Глибше: python-tutorials/27-docker.html#s0; python-tutorials/27-docker.html#s1
 
 ### DK-B-02 [M] Шари і кеш збірки
 Питання: Як працює кеш шарів під час docker build і як від цього залежить порядок інструкцій у Dockerfile?
@@ -1327,7 +1327,7 @@
 Підтеми для заглиблення (постав у цьому формулюванні):
 - D-MULTISTAGE [M] → «Ви сказали про розмір образу. Як multi-stage збірка допомагає і чи допоможе вона саме Python-проєкту?»
 Червоні прапорці: «COPY . . на початку Dockerfile нормально, кеш усе одно спрацює»
-Глибше: python-tutorials/33-docker.html#s2; python-tutorials/33-docker.html#s3
+Глибше: python-tutorials/27-docker.html#s2; python-tutorials/27-docker.html#s3
 
 ### DK-B-03 [M] CMD, ENTRYPOINT і сигнали
 Питання: Чим CMD відрізняється від ENTRYPOINT, і чому важливо, у якій формі записана команда запуску?
@@ -1340,7 +1340,7 @@
 Підтеми для заглиблення (постав у цьому формулюванні):
 - D-PID1 [S] → «Ви згадали PID 1. Чим він особливий у Linux і навіщо тоді tini?»
 Червоні прапорці: «CMD і ENTRYPOINT — синоніми»; «Форма запису CMD ні на що не впливає»
-Глибше: python-tutorials/33-docker.html#s3; python-tutorials/33-docker.html#s4; python-tutorials/33-docker.html#s7
+Глибше: python-tutorials/27-docker.html#s3; python-tutorials/27-docker.html#s4; python-tutorials/27-docker.html#s7
 
 ### DK-B-04 [J] Порти, EXPOSE і localhost
 Питання: Контейнер з API запущений, але з хоста запит на порт 8000 не проходить. Що перевірите?
@@ -1351,7 +1351,7 @@
 - (25%) localhost у контейнері = сам контейнер; ім'я сервісу / host.docker.internal → уточнення: «API в контейнері не підключається до Postgres за localhost:5432. Чому?»
 - (15%) Діагностика: ps -a, logs, port; прив'язка до 127.0.0.1 → уточнення: «Якими командами з'ясуєте, що відбувається з контейнером?»
 Червоні прапорці: «EXPOSE відкриває порт назовні»
-Глибше: python-tutorials/33-docker.html#s3; python-tutorials/33-docker.html#s7; python-tutorials/33-docker.html#s15
+Глибше: python-tutorials/27-docker.html#s3; python-tutorials/27-docker.html#s7; python-tutorials/27-docker.html#s15
 
 ## Docker і деплой › Dockerfile для продакшну
 
@@ -1368,7 +1368,7 @@
 - D-MULTISTAGE [M] → «Ви запропонували multi-stage. Покажіть словами, як розділите стадії і що скопіюєте у фінальну.»
 - D-IMAGE-TAGS [M] → «Ви сказали про відтворюваність. Як тегувати образи, щоб завжди знати, що задеплоєно, і як відкотитись?»
 Червоні прапорці: «Lock-файл не потрібен, бо в Docker усе й так ізольовано»
-Глибше: python-tutorials/33-docker.html#s6; python-tutorials/33-docker.html#s16; python-tutorials/33-docker.html#s5
+Глибше: python-tutorials/27-docker.html#s6; python-tutorials/27-docker.html#s16; python-tutorials/27-docker.html#s5
 
 ### DK-P-02 [M] Вибір базового образу
 Питання: Яку базу оберете для Python-сервісу з pandas, numpy і OR-Tools: python:3.12, slim, alpine чи distroless? Чому?
@@ -1381,7 +1381,7 @@
 Підтеми для заглиблення (постав у цьому формулюванні):
 - D-MULTISTAGE [M] → «Ви згадали builder. Розкажіть, як працює multi-stage збірка.»
 Червоні прапорці: «Alpine завжди дає найменший і найшвидший образ»
-Глибше: python-tutorials/33-docker.html#s6; python-tutorials/33-docker.html#s3
+Глибше: python-tutorials/27-docker.html#s6; python-tutorials/27-docker.html#s3
 
 ### DK-P-03 [M] Секрети й конфіг в образі
 Питання: Як передати в контейнер API-ключі й рядок підключення до БД, і як секрети можуть витекти через Docker?
@@ -1394,7 +1394,7 @@
 Підтеми для заглиблення (постав у цьому формулюванні):
 - D-BUILD-SECRETS [M] → «Розкажіть детальніше, як BuildKit передає секрети в RUN і чому вони не потрапляють у шар.»
 Червоні прапорці: «ARG безпечний для секретів, бо його немає в рантаймі»
-Глибше: python-tutorials/33-docker.html#s9; python-tutorials/33-docker.html#s5
+Глибше: python-tutorials/27-docker.html#s9; python-tutorials/27-docker.html#s5
 
 ### DK-P-04 [S] Відтворюваність і supply chain
 Питання: Як гарантувати, що в продакшні працює саме той образ, який ви протестували, і що в ньому немає підмінених залежностей?
@@ -1407,7 +1407,7 @@
 Підтеми для заглиблення (постав у цьому формулюванні):
 - D-IMAGE-TAGS [M] → «Розкажіть, як ви тегуєте образи і як робите rollback.»
 Червоні прапорці: «Достатньо тегу :latest, якщо завжди деплоїти свіжий білд»
-Глибше: python-tutorials/33-docker.html#s13; python-tutorials/33-docker.html#s12; python-tutorials/33-docker.html#s14
+Глибше: python-tutorials/27-docker.html#s13; python-tutorials/27-docker.html#s12; python-tutorials/27-docker.html#s14
 
 ## Docker і деплой › Рантайм, compose і дебаг
 
@@ -1422,7 +1422,7 @@
 Підтеми для заглиблення (постав у цьому формулюванні):
 - D-HEALTH-PROBES [M] → «Ви згадали healthcheck. Як це співвідноситься з readiness і liveness у Kubernetes чи health checks у Fly?»
 Червоні прапорці: «depends_on гарантує, що база готова приймати з'єднання»
-Глибше: python-tutorials/33-docker.html#s8; python-tutorials/33-docker.html#s7
+Глибше: python-tutorials/27-docker.html#s8; python-tutorials/27-docker.html#s7
 
 ### DK-R-02 [M] Контейнер падає: exit codes і діагностика
 Питання: Контейнер періодично перезапускається з exit code 137. Що це означає і як розслідуватимете?
@@ -1435,7 +1435,7 @@
 Підтеми для заглиблення (постав у цьому формулюванні):
 - D-ARCH [M] → «Інший симптом: контейнер не стартує з помилкою exec format error. Що це?»
 Червоні прапорці: «137 — це помилка в коді застосунку»
-Глибше: python-tutorials/33-docker.html#s15; python-tutorials/33-docker.html#s7
+Глибше: python-tutorials/27-docker.html#s15; python-tutorials/27-docker.html#s7
 
 ### DK-R-03 [S] Один процес на контейнер
 Питання: Чому прийнято запускати один процес на контейнер? Як ви розгорнете API і Celery-воркер з одного репозиторію?
@@ -1448,7 +1448,7 @@
 Підтеми для заглиблення (постав у цьому формулюванні):
 - D-IDEMPOTENCY [M] → «Ви сказали, що задача може виконатися повторно. Як зробити її безпечною для повтору?»
 Червоні прапорці: «Запустити всі процеси через supervisord — нормальна практика в продакшні»
-Глибше: python-tutorials/33-docker.html#s10; python-tutorials/27-kubernetes.html#s9; python-tutorials/33-docker.html#s16
+Глибше: python-tutorials/27-docker.html#s10; python-tutorials/24-kubernetes.html#s9; python-tutorials/27-docker.html#s16
 
 ## Docker і деплой › Деплой і релізи
 
@@ -1465,7 +1465,7 @@
 - D-HEALTH-PROBES [M] → «Ваш /health просто повертає ok. Чи достатньо цього? Що має перевіряти health check?»
 - D-EXPAND-CONTRACT [M] → «Міграція йде до оновлення машин. Як писати міграції, щоб старий код не зламався?»
 Червоні прапорці: «Міграції можна запускати в CMD кожного контейнера»
-Глибше: python-tutorials/33-docker.html#s10; python-tutorials/33-docker.html#s16
+Глибше: python-tutorials/27-docker.html#s10; python-tutorials/27-docker.html#s16
 
 ### DK-D-02 [S] Де запускати контейнери
 Питання: Порівняйте варіанти деплою Docker-образу: VPS з compose, PaaS (Fly, Render), Cloud Run, ECS Fargate, Kubernetes. Що оберете і за яких умов?
@@ -1479,7 +1479,7 @@
 Підтеми для заглиблення (постав у цьому формулюванні):
 - D-POOL-SIZING [S] → «При горизонтальному масштабуванні кількість контейнерів росте. Що станеться з підключеннями до Postgres?»
 Червоні прапорці: «Kubernetes — правильний вибір для будь-якого продакшну»
-Глибше: python-tutorials/33-docker.html#s11; python-tutorials/27-kubernetes.html#s1
+Глибше: python-tutorials/27-docker.html#s11; python-tutorials/24-kubernetes.html#s1
 
 ### DK-D-03 [S] Деплой без простою
 Питання: Як оновити версію сервісу без простою і без поломки даних, якщо в релізі є міграція БД?
@@ -1493,7 +1493,7 @@
 - D-EXPAND-CONTRACT [M] → «Розкладіть перейменування колонки на кроки expand/contract.»
 - D-HEALTH-PROBES [M] → «Чим readiness відрізняється від liveness і що станеться, якщо liveness перевіряє базу?»
 Червоні прапорці: «Спершу задеплоїти код, а міграцію накотити потім — і все буде гаразд»
-Глибше: python-tutorials/33-docker.html#s12; python-tutorials/32-postgres-performance.html#s10; python-tutorials/27-kubernetes.html#s8
+Глибше: python-tutorials/27-docker.html#s12; python-tutorials/34-postgres-performance.html#s10; python-tutorials/24-kubernetes.html#s8
 
 ### DK-C-01 [S] [кейс] Спроєктуй контейнерну платформу для бекенду
 Питання: Спроєктуйте збірку і деплой для бекенду: FastAPI API, Celery-воркери з важкими задачами оптимізації, Postgres і Redis. Від Dockerfile до продакшну.
@@ -1509,7 +1509,7 @@
 - D-POOL-SIZING [S] → «Порахуйте пул з'єднань для цієї схеми і скажіть, чи потрібен PgBouncer.»
 - D-IDEMPOTENCY [M] → «Задача оптимізації перезапустилась після деплою. Як не створити маршрути двічі?»
 Червоні прапорці: «Запустити API і воркер в одному контейнері, щоб заощадити»
-Глибше: python-tutorials/33-docker.html#s10; python-tutorials/33-docker.html#s11; python-tutorials/33-docker.html#s12; python-tutorials/27-kubernetes.html#s9
+Глибше: python-tutorials/27-docker.html#s10; python-tutorials/27-docker.html#s11; python-tutorials/27-docker.html#s12; python-tutorials/24-kubernetes.html#s9
 
 ### DK-D-04 [M] Docker у CI/CD
 Питання: Як ви будуєте Docker-образи в CI і що перевіряєте, перш ніж образ потрапить у реєстр?
@@ -1521,7 +1521,7 @@
 - (20%) Multi-arch, реєстри, ліміти pull, promote без перезбірки → уточнення: «Як зібрати один тег для amd64 і arm64?»
 Підтеми для заглиблення (постав у цьому формулюванні):
 - D-ARCH [M] → «Розкажіть, як працює multi-arch образ і чим платите за крос-збірку.»
-Глибше: python-tutorials/33-docker.html#s13; python-tutorials/33-docker.html#s16
+Глибше: python-tutorials/27-docker.html#s13; python-tutorials/27-docker.html#s16
 
 # БІБЛІОТЕКА ПІДТЕМ
 
@@ -1633,7 +1633,7 @@
 - (20%) Очищення у finally / async with → уточнення: «Як гарантувати, що з'єднання повернеться в пул при скасуванні?»
 - (15%) timeout/wait_for, shield; CPU-цикл не скасувати → уточнення: «Як обмежити час виконання корутини?»
 Червоні прапорці: «cancel() миттєво вбиває задачу»
-Глибше: python-tutorials/06-gil-and-concurrency.html#s9; python-tutorials/31-fastapi-deep-dive.html#s8
+Глибше: python-tutorials/06-gil-and-concurrency.html#s9; python-tutorials/26-fastapi-deep-dive.html#s8
 
 ### D-EXC-GROUP [S] ExceptionGroup і except*
 Використовується в: PY-GEN-04, PY-CONC-04
@@ -1654,7 +1654,7 @@
 - (35%) += неатомарний; check-then-act → уточнення: «Чому counter += 1 у двох потоках може втратити інкременти?»
 - (25%) Lock / Queue / відсутність спільного стану → уточнення: «Як виправити такий лічильник?»
 Червоні прапорці: «Операції над dict і list в Python завжди атомарні, тому локи не потрібні»
-Глибше: python-tutorials/06-gil-and-concurrency.html#s8; python-tutorials/29-race-conditions.html#sA
+Глибше: python-tutorials/06-gil-and-concurrency.html#s8; python-tutorials/33-race-conditions.html#sA
 
 ### D-CPU-IN-ASYNC [M] CPU-задача в async-сервісі
 Використовується в: PY-CONC-01, PY-CONC-02, PY-CONC-03
@@ -1665,7 +1665,7 @@
 - (30%) ProcessPool / окремі воркери через чергу → уточнення: «Як винести обчислення на інші ядра?»
 - (25%) C-розширення, що відпускають GIL → уточнення: «Чому для OR-Tools або numpy to_thread цілком нормальний варіант?»
 - (15%) Таймаути й ліміти конкурентності → уточнення: «Як не дати 50 одночасним важким запитам покласти сервіс?»
-Глибше: python-tutorials/02-async-and-security.html#a5; python-tutorials/02-async-and-security.html#a6; python-tutorials/21-route-optimization-or-tools.html#s8
+Глибше: python-tutorials/02-async-and-security.html#a5; python-tutorials/02-async-and-security.html#a6; python-tutorials/17-route-optimization-or-tools.html#s8
 
 ### D-FASTAPI-DEF [M] def vs async def у FastAPI
 Використовується в: PY-CONC-03, PY-WEB-01
@@ -1677,7 +1677,7 @@
 - (25%) Найгірше: блокуючий код в async def → уточнення: «Яка комбінація гірша: def із requests чи async def із requests?»
 - (15%) Те саме для залежностей → уточнення: «Залежність get_db оголошена як def. Де вона виконується?»
 Червоні прапорці: «def-ендпоінти у FastAPI блокують увесь сервер»
-Глибше: python-tutorials/31-fastapi-deep-dive.html#s2
+Глибше: python-tutorials/26-fastapi-deep-dive.html#s2
 
 ### D-DI-FASTAPI [M] DI і незалежний сервісний шар
 Використовується в: PY-OOP-04, PY-GEN-03, PY-WEB-02, PY-TOOL-02
@@ -1710,7 +1710,7 @@
 - (25%) Умовні переходи стану → уточнення: «Як зробити, щоб повторна обробка не змінила вже оплачене замовлення?»
 - (15%) Збереження відповіді / acks_late → уточнення: «Що повернути клієнту, який повторив запит після таймауту?»
 Червоні прапорці: «Ретраї безпечні, якщо задача рідко падає»
-Глибше: python-tutorials/29-race-conditions.html#sC; python-tutorials/29-race-conditions.html#sD; python-tutorials/02-async-and-security.html#a8
+Глибше: python-tutorials/33-race-conditions.html#sC; python-tutorials/33-race-conditions.html#sD; python-tutorials/02-async-and-security.html#a8
 
 ### D-POOL-SIZING [S] Розмір пулу з'єднань
 Використовується в: PY-WEB-05, DB-PERF-08, DK-D-02, DK-C-01
@@ -1721,7 +1721,7 @@
 - (25%) Більше ≠ швидше: контеншн у базі → уточнення: «Чому pool_size=200 може зробити гірше?»
 - (25%) Симптоми виснаження і їхні причини → уточнення: «Як зрозуміти, що бракує саме з'єднань, а не продуктивності БД?»
 - (15%) PgBouncer як рішення → уточнення: «Що робити, коли інстансів стало так багато, що max_connections не вистачає?»
-Глибше: python-tutorials/32-postgres-performance.html#s8
+Глибше: python-tutorials/34-postgres-performance.html#s8
 
 ### D-MVCC [M] MVCC і знімки
 Використовується в: DB-PG-01, DB-PG-02, DB-PG-03
@@ -1733,7 +1733,7 @@
 - (25%) Читачі не блокують письменників і навпаки → уточнення: «Довгий звіт читає таблицю. Чи заблокує він UPDATE?»
 - (15%) Ціна: мертві версії → VACUUM → уточнення: «Що відбувається зі старими версіями рядків?»
 Червоні прапорці: «SELECT ставить блокування на рядки, які читає»
-Глибше: python-tutorials/19-postgres-storage-and-memory.html#s1; python-tutorials/19-postgres-storage-and-memory.html#s2; python-tutorials/19-postgres-storage-and-memory.html#s3
+Глибше: python-tutorials/30-postgres-storage-and-memory.html#s1; python-tutorials/30-postgres-storage-and-memory.html#s2; python-tutorials/30-postgres-storage-and-memory.html#s3
 
 ### D-LONG-TX [S] Довгі транзакції
 Використовується в: DB-PG-03, DB-PG-09, DB-PERF-12
@@ -1744,7 +1744,7 @@
 - (25%) Тримає локи й з'єднання → уточнення: «Що ще, крім VACUUM, страждає від довгої транзакції?»
 - (30%) Причини в застосунку: зовнішній I/O в транзакції, незакрита сесія → уточнення: «Наведіть приклад коду, що створює idle in transaction.»
 - (15%) Таймаути й моніторинг → уточнення: «Як знайти й автоматично прибивати такі сесії?»
-Глибше: python-tutorials/19-postgres-storage-and-memory.html#s4; python-tutorials/32-postgres-performance.html#s9
+Глибше: python-tutorials/30-postgres-storage-and-memory.html#s4; python-tutorials/34-postgres-performance.html#s9
 
 ### D-WRITE-SKEW [S] Write skew
 Використовується в: DB-PG-02, DB-PG-04
@@ -1754,7 +1754,7 @@
 - (35%) Механіка: читають спільне, пишуть різне → уточнення: «Чому дві транзакції, що змінюють різні рядки, можуть разом порушити правило?»
 - (25%) Snapshot isolation (RR) не захищає → уточнення: «Чому Repeatable Read тут не допомагає?»
 - (40%) Захист: Serializable, FOR UPDATE, матеріалізація, EXCLUDE → уточнення: «Як захистити бронювання переговорки від накладок?»
-Глибше: python-tutorials/29-race-conditions.html#sB5; python-tutorials/29-race-conditions.html#sB7
+Глибше: python-tutorials/33-race-conditions.html#sB5; python-tutorials/33-race-conditions.html#sB7
 
 ### D-DEADLOCK [M] Deadlock
 Використовується в: DB-PG-04, DB-PERF-12
@@ -1765,7 +1765,7 @@
 - (25%) Postgres виявляє і відкочує одну → уточнення: «Що побачить застосунок, коли станеться deadlock?»
 - (40%) Єдиний порядок блокування + retry → уточнення: «Як переписати переказ, щоб deadlock був неможливий?»
 Червоні прапорці: «Postgres не виявляє deadlock-и, запити просто висять»
-Глибше: python-tutorials/29-race-conditions.html#sB3; python-tutorials/32-postgres-performance.html#s9
+Глибше: python-tutorials/33-race-conditions.html#sB3; python-tutorials/34-postgres-performance.html#s9
 
 ### D-SKIP-LOCKED [S] Черга в Postgres: SKIP LOCKED
 Використовується в: PY-WEB-04, SD-X-02
@@ -1775,7 +1775,7 @@
 - (40%) FOR UPDATE SKIP LOCKED — беремо незаблоковані → уточнення: «Як зробити, щоб два воркери не забрали одну задачу і не чекали один на одного?»
 - (25%) Відмінність від NOWAIT і звичайного FOR UPDATE → уточнення: «Що буде без SKIP LOCKED?»
 - (35%) Переваги (транзакційність, outbox) і межі масштабу → уточнення: «Коли черга в Postgres — гарна ідея, а коли краще брокер?»
-Глибше: python-tutorials/29-race-conditions.html#sB3; python-tutorials/29-race-conditions.html#sD
+Глибше: python-tutorials/33-race-conditions.html#sB3; python-tutorials/33-race-conditions.html#sD
 
 ### D-DB-ATOMIC [M] Атомарні оновлення в БД
 Використовується в: PY-CONC-05, DB-PG-10, SD-C-05
@@ -1786,7 +1786,7 @@
 - (25%) RETURNING / rowcount як результат перевірки → уточнення: «Як застосунок дізнається, що оновлення не відбулося?»
 - (20%) Умовні переходи статусу → уточнення: «Як гарантувати, що замовлення не оплатять двічі?»
 - (15%) ON CONFLICT для вставок → уточнення: «А якщо треба «створити, якщо не існує»?»
-Глибше: python-tutorials/29-race-conditions.html#sB1; python-tutorials/29-race-conditions.html#sB2; python-tutorials/29-race-conditions.html#sH
+Глибше: python-tutorials/33-race-conditions.html#sB1; python-tutorials/33-race-conditions.html#sB2; python-tutorials/33-race-conditions.html#sH
 
 ### D-REDIS-LOCK [S] Розподілений лок у Redis
 Використовується в: PY-CONC-05, DB-PERF-11, RD-01, SD-X-05
@@ -1798,7 +1798,7 @@
 - (30%) Протухання TTL посеред роботи → fencing token → уточнення: «Що буде, якщо процес завис довше, ніж TTL лока?»
 - (15%) Альтернативи в Postgres: advisory lock / FOR UPDATE → уточнення: «Коли розподілений лок у Redis узагалі не потрібен?»
 Червоні прапорці: «SETNX без TTL — достатньо надійний лок»
-Глибше: python-tutorials/29-race-conditions.html#sB8; python-tutorials/29-race-conditions.html#sB6; python-tutorials/20-redis.html#s6
+Глибше: python-tutorials/33-race-conditions.html#sB8; python-tutorials/33-race-conditions.html#sB6; python-tutorials/31-redis.html#s6
 
 ### D-ASYNC-SESSION [M] Async-сесія SQLAlchemy: пастки
 Використовується в: PY-WEB-02, DB-PG-09, DB-PERF-06
@@ -1808,7 +1808,7 @@
 - (40%) Lazy load → MissingGreenlet, явний eager loading → уточнення: «Чому order.items у async-коді падає, а в sync — працює?»
 - (30%) expire_on_commit=False → уточнення: «Чому після commit звернення до user.email може зламатися?»
 - (30%) Сесія не для конкурентного використання → уточнення: «Чому asyncio.gather з трьох запитів по одній сесії — помилка?»
-Глибше: python-tutorials/00-backend-from-scratch.html#s7; python-tutorials/32-postgres-performance.html#s6
+Глибше: python-tutorials/00-backend-from-scratch.html#s7; python-tutorials/34-postgres-performance.html#s6
 
 ### D-INDEX-TYPES [M] Типи індексів Postgres
 Використовується в: DB-PG-11, DB-PG-12, DB-PERF-03, DB-PERF-05, DB-PERF-10
@@ -1819,7 +1819,7 @@
 - (30%) GIN: JSONB, масиви, FTS, trigram → уточнення: «Який індекс для пошуку документів за ключем у JSONB?»
 - (25%) GiST: гео, діапазони, EXCLUDE → уточнення: «Що візьмете для пошуку точок у радіусі?»
 - (20%) BRIN для великих часових append-only → уточнення: «Як проіндексувати таблицю на мільярд подій майже без місця на диску?»
-Глибше: python-tutorials/32-postgres-performance.html#s3
+Глибше: python-tutorials/34-postgres-performance.html#s3
 
 ### D-COMPOSITE-INDEX [M] Складені індекси: порядок колонок
 Використовується в: DB-PERF-03, DB-PERF-04
@@ -1829,7 +1829,7 @@
 - (35%) Сортування за першою, потім за другою; лівий префікс → уточнення: «Як пояснити роботу індексу (a, b) на аналогії з довідником?»
 - (35%) Рівність → діапазон/сортування → уточнення: «Індекс (created_at, org_id) чи (org_id, created_at) для WHERE org_id = ? AND created_at > ?»
 - (30%) Окремі індекси + BitmapAnd гірші за один складений → уточнення: «Чому два окремі індекси на a і b — не те саме, що індекс (a, b)?»
-Глибше: python-tutorials/32-postgres-performance.html#s4
+Глибше: python-tutorials/34-postgres-performance.html#s4
 
 ### D-KEYSET [M] Keyset-пагінація: деталі
 Використовується в: DB-PERF-04, DB-PERF-07, SD-C-03
@@ -1839,7 +1839,7 @@
 - (40%) Унікальний tie-breaker (id) у сортуванні → уточнення: «Що станеться з keyset-пагінацією, якщо в двох рядків однаковий created_at і немає id у курсорі?»
 - (35%) Кортежне порівняння + відповідний індекс → уточнення: «Який індекс потрібен під таку умову?»
 - (25%) Непрозорий курсор; навігація назад → уточнення: «Що саме ви передаєте клієнту як курсор?»
-Глибше: python-tutorials/32-postgres-performance.html#s7
+Глибше: python-tutorials/34-postgres-performance.html#s7
 
 ### D-PLANNER-STATS [S] Статистика планувальника
 Використовується в: DB-PERF-01, DB-PERF-02, DB-PERF-05
@@ -1850,7 +1850,7 @@
 - (30%) Помилка оцінки → неправильний план (join/scan) → уточнення: «Чим конкретно небезпечна недооцінка кількості рядків?»
 - (25%) Корельовані колонки → CREATE STATISTICS → уточнення: «Умова WHERE city = ? AND zip = ? дає погану оцінку. Чому і як виправити?»
 - (15%) ANALYZE після масових змін, statistics target → уточнення: «Ви щойно залили 10 мільйонів рядків. Що зробити перед запитами?»
-Глибше: python-tutorials/32-postgres-performance.html#s2
+Глибше: python-tutorials/34-postgres-performance.html#s2
 
 ### D-LOCK-QUEUE [S] Черга блокувань при DDL
 Використовується в: DB-PG-08, DB-PERF-09
@@ -1861,7 +1861,7 @@
 - (40%) Нові запити стають у чергу за ALTER → уточнення: «Чому навіть прості SELECT починають висіти, хоча ALTER ще нічого не робить?»
 - (30%) lock_timeout + retry → уточнення: «Як зробити, щоб міграція швидко здалася, а не тримала чергу?»
 Червоні прапорці: «ADD COLUMN миттєвий, тому безпечний за будь-яких умов»
-Глибше: python-tutorials/32-postgres-performance.html#s10; python-tutorials/32-postgres-performance.html#s9
+Глибше: python-tutorials/34-postgres-performance.html#s10; python-tutorials/34-postgres-performance.html#s9
 
 ### D-EXPAND-CONTRACT [M] Expand / contract
 Використовується в: DB-PG-08, DB-PERF-09, DK-D-01, DK-D-03
@@ -1871,7 +1871,7 @@
 - (40%) Кроки: додати → подвійний запис + backfill → читати нову → видалити стару → уточнення: «Розпишіть, у скількох релізах ви це зробите і що в кожному.»
 - (35%) Причина: дві версії коду одночасно під час деплою → уточнення: «Чому не можна просто зробити RENAME COLUMN однією міграцією?»
 - (25%) Відкат безпечний на кожному кроці → уточнення: «На якому кроці відкат коду ще безпечний?»
-Глибше: python-tutorials/19-postgres-storage-and-memory.html#s9; python-tutorials/32-postgres-performance.html#s10
+Глибше: python-tutorials/30-postgres-storage-and-memory.html#s9; python-tutorials/34-postgres-performance.html#s10
 
 ### D-CAP [M] CAP і узгодженість
 Використовується в: DB-PG-01, DB-PG-06, DB-PG-07, SD-D-03, SD-R-05
@@ -1883,7 +1883,7 @@
 - (20%) PACELC: без розділення — латентність vs узгодженість → уточнення: «А коли мережа працює, чи є trade-off?»
 - (20%) Приклади: Postgres + репліки, Cassandra → уточнення: «Куди на цій шкалі ви поставите Postgres з асинхронними репліками?»
 Червоні прапорці: «CAP означає, що треба обрати будь-які дві з трьох властивостей назавжди»
-Глибше: python-tutorials/17-databases-fundamentals.html#s5; python-tutorials/25-system-design.html#s4
+Глибше: python-tutorials/28-databases-fundamentals.html#s5; python-tutorials/21-system-design.html#s4
 
 ### D-N1 [J] Як помітити N+1
 Використовується в: DB-PERF-01, SD-B-04
@@ -1893,7 +1893,7 @@
 - (35%) Серія однакових запитів у логах SQL → уточнення: «Як виглядає N+1 у лозі запитів?»
 - (35%) Тест на кількість запитів → уточнення: «Як написати тест, що впаде, якщо хтось додасть N+1?»
 - (30%) APM / pg_stat_statements: високе calls → уточнення: «Як побачити N+1 на проді без увімкнення логів?»
-Глибше: python-tutorials/32-postgres-performance.html#s6; python-tutorials/26-sentry-monitoring.html#s6
+Глибше: python-tutorials/34-postgres-performance.html#s6; python-tutorials/23-sentry-monitoring.html#s6
 
 ### D-STAMPEDE [M] Cache stampede і лавина
 Використовується в: RD-02, RD-07, SD-D-01, SD-R-04, SD-C-01
@@ -1949,7 +1949,7 @@
 - (25%) Sliding log і sliding window counter → уточнення: «Як прибрати проблему межі вікон і скільки це коштує за пам'яттю?»
 - (35%) Token bucket: ємність і швидкість поповнення, сплески → уточнення: «Як працює token bucket і що означають його два параметри?»
 - (15%) Leaky bucket: вирівнювання потоку → уточнення: «Чим leaky bucket відрізняється від token bucket за поведінкою?»
-Глибше: system-design/08-reliability-scale.html#s2; python-tutorials/25-system-design.html#s8
+Глибше: system-design/08-reliability-scale.html#s2; python-tutorials/21-system-design.html#s8
 
 ### D-PARTITION-ORDER [M] Порядок повідомлень і ключ партиції
 Використовується в: RD-04, SD-X-03, SD-C-04
@@ -1972,7 +1972,7 @@
 - (15%) Гібридний режим і AOF rewrite → уточнення: «Чому AOF-файл не росте нескінченно?»
 - (15%) Асинхронна реплікація теж губить дані → уточнення: «AOF з fsync always увімкнений на master. Чи гарантує це, що failover нічого не втратить?»
 Червоні прапорці: «З AOF Redis стає такою ж надійною базою, як Postgres»
-Глибше: python-tutorials/20-redis.html#s0; system-design/03-caching.html#s10
+Глибше: python-tutorials/31-redis.html#s0; system-design/03-caching.html#s10
 
 ### D-ARCH [M] Архітектура CPU: arm64 vs amd64
 Використовується в: DK-B-01, DK-R-02, DK-D-04
@@ -1983,7 +1983,7 @@
 - (35%) buildx --platform, multi-arch маніфест → уточнення: «Як один тег може працювати на двох архітектурах?»
 - (15%) Збірка на віддаленому білдері / CI; емуляція повільна → уточнення: «Чому крос-збірка на Mac повільна і як її уникнути?»
 - (15%) Інші причини: CRLF, shebang; arm64-сервери дешевші → уточнення: «Навіщо взагалі arm64 на сервері?»
-Глибше: python-tutorials/33-docker.html#s15; python-tutorials/33-docker.html#s1
+Глибше: python-tutorials/27-docker.html#s15; python-tutorials/27-docker.html#s1
 
 ### D-MULTISTAGE [M] Multi-stage збірка
 Використовується в: DK-B-02, DK-P-01, DK-P-02
@@ -1995,7 +1995,7 @@
 - (25%) Виграш залежить від того, чи щось компілюється → уточнення: «Для проєкту, де все ставиться з wheel-ів, наскільки зменшиться образ?»
 - (15%) --target, незалежний кеш стадій → уточнення: «Як зібрати окрему стадію для запуску тестів?»
 Червоні прапорці: «Multi-stage завжди зменшує образ у рази»
-Глибше: python-tutorials/33-docker.html#s6
+Глибше: python-tutorials/27-docker.html#s6
 
 ### D-PID1 [S] PID 1, сигнали і tini
 Використовується в: DK-B-03
@@ -2006,7 +2006,7 @@
 - (30%) Збирання зомбі-процесів → уточнення: «Що таке зомбі-процес і чому це проблема саме для PID 1?»
 - (25%) tini / --init: пересилання сигналів і reaping → уточнення: «Що робить tini і як його підключити?»
 - (10%) Коли без tini можна обійтися → уточнення: «Чи потрібен tini для uvicorn без воркерів?»
-Глибше: python-tutorials/33-docker.html#s7; python-tutorials/33-docker.html#s4
+Глибше: python-tutorials/27-docker.html#s7; python-tutorials/27-docker.html#s4
 
 ### D-BUILD-SECRETS [M] Секрети під час збірки
 Використовується в: DK-P-03
@@ -2018,7 +2018,7 @@
 - (25%) Чому не ARG/ENV і не «секрет лише в builder-стадії» → уточнення: «Секрет використовується лише в builder-стадії multi-stage збірки. Цього достатньо?»
 - (15%) Передача з CI secret store → уточнення: «Звідки береться секрет у CI-збірці?»
 Червоні прапорці: «Секрет у builder-стадії multi-stage повністю безпечний»
-Глибше: python-tutorials/33-docker.html#s9
+Глибше: python-tutorials/27-docker.html#s9
 
 ### D-HEALTH-PROBES [M] Health checks, readiness і liveness
 Використовується в: DK-R-01, DK-D-01, DK-D-03
@@ -2030,7 +2030,7 @@
 - (20%) HEALTHCHECK ігнорують k8s і Fly; свої механізми → уточнення: «Ви додали HEALTHCHECK у Dockerfile. Чи використає його Kubernetes?»
 - (15%) Startup probe / grace period для повільного старту → уточнення: «Застосунок стартує 40 секунд. Як не дати його вбити під час старту?»
 Червоні прапорці: «Liveness має перевіряти всі залежності сервісу»
-Глибше: python-tutorials/27-kubernetes.html#s6; python-tutorials/33-docker.html#s10; python-tutorials/33-docker.html#s6
+Глибше: python-tutorials/24-kubernetes.html#s6; python-tutorials/27-docker.html#s10; python-tutorials/27-docker.html#s6
 
 ### D-IMAGE-TAGS [M] Теги, дайджести і rollback
 Використовується в: DK-P-01, DK-P-04
@@ -2041,7 +2041,7 @@
 - (25%) Тег = git SHA, деплой за дайджестом → уточнення: «Як за образом у проді знайти коміт, з якого його зібрали?»
 - (30%) Rollback = попередній образ, не перезбірка → уточнення: «Чому для відкату не варто перезбирати попередній коміт?»
 - (15%) Сумісність схеми і ретеншн образів у реєстрі → уточнення: «Що з міграціями БД під час rollback коду?»
-Глибше: python-tutorials/33-docker.html#s12; python-tutorials/33-docker.html#s13
+Глибше: python-tutorials/27-docker.html#s12; python-tutorials/27-docker.html#s13
 
 ---
 Кінець документа. Чекай першого повідомлення кандидата і почни з кроку «Старт сесії».
